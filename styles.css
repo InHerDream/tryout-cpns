@@ -147,3 +147,22 @@ td.bad{color:var(--bad);font-weight:700}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.bar-isi,.kat-trek i{transition:width .4s ease}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fig{display:block;width:100%;height:auto;color:var(--ink)}
+.soal-gambar{background:var(--soft);border-radius:8px;padding:16px;overflow-x:auto}
+.fig-baris{display:flex;align-items:center;gap:10px;min-width:max-content}
+.fig-item{margin:0;width:clamp(72px,14vw,112px);text-align:center}
+.fig-item figcaption{font-weight:700;font-size:14px;margin-top:4px}
+.fig-pemisah{font-size:28px;font-weight:800;padding-bottom:22px}
+.fig-matriks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px}
+.fig-sel{background:var(--bg);border-radius:4px;padding:6px}
+.opsi.opsi-gambar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opsi.opsi-gambar button{grid-template-columns:minmax(0,1fr);justify-items:center;padding:10px 6px}
+.opsi.opsi-gambar button .fig{max-width:110px}
+.pb-opsi{margin:12px 0}
+.pb-op{display:grid;justify-items:center;gap:4px;padding:6px;border:2px solid var(--line);border-radius:6px}
+.pb-op.kunci{border-color:var(--ok)}
+.pb-op .fig{max-width:90px}
+@media(max-width:600px){.opsi.opsi-gambar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.soal-kaki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.soal-kaki .ragu{grid-column:1/-1;order:-1}}

@@ -1,4 +1,6 @@
 // TIU paket 01. Soal latihan buatan, bukan soal asli ujian.
+import { GAMBAR_FIGURAL } from './gambar-figural.js';
+
 export const TIU = [
   {
     id: 'TIU-01', subtes: 'TIU', aspek: 'Numerik', subaspek: 'Soal cerita multi-langkah', targetDetik: 75,
@@ -128,7 +130,8 @@ export const TIU = [
   },
   {
     id: 'TIU-08', subtes: 'TIU', aspek: 'Figural', subaspek: 'Serial', targetDetik: 90,
-    teks: 'Sebuah persegi dibagi menjadi empat kuadran: kiri-atas (KiA), kanan-atas (KaA), kanan-bawah (KaB), dan kiri-bawah (KiB). Di tengahnya ada sebuah panah.\nGambar 1: lingkaran di KiA, segitiga PUTIH di KiB, panah menunjuk ke atas (utara).\nGambar 2: lingkaran di KaA, segitiga HITAM di KaB, panah menunjuk timur laut.\nGambar 3: lingkaran di KaB, segitiga PUTIH di KaA, panah menunjuk timur.\nPola berlanjut dengan aturan yang sama. Bagaimana Gambar 6?',
+    teks: 'Perhatikan Gambar 1 sampai 3. Setiap gambar adalah persegi berkuadran berisi lingkaran, segitiga, dan panah di tengah. Pola berlanjut dengan aturan yang sama. Gambar manakah yang tepat sebagai Gambar 6?',
+    deskripsi: 'Sebuah persegi dibagi menjadi empat kuadran: kiri-atas (KiA), kanan-atas (KaA), kanan-bawah (KaB), dan kiri-bawah (KiB). Di tengahnya ada sebuah panah.\nGambar 1: lingkaran di KiA, segitiga PUTIH di KiB, panah menunjuk ke atas (utara).\nGambar 2: lingkaran di KaA, segitiga HITAM di KaB, panah menunjuk timur laut.\nGambar 3: lingkaran di KaB, segitiga PUTIH di KaA, panah menunjuk timur.\nPola berlanjut dengan aturan yang sama. Bagaimana Gambar 6?',
     opsi: [
       { huruf: 'A', teks: 'Lingkaran di KaA, segitiga HITAM di KaB, panah menunjuk timur laut', jebakan: 'pola-sebagian', alasan: 'Menganggap semua unsur berulang tiap 4 gambar (Gambar 6 = Gambar 2), padahal panah baru kembali setelah 8 gambar.' },
       { huruf: 'B', teks: 'Lingkaran di KaA, segitiga PUTIH di KaB, panah menunjuk barat daya', jebakan: 'pola-sebagian', alasan: 'Posisi dan panah benar, tetapi warna segitiga (berganti tiap gambar) tidak dilacak.' },
@@ -146,7 +149,8 @@ export const TIU = [
   },
   {
     id: 'TIU-09', subtes: 'TIU', aspek: 'Figural', subaspek: 'Analogi gambar', targetDetik: 75,
-    teks: 'Gambar P: persegi besar berisi 3 segitiga kecil HITAM, dengan garis diagonal dari kiri-atas ke kanan-bawah.\nGambar Q: segitiga besar berisi 4 segitiga kecil PUTIH, dengan garis diagonal dari kanan-atas ke kiri-bawah.\nGambar R: segilima besar berisi 2 lingkaran kecil PUTIH, dengan garis horizontal.\nP berhubungan dengan Q seperti R berhubungan dengan ....',
+    teks: 'Hubungan gambar P dengan Q sama dengan hubungan gambar R dengan gambar yang dicari. Gambar manakah yang tepat?',
+    deskripsi: 'Gambar P: persegi besar berisi 3 segitiga kecil HITAM, dengan garis diagonal dari kiri-atas ke kanan-bawah.\nGambar Q: segitiga besar berisi 4 segitiga kecil PUTIH, dengan garis diagonal dari kanan-atas ke kiri-bawah.\nGambar R: segilima besar berisi 2 lingkaran kecil PUTIH, dengan garis horizontal.\nP berhubungan dengan Q seperti R berhubungan dengan ....',
     opsi: [
       { huruf: 'A', teks: 'Segienam besar berisi 3 lingkaran kecil HITAM, garis vertikal', jebakan: 'salah-tanda', alasan: 'Jumlah sisi bangun luar ditambah 1, padahal pada P → Q berkurang 1.' },
       { huruf: 'B', teks: 'Persegi besar berisi 3 lingkaran kecil PUTIH, garis vertikal', jebakan: 'pola-sebagian', alasan: 'Lupa aturan pembalikan warna isi.' },
@@ -164,7 +168,8 @@ export const TIU = [
   },
   {
     id: 'TIU-10', subtes: 'TIU', aspek: 'Figural', subaspek: 'Penalaran matriks', targetDetik: 90,
-    teks: 'Matriks 3 × 3 berisi bangun dengan sejumlah titik di dalamnya dan warna tertentu (dibaca per baris, kiri ke kanan):\nBaris 1: Lingkaran HITAM 1 titik | Persegi PUTIH 2 titik | Segitiga PUTIH 3 titik\nBaris 2: Persegi PUTIH 2 titik | Segitiga HITAM 3 titik | Lingkaran PUTIH 5 titik\nBaris 3: Segitiga PUTIH 4 titik | Lingkaran PUTIH 1 titik | ?\nBangun yang tepat untuk mengisi tanda tanya adalah ....',
+    teks: 'Perhatikan matriks 3 × 3 berikut. Setiap sel berisi bangun berwarna dengan sejumlah titik. Gambar manakah yang tepat untuk mengisi tanda tanya?',
+    deskripsi: 'Matriks 3 × 3 berisi bangun dengan sejumlah titik di dalamnya dan warna tertentu (dibaca per baris, kiri ke kanan):\nBaris 1: Lingkaran HITAM 1 titik | Persegi PUTIH 2 titik | Segitiga PUTIH 3 titik\nBaris 2: Persegi PUTIH 2 titik | Segitiga HITAM 3 titik | Lingkaran PUTIH 5 titik\nBaris 3: Segitiga PUTIH 4 titik | Lingkaran PUTIH 1 titik | ?\nBangun yang tepat untuk mengisi tanda tanya adalah ....',
     opsi: [
       { huruf: 'A', teks: 'Persegi PUTIH 5 titik', jebakan: 'pola-sebagian', alasan: 'Lupa aturan warna: tepat satu bangun hitam di setiap baris dan kolom.' },
       { huruf: 'B', teks: 'Segitiga HITAM 5 titik', jebakan: 'pola-sebagian', alasan: 'Tidak memakai aturan bahwa setiap bangun muncul sekali di tiap baris.' },
@@ -181,3 +186,11 @@ export const TIU = [
     },
   },
 ];
+
+// Pasang gambar ke soal figural. Deskripsi teks tetap dipakai sebagai teks alternatif.
+for (const q of TIU) {
+  const g = GAMBAR_FIGURAL[q.id];
+  if (!g) continue;
+  q.gambar = g.soal;
+  for (const o of q.opsi) o.gambar = g.opsi[o.huruf];
+}

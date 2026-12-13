@@ -1,6 +1,7 @@
 import { PAKET } from '../data/paket-01.js';
 import { hitungSkor, SUBTES } from './skor.js';
 import { diagnosis, rencanaLatihan, LABEL_KATEGORI } from './diagnosis.js';
+import { gambarSoal, gambarSel } from './figur.js';
 
 {
   const KUNCI_SIMPAN = 'tryout-paket-01';
@@ -70,6 +71,10 @@ import { diagnosis, rencanaLatihan, LABEL_KATEGORI } from './diagnosis.js';
     if (s <= 0) submit();
   }
 
+  function tampilOpsi(q, o) {
+    return q.gambar ? `${gambarSel(q.gambar.jenis, o.gambar, o.teks)}<span class="sr">${esc(o.teks)}</span>` : `<span>${esc(o.teks)}</span>`;
+  }
+
   function labelSoal(q) {
     return `${q.subtes} · ${q.aspek}${q.subaspek ? ' · ' + q.subaspek : ''}`;
   }
@@ -79,11 +84,14 @@ import { diagnosis, rencanaLatihan, LABEL_KATEGORI } from './diagnosis.js';
     $('soal-nomor').textContent = `Soal ${state.idx + 1}`;
     $('soal-label').textContent = labelSoal(q);
     $('soal-teks').textContent = q.teks;
+    $('soal-gambar').hidden = !q.gambar;
+    $('soal-gambar').innerHTML = q.gambar ? gambarSoal(q.gambar) : '';
+    $('soal-opsi').classList.toggle('opsi-gambar', !!q.gambar);
     $('soal-target').hidden = !q.targetDetik;
     $('soal-target').textContent = q.targetDetik ? `Target waktu: ${q.targetDetik} detik` : '';
     const dipilih = state.jawaban[q.id];
     $('soal-opsi').innerHTML = q.opsi.map((o) =>
-      `<button role="radio" aria-checked="${o.huruf === dipilih}" data-huruf="${o.huruf}"><b>${o.huruf}</b><span>${esc(o.teks)}</span></button>`).join('');
+      `<button role="radio" aria-checked="${o.huruf === dipilih}" data-huruf="${o.huruf}"><b>${o.huruf}</b>${tampilOpsi(q, o)}</button>`).join('');
     $('cek-ragu').checked = !!state.ragu[q.id];
     $('btn-sebelum').disabled = state.idx === 0;
     $('btn-berikut').textContent = state.idx === SOAL.length - 1 ? 'Ke ringkasan' : 'Berikutnya';
@@ -262,6 +270,8 @@ import { diagnosis, rencanaLatihan, LABEL_KATEGORI } from './diagnosis.js';
       return `<article class="pb ${benar ? '' : 'salah'}">
         <div class="pb-kepala"><b>No. ${nomorDari(q.id)}</b><span class="label">${esc(labelSoal(q))}</span><span class="${benar ? '' : 'error'}">${status}</span></div>
         <details><summary>Lihat soal</summary><p class="teks">${esc(q.teks)}</p>
+          ${q.gambar ? `<div class="soal-gambar">${gambarSoal(q.gambar)}</div><div class="opsi opsi-gambar pb-opsi">${q.opsi.map((o) => `<div class="pb-op ${o.huruf === (q.kunci) ? 'kunci' : ''}"><b>${o.huruf}</b>${gambarSel(q.gambar.jenis, o.gambar, o.teks)}</div>`).join('')}</div>
+          <p class="teks"><b>Deskripsi gambar:</b> ${esc(q.deskripsi)}</p>` : ''}
           <ul>${q.opsi.map((o) => `<li><b>${o.huruf}.</b> ${esc(o.teks)}</li>`).join('')}</ul></details>
         ${q.subtes !== 'TKP' ? `<p><b>Jawaban benar ${q.kunci}:</b> ${esc(opsiTeks(q, q.kunci))}</p>` : ''}
         ${isi}</article>`;
