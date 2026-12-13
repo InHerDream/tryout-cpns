@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryout SKD HOTS</title>
+<meta name="claude:search" content="Halaman latihan tryout SKD CPNS berisi soal TWK, TIU, dan TKP level HOTS dengan timer, navigasi nomor soal, dan tanda ragu-ragu. Setelah submit muncul skor per subtes dengan bar ambang batas, daftar soal yang salah, pembahasan per subtes, diagnosis pola kesalahan, dan rencana latihan tiga hari. Mirip simulasi CAT ujian berbasis komputer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Tryout SKD <span>HOTS</span></div>
+  <div id="timer" class="timer" hidden aria-live="off"></div>
+</header>
+
+<main id="app">
+  <section id="layar-mulai" class="band mulai" hidden>
+    <div class="mulai-teks">
+      <p class="kecil">Paket 01 · Soal latihan buatan, bukan soal asli ujian</p>
+      <h1>Uji nalar Anda di 26 soal tersulit</h1>
+      <p>Kerjakan seperti ujian CAT: satu soal per layar, bisa lompat nomor dan menandai ragu-ragu. Kunci dan skor TKP baru terbuka setelah Anda submit.</p>
+      <div class="aksi">
+        <button id="btn-mulai" class="utama">Mulai tryout</button>
+        <button id="btn-lanjut" class="kedua" hidden>Lanjutkan tryout</button>
+      </div>
+    </div>
+    <div class="komposisi" id="komposisi"></div>
+  </section>
+
+  <section id="layar-ujian" class="ujian" hidden>
+    <article class="soal-kartu">
+      <div class="soal-kepala">
+        <span id="soal-nomor" class="nomor"></span>
+        <span id="soal-label" class="label"></span>
+      </div>
+      <div id="soal-teks" class="soal-teks"></div>
+      <p id="soal-target" class="target" hidden></p>
+      <div id="soal-opsi" class="opsi" role="radiogroup" aria-label="Pilihan jawaban"></div>
+      <div class="soal-kaki">
+        <button id="btn-sebelum" class="kedua">Sebelumnya</button>
+        <label class="ragu"><input type="checkbox" id="cek-ragu"> Ragu-ragu</label>
+        <button id="btn-berikut" class="utama">Berikutnya</button>
+      </div>
+    </article>
+    <aside class="panel">
+      <h2>Nomor soal</h2>
+      <div id="grid-nomor" class="grid-nomor"></div>
+      <div class="legenda"><span class="dot dijawab"></span>Dijawab <span class="dot ragu-dot"></span>Ragu <span class="dot"></span>Kosong</div>
+      <button id="btn-selesai" class="selesai">Selesai dan submit</button>
+      <div id="konfirmasi" class="konfirmasi" hidden>
+        <p id="konfirmasi-teks"></p>
+        <div class="aksi">
+          <button id="btn-kirim" class="utama">Ya, submit</button>
+          <button id="btn-batal" class="kedua">Kembali</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="layar-hasil" hidden>
+    <div class="band hasil">
+      <div class="hasil-kiri">
+        <p class="kecil">Hasil paket 01</p>
+        <div class="total"><span id="total-skor"></span><small id="total-maks"></small></div>
+        <div id="status" class="status"></div>
+        <p id="fokus" class="fokus"></p>
+        <p class="kecil">Ambang batas paket mini dihitung proporsional dari ambang resmi (TWK 65/150, TIU 80/175, TKP 166/225).</p>
+      </div>
+      <div id="bar-subtes" class="bar-subtes"></div>
+    </div>
+
+    <div class="band">
+      <h2>Soal yang belum tepat</h2>
+      <div class="scroll"><table class="stack" id="tabel-salah">
+        <thead><tr><th>No.</th><th>Subtes</th><th>Aspek</th><th>Jawaban Anda</th><th>Kunci / skor</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p id="semua-benar" class="kecil" hidden>Semua soal terjawab dengan skor maksimal.</p>
+    </div>
+
+    <div class="band pembahasan-band">
+      <h2>Pembahasan</h2>
+      <div class="tab" role="tablist">
+        <button role="tab" data-tab="TWK" id="tab-TWK">Pembahasan TWK</button>
+        <button role="tab" data-tab="TIU" id="tab-TIU">Pembahasan TIU</button>
+        <button role="tab" data-tab="TKP" id="tab-TKP">Pembahasan TKP</button>
+      </div>
+      <div id="pembahasan" class="pembahasan"><p class="kecil">Pilih subtes untuk membuka pembahasan.</p></div>
+    </div>
+
+    <div class="band diagnosis-band">
+      <h2>Diagnosis</h2>
+      <p id="diag-ringkas" class="lead"></p>
+      <p id="diag-serius" class="serius" hidden></p>
+      <div class="diag-grid">
+        <div>
+          <h3>Sumber kesalahan</h3>
+          <div id="diag-kategori" class="kat"></div>
+        </div>
+        <div>
+          <h3>Tiga pola kesalahan teratas</h3>
+          <ol id="diag-pola" class="pola"></ol>
+        </div>
+      </div>
+      <h3>Titik penyimpangan cara berpikir</h3>
+      <ul id="diag-butir" class="butir"></ul>
+    </div>
+
+    <div class="band rencana-band">
+      <h2>Rencana latihan 3 hari</h2>
+      <form id="form-rencana" class="form-rencana">
+        <label for="menit">Durasi latihan per hari (menit)</label>
+        <input id="menit" type="number" inputmode="numeric" min="15" max="480" step="5" placeholder="misal 60">
+        <button class="utama" type="submit">Buat rencana</button>
+      </form>
+      <p id="rencana-error" class="error" hidden></p>
+      <div id="rencana" class="rencana"></div>
+      <div class="aksi akhir"><button id="btn-ulang" class="kedua">Ulangi tryout dari awal</button></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
