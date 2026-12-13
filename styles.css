@@ -12,7 +12,7 @@ h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05}
 h2{font-size:clamp(22px,3vw,30px);font-weight:700}
 h3{font-size:18px;font-weight:700;margin-top:1.2em}
 button{font:inherit;min-height:44px;padding:0 20px;border-radius:6px;cursor:pointer;border:2px solid var(--ink)}
-button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 .utama{background:var(--ink);color:var(--bg);font-weight:700}
 .kedua{background:transparent;color:var(--ink)}
 button:disabled{opacity:.4;cursor:default}
@@ -165,7 +165,6 @@ td.bad{color:var(--bad);font-weight:700}
 .pb-op.kunci{border-color:var(--ok)}
 .pb-op .fig{max-width:90px}
 @media(max-width:600px){.opsi.opsi-gambar{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.soal-kaki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.soal-kaki .ragu{grid-column:1/-1;order:-1}}
 
 .pilih-band{padding-bottom:0}
 .pilih{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -175,3 +174,58 @@ td.bad{color:var(--bad);font-weight:700}
 .pilih-btn[aria-pressed=true]{background:var(--yellow);color:#111;border-color:#111}
 .pilih-btn[aria-pressed=true] span{color:#333}
 @media(max-width:600px){.pilih{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- Pemolesan: status, interaksi, ponsel ---- */
+.top{flex-wrap:wrap;position:sticky}
+.status-ujian{display:flex;align-items:center;gap:14px}
+.progres-teks{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.progres{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}
+.progres i{display:block;height:100%;width:0;background:var(--ink)}
+.memuat{font-weight:700}
+.memuat.error{color:var(--bad)}
+.kaki{border-top:1px solid var(--line);padding-block:20px}
+.kaki p{margin:0;max-width:80ch}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:56ch}
+.aturan{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:10px;max-width:56ch}
+.aturan li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.kecil-h1{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 4px}
+.nomor{margin:0;font-size:28px}
+.soal-kepala .ragu{margin-left:auto}
+.pintasan{margin:0}
+.btn-daftar,.btn-tutup{display:none}
+.panel-kepala{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-kepala h2{margin:0 0 10px}
+
+/* Status interaksi (R-39): pointer, hover, aktif, nonaktif */
+label.ragu,summary,.pilih-btn{cursor:pointer}
+button:disabled{cursor:not-allowed}
+@media(hover:hover){
+  .kedua:not(:disabled):hover{background:var(--soft)}
+  .utama:not(:disabled):hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+  .opsi button:hover{border-color:var(--ink)}
+  .grid-nomor button:hover{border-color:var(--ink)}
+  .selesai:hover{background:#ffed4d}
+  .pilih-btn:not([aria-pressed=true]):hover{background:var(--soft)}
+  .tab button:not([aria-selected=true]):hover{border-color:var(--ink)}
+}
+button:not(:disabled):active{transform:translateY(1px)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700}
+
+@media(max-width:860px){
+  .top{padding-block:10px}
+  .brand{font-size:16px}
+  .timer{font-size:17px;padding:2px 10px}
+  .ujian{padding-top:16px;padding-bottom:0;gap:0}
+  .nomor{font-size:24px}
+  .pintasan{display:none}
+  .soal-kaki{position:sticky;bottom:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-inline:calc(-1 * max(5vw,16px));padding:10px max(5vw,16px) max(10px,env(safe-area-inset-bottom))}
+  .soal-kaki button{padding:0 8px}
+  .btn-daftar{display:block;font-weight:700}
+  .btn-tutup{display:block;min-width:44px}
+  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;max-height:82dvh;overflow:auto;border-radius:14px 14px 0 0;padding:18px max(5vw,16px) max(18px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgb(0 0 0 / .25);display:none}
+  .panel.buka{display:block}
+  .latar-panel{position:fixed;inset:0;z-index:15;background:rgb(0 0 0 / .45)}
+  .grid-nomor button{min-height:44px}
+  .aturan li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .soal-kepala .ragu{margin-left:0}
+}

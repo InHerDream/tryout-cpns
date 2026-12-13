@@ -8,6 +8,7 @@ import { gambarSoal, gambarSel } from './figur.js';
   const SOAL = PAKET.soal; // urutan TWK, TIU, TKP seperti CAT
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const gabung = (xs) => (xs.length < 3 ? xs.join(' dan ') : `${xs.slice(0, -1).join(', ')}, dan ${xs.at(-1)}`);
   const nomorDari = (id) => SOAL.findIndex((q) => q.id === id) + 1;
 
   const kosong = () => ({ fase: 'mulai', jawaban: {}, ragu: {}, waktu: {}, idx: 0, mulaiPada: null, menit: '' });
@@ -23,8 +24,11 @@ import { gambarSoal, gambarSel } from './figur.js';
   }
 
   function tampil(fase) {
+    $('memuat').hidden = true;
     for (const f of ['mulai', 'ujian', 'hasil']) $('layar-' + f).hidden = f !== fase;
-    $('timer').hidden = fase !== 'ujian';
+    $('status-ujian').hidden = fase !== 'ujian';
+    $('progres').hidden = fase !== 'ujian';
+    if (fase !== 'ujian') tutupPanel(false);
     window.scrollTo(0, 0);
   }
 
@@ -98,7 +102,32 @@ import { gambarSoal, gambarSel } from './figur.js';
     renderGrid();
   }
 
+  function perbaruiProgres() {
+    const n = SOAL.filter((q) => state.jawaban[q.id]).length;
+    $('progres-teks').textContent = `${n}/${SOAL.length} dijawab`;
+    $('progres-isi').style.width = `${(n / SOAL.length) * 100}%`;
+    $('btn-daftar').textContent = `Soal ${state.idx + 1}/${SOAL.length}`;
+  }
+
+  // Di ponsel, daftar nomor soal tampil sebagai lembar dari bawah.
+  const modePonsel = () => matchMedia('(max-width: 860px)').matches;
+  function bukaPanel() {
+    if (!modePonsel()) return;
+    $('panel-nomor').classList.add('buka');
+    $('latar-panel').hidden = false;
+    $('btn-daftar').setAttribute('aria-expanded', 'true');
+    $('btn-tutup-panel').focus();
+  }
+  function tutupPanel(kembalikanFokus = true) {
+    if (!$('panel-nomor').classList.contains('buka')) return;
+    $('panel-nomor').classList.remove('buka');
+    $('latar-panel').hidden = true;
+    $('btn-daftar').setAttribute('aria-expanded', 'false');
+    if (kembalikanFokus) $('btn-daftar').focus();
+  }
+
   function renderGrid() {
+    perbaruiProgres();
     let html = '';
     let sebelumnya = null;
     SOAL.forEach((q, i) => {
@@ -124,6 +153,7 @@ import { gambarSoal, gambarSel } from './figur.js';
     const ragu = SOAL.filter((q) => state.ragu[q.id]).length;
     $('konfirmasi-teks').textContent = `${belum} soal belum dijawab dan ${ragu} soal ditandai ragu-ragu. Setelah submit, jawaban tidak bisa diubah.`;
     $('konfirmasi').hidden = false;
+    bukaPanel();
     $('btn-kirim').focus();
   }
 
@@ -149,7 +179,7 @@ import { gambarSoal, gambarSel } from './figur.js';
     const gagal = SUBTES.filter((s) => !h[s].lolos);
     $('fokus').textContent = h.lolosSemua
       ? 'Ketiga subtes melewati ambang batas. Tingkatkan selisih aman, terutama pada subtes dengan persentase terendah.'
-      : `Fokus latihan di ${gagal.join(' dan ')}. Satu subtes di bawah ambang batas sudah membuat hasil SKD tidak lolos.`;
+      : `Fokus latihan di ${gabung(gagal)}. Satu subtes di bawah ambang batas sudah membuat hasil SKD tidak lolos.`;
 
     $('bar-subtes').innerHTML = SUBTES.map((s) => {
       const r = h[s];
@@ -167,8 +197,8 @@ import { gambarSoal, gambarSel } from './figur.js';
     tbody.innerHTML = h.salah.map((s) => {
       const q = SOAL.find((x) => x.id === s.id);
       const kunci = s.subtes === 'TKP' ? `Skor ${s.skorDidapat} (terbaik ${s.terbaik})` : s.kunci;
-      return `<tr><td>${nomorDari(s.id)}</td><td>${s.subtes}</td><td>${esc(q.aspek)}</td>
-        <td class="bad">${s.dipilih ?? 'Kosong'}</td><td>${kunci}</td></tr>`;
+      return `<tr><td data-l="No.">${nomorDari(s.id)}</td><td data-l="Subtes">${s.subtes}</td><td data-l="Aspek">${esc(q.aspek)}</td>
+        <td data-l="Jawaban Anda" class="bad">${s.dipilih ?? 'Kosong'}</td><td data-l="Kunci / skor">${kunci}</td></tr>`;
     }).join('');
     $('tabel-salah').hidden = h.salah.length === 0;
     $('semua-benar').hidden = h.salah.length !== 0;
@@ -190,7 +220,7 @@ import { gambarSoal, gambarSel } from './figur.js';
     const serius = $('diag-serius');
     serius.hidden = gagal.length === 0;
     serius.textContent = gagal.length
-      ? `Kelemahan serius: ${gagal.map((s) => `${s} kurang ${h[s].kurang} poin dari ambang`).join(', ')}. Ini perlu jadi prioritas sebelum menambah materi lain.`
+      ? `Kelemahan serius: ${gabung(gagal.map((s) => `${s} kurang ${h[s].kurang} poin dari ambang`))}. Ini perlu jadi prioritas sebelum menambah materi lain.`
       : '';
     const maks = Math.max(1, ...Object.values(d.kategori));
     const teratas = Object.entries(d.kategori).sort((a, b) => b[1] - a[1])[0][0];
@@ -314,8 +344,11 @@ import { gambarSoal, gambarSel } from './figur.js';
   });
   $('grid-nomor').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-idx]');
-    if (b) pindah(Number(b.dataset.idx));
+    if (b) { pindah(Number(b.dataset.idx)); tutupPanel(false); }
   });
+  $('btn-daftar').addEventListener('click', bukaPanel);
+  $('btn-tutup-panel').addEventListener('click', () => tutupPanel());
+  $('latar-panel').addEventListener('click', () => tutupPanel());
   $('btn-selesai').addEventListener('click', bukaKonfirmasi);
   for (const b of document.querySelectorAll('.pilih-btn')) b.addEventListener('click', () => bukaBagian(b.dataset.bagian));
   $('btn-batal').addEventListener('click', () => { $('konfirmasi').hidden = true; masukSoal = Date.now(); });
@@ -330,12 +363,25 @@ import { gambarSoal, gambarSel } from './figur.js';
     buatRencana(v === '' ? NaN : Number(v), hitungSkor(SOAL, state.jawaban));
   });
   $('btn-ulang').addEventListener('click', () => {
+    $('btn-ulang').hidden = true;
+    $('ulang-konfirmasi').hidden = false;
+    $('btn-ulang-batal').focus();
+  });
+  $('btn-ulang-batal').addEventListener('click', () => {
+    $('ulang-konfirmasi').hidden = true;
+    $('btn-ulang').hidden = false;
+    $('btn-ulang').focus();
+  });
+  $('btn-ulang-ya').addEventListener('click', () => {
     try { localStorage.removeItem(KUNCI_SIMPAN); } catch { /* abaikan */ }
     state = kosong();
+    $('ulang-konfirmasi').hidden = true;
+    $('btn-ulang').hidden = false;
     renderMulai();
   });
   document.addEventListener('keydown', (e) => {
-    if (state.fase !== 'ujian' || e.target.closest('input,textarea')) return;
+    if (e.key === 'Escape') { tutupPanel(); return; }
+    if (state.fase !== 'ujian' || e.target.closest('input,textarea') || $('panel-nomor').classList.contains('buka')) return;
     const h = e.key.toUpperCase();
     if (['A', 'B', 'C', 'D', 'E'].includes(h)) $('soal-opsi').querySelector(`[data-huruf="${h}"]`)?.click();
     else if (e.key === 'ArrowRight') pindah(state.idx + 1);

@@ -13,15 +13,25 @@
 <body>
 <header class="top">
   <div class="brand">Tryout SKD <span>HOTS</span></div>
-  <div id="timer" class="timer" hidden aria-live="off"></div>
+  <div class="status-ujian" id="status-ujian" hidden>
+    <span id="progres-teks" class="progres-teks"></span>
+    <div id="timer" class="timer" role="timer" aria-label="Sisa waktu"></div>
+  </div>
+  <div class="progres" id="progres" hidden><i id="progres-isi"></i></div>
 </header>
 
 <main id="app">
+  <p id="memuat" class="band memuat" role="status">Memuat paket soal…</p>
   <section id="layar-mulai" class="band mulai" hidden>
     <div class="mulai-teks">
-      <p class="kecil">Paket 01 · Soal latihan buatan, bukan soal asli ujian</p>
-      <h1>Uji nalar Anda di 26 soal tersulit</h1>
-      <p>Kerjakan seperti ujian CAT: satu soal per layar, bisa lompat nomor dan menandai ragu-ragu. Kunci dan skor TKP baru terbuka setelah Anda submit.</p>
+      <p class="kecil">Paket 01 · soal latihan buatan, bukan soal asli ujian</p>
+      <h1>Tryout SKD level HOTS, 26 soal dalam 30 menit</h1>
+      <p class="lead">Satu soal per layar seperti CAT. Anda bisa lompat nomor dan menandai soal yang masih ragu. Kunci, skor TKP, dan pembahasan baru terbuka setelah submit.</p>
+      <ul class="aturan">
+        <li><b>TWK dan TIU</b><span>Benar 5 poin, salah atau kosong 0.</span></li>
+        <li><b>TKP</b><span>Setiap pilihan bernilai 1 sampai 5, kosong 0.</span></li>
+        <li><b>Tersimpan</b><span>Jawaban disimpan di perangkat ini. Kalau halaman tertutup, buka lagi untuk melanjutkan.</span></li>
+      </ul>
       <div class="aksi">
         <button id="btn-mulai" class="utama">Mulai tryout</button>
         <button id="btn-lanjut" class="kedua" hidden>Lanjutkan tryout</button>
@@ -33,21 +43,24 @@
   <section id="layar-ujian" class="ujian" hidden>
     <article class="soal-kartu">
       <div class="soal-kepala">
-        <span id="soal-nomor" class="nomor"></span>
+        <h1 id="soal-nomor" class="nomor"></h1>
         <span id="soal-label" class="label"></span>
+        <label class="ragu"><input type="checkbox" id="cek-ragu"> Ragu-ragu</label>
       </div>
       <div id="soal-teks" class="soal-teks"></div>
       <div id="soal-gambar" class="soal-gambar" hidden></div>
       <p id="soal-target" class="target" hidden></p>
       <div id="soal-opsi" class="opsi" role="radiogroup" aria-label="Pilihan jawaban"></div>
+      <p class="pintasan kecil">Pintasan: tekan A sampai E untuk memilih, panah kiri dan kanan untuk pindah soal.</p>
       <div class="soal-kaki">
         <button id="btn-sebelum" class="kedua">Sebelumnya</button>
-        <label class="ragu"><input type="checkbox" id="cek-ragu"> Ragu-ragu</label>
+        <button id="btn-daftar" class="kedua btn-daftar" aria-controls="panel-nomor" aria-expanded="false">Daftar soal</button>
         <button id="btn-berikut" class="utama">Berikutnya</button>
       </div>
     </article>
-    <aside class="panel">
-      <h2>Nomor soal</h2>
+    <div id="latar-panel" class="latar-panel" hidden></div>
+    <aside class="panel" id="panel-nomor" aria-label="Daftar nomor soal">
+      <div class="panel-kepala"><h2>Nomor soal</h2><button id="btn-tutup-panel" class="kedua btn-tutup" aria-label="Tutup daftar soal">Tutup</button></div>
       <div id="grid-nomor" class="grid-nomor"></div>
       <div class="legenda"><span class="dot dijawab"></span>Dijawab <span class="dot ragu-dot"></span>Ragu <span class="dot"></span>Kosong</div>
       <button id="btn-selesai" class="selesai">Selesai dan submit</button>
@@ -64,7 +77,7 @@
   <section id="layar-hasil" hidden>
     <div class="band hasil">
       <div class="hasil-kiri">
-        <p class="kecil">Hasil paket 01</p>
+        <h1 class="kecil-h1">Hasil paket 01</h1>
         <div class="total"><span id="total-skor"></span><small id="total-maks"></small></div>
         <div id="status" class="status"></div>
         <p id="fokus" class="fokus"></p>
@@ -137,10 +150,27 @@
     </div>
     </div>
 
-    <div class="band"><div class="aksi akhir"><button id="btn-ulang" class="kedua">Ulangi tryout dari awal</button></div></div>
+    <div class="band"><div class="aksi akhir">
+      <button id="btn-ulang" class="kedua">Kerjakan ulang paket ini</button>
+      <span id="ulang-konfirmasi" class="aksi" hidden><span class="kecil">Hasil ini akan dihapus.</span>
+        <button id="btn-ulang-ya" class="utama">Ya, mulai dari awal</button>
+        <button id="btn-ulang-batal" class="kedua">Batal</button></span>
+    </div></div>
   </section>
 </main>
 
-<script type="module" src="src/app.js"></script>
+<footer class="kaki band">
+  <p class="kecil">Soal latihan buatan, bukan soal asli ujian. Pasal dan fakta sejarah di pembahasan ditandai untuk dicek ulang di sumber resmi.</p>
+</footer>
+
+<script>
+  window.gagalMuat = () => {
+    const el = document.getElementById('memuat');
+    el.textContent = 'Paket soal gagal dimuat. Periksa koneksi, lalu muat ulang halaman.';
+    el.classList.add('error');
+  };
+  setTimeout(() => { if (!document.getElementById('memuat').hidden) window.gagalMuat(); }, 10000);
+</script>
+<script type="module" src="src/app.js" onerror="gagalMuat()"></script>
 </body>
 </html>

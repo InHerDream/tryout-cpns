@@ -51,7 +51,7 @@ export const TWK = [
     ],
     kunci: 'A',
     pembahasan: {
-      dasar: 'UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan mengatur larangan bagi pejabat yang berpotensi memiliki konflik kepentingan untuk menetapkan atau melakukan keputusan, termasuk karena hubungan kekerabatan (Pasal 42–43) ' + V + '. Etika pengadaan barang/jasa pemerintah juga mewajibkan menghindari dan mencegah pertentangan kepentingan (Perpres No. 16 Tahun 2018, Pasal 7) ' + V + '.',
+      dasar: 'UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan mengatur larangan bagi pejabat yang berpotensi memiliki konflik kepentingan untuk menetapkan atau melakukan keputusan, termasuk karena hubungan kekerabatan (Pasal 42 dan 43) ' + V + '. Etika pengadaan barang/jasa pemerintah juga mewajibkan menghindari dan mencegah pertentangan kepentingan (Perpres No. 16 Tahun 2018, Pasal 7) ' + V + '.',
       alasanSalah: { B: 'Benturan kepentingan tetap ada walau niatnya objektif.', C: 'Merugikan peserta sah.', D: 'Penyalahgunaan wewenang.', E: 'Pengungkapan tidak tuntas dan tetap terlibat.' },
       kataKunci: '"Kakak ipar", "tidak ada yang mengetahui", dan "harga paling rendah". Kata terakhir adalah umpan agar Anda merasa sah ikut menilai.',
       ringkasan: 'Konflik kepentingan diatasi dengan mengungkap secara tertulis lalu menarik diri dari keputusan, bukan dengan menggugurkan pihak lain. Integritas berarti transparan bahkan ketika tidak ada yang tahu.',

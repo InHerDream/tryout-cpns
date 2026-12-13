@@ -112,7 +112,7 @@ export const TIU = [
   },
   {
     id: 'TIU-07', subtes: 'TIU', aspek: 'Verbal', subaspek: 'Penalaran induktif', targetDetik: 75,
-    teks: 'Data tiga tahun dari 12 puskesmas menunjukkan: 8 puskesmas yang menerapkan pendaftaran daring mencatat penurunan waktu tunggu 30–45%, sedangkan 4 puskesmas tanpa pendaftaran daring tidak mengalami perubahan. Dari 8 puskesmas tersebut, 6 juga menambah tenaga administrasi pada periode yang sama. Dua puskesmas sisanya tidak menambah tenaga, tetapi waktu tunggunya tetap turun.\nKesimpulan yang paling kuat didukung data adalah ....',
+    teks: 'Data tiga tahun dari 12 puskesmas menunjukkan: 8 puskesmas yang menerapkan pendaftaran daring mencatat penurunan waktu tunggu 30 sampai 45%, sedangkan 4 puskesmas tanpa pendaftaran daring tidak mengalami perubahan. Dari 8 puskesmas tersebut, 6 juga menambah tenaga administrasi pada periode yang sama. Dua puskesmas sisanya tidak menambah tenaga, tetapi waktu tunggunya tetap turun.\nKesimpulan yang paling kuat didukung data adalah ....',
     opsi: [
       { huruf: 'A', teks: 'Pendaftaran daring pasti menurunkan waktu tunggu di semua puskesmas.', jebakan: 'generalisasi', alasan: 'Sampel 12 puskesmas tidak cukup untuk kata "pasti" dan "semua".' },
       { huruf: 'B', teks: 'Pendaftaran daring kemungkinan berkontribusi menurunkan waktu tunggu, tetapi besar pengaruhnya belum dapat dipisahkan dari penambahan tenaga administrasi.' },

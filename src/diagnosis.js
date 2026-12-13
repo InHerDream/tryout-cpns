@@ -19,7 +19,7 @@ export const LABEL_POLA = {
   generalisasi: 'Menarik kesimpulan terlalu luas (semua, pasti)',
   kosong: 'Soal tidak terjawab (kehabisan waktu atau ragu)',
   'tkp-pasif': 'TKP: memilih respons pasif, menghindar, atau melanggar aturan',
-  'tkp-nyaris': 'TKP: memilih respons baik tetapi kurang lengkap (skor 3–4)',
+  'tkp-nyaris': 'TKP: memilih respons baik tetapi kurang lengkap (skor 3 atau 4)',
 };
 
 export const LABEL_KATEGORI = {
