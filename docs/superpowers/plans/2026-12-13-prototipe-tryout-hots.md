@@ -37,9 +37,9 @@ TIU pembahasan: `{jalurLengkap, jalurCepat, pengecohUtama, kelemahan}`. TWK: `{d
 `jebakan` pada opsi salah TIU/TWK, salah satu dari: `salah-hitung`, `salah-urutan`, `info-pengganggu`, `salah-tanda`, `generalisasi`, `pola-sebagian`, `konsep-keliru`, `tampak-normatif`, `ejaan`.
 
 - [ ] Tulis `tests/data.test.js`: jumlah TIU 10 (numerik 4, verbal 3, figural 3), TWK 8, TKP 8; tiap soal 5 opsi A–E; TIU/TWK punya `kunci` dan setiap opsi non-kunci punya `jebakan`; TIU `targetDetik` ≤ 90; TKP skor tiap soal adalah permutasi {1,2,3,4,5}; aspek TKP mencakup keenam aspek.
-- [ ] Jalankan `node --test tests/` → FAIL (modul belum ada).
+- [ ] Jalankan `node --test tests/*.test.js` → FAIL (modul belum ada).
 - [ ] Tulis soal. Verifikasi setiap hitungan TIU dengan skrip terpisah.
-- [ ] `node --test tests/` → PASS. Commit.
+- [ ] `node --test tests/*.test.js` → PASS. Commit.
 
 ### Task 2: Skor dan status ambang
 
