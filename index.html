@@ -82,6 +82,18 @@
       <p id="semua-benar" class="kecil" hidden>Semua soal terjawab dengan skor maksimal.</p>
     </div>
 
+    <div class="band pilih-band" id="pilih-lanjut">
+      <h2>Lanjutkan ke mana?</h2>
+      <p class="kecil">Pilih salah satu dulu. Anda bisa berpindah ke yang lain kapan saja.</p>
+      <div class="pilih">
+        <button id="btn-buka-diagnosis" class="pilih-btn" data-bagian="diagnosis" aria-pressed="false">
+          <b>Lihat diagnosis</b><span>Sumber kesalahan, titik penyimpangan cara berpikir, tiga pola teratas, dan rencana latihan 3 hari.</span></button>
+        <button id="btn-buka-pembahasan" class="pilih-btn" data-bagian="pembahasan" aria-pressed="false">
+          <b>Lihat pembahasan soal</b><span>Kunci dan pembahasan lengkap per soal untuk TWK, TIU, dan TKP.</span></button>
+      </div>
+    </div>
+
+    <div id="bagian-pembahasan" hidden>
     <div class="band pembahasan-band">
       <h2>Pembahasan</h2>
       <div class="tab" role="tablist">
@@ -92,6 +104,9 @@
       <div id="pembahasan" class="pembahasan"><p class="kecil">Pilih subtes untuk membuka pembahasan.</p></div>
     </div>
 
+    </div>
+
+    <div id="bagian-diagnosis" hidden>
     <div class="band diagnosis-band">
       <h2>Diagnosis</h2>
       <p id="diag-ringkas" class="lead"></p>
@@ -119,8 +134,10 @@
       </form>
       <p id="rencana-error" class="error" hidden></p>
       <div id="rencana" class="rencana"></div>
-      <div class="aksi akhir"><button id="btn-ulang" class="kedua">Ulangi tryout dari awal</button></div>
     </div>
+    </div>
+
+    <div class="band"><div class="aksi akhir"><button id="btn-ulang" class="kedua">Ulangi tryout dari awal</button></div></div>
   </section>
 </main>
 

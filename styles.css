@@ -166,3 +166,12 @@ td.bad{color:var(--bad);font-weight:700}
 .pb-op .fig{max-width:90px}
 @media(max-width:600px){.opsi.opsi-gambar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.soal-kaki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.soal-kaki .ragu{grid-column:1/-1;order:-1}}
+
+.pilih-band{padding-bottom:0}
+.pilih{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.pilih-btn{display:grid;gap:6px;text-align:left;padding:20px 22px;min-height:110px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:8px;font-weight:400}
+.pilih-btn b{font-size:20px;font-weight:800}
+.pilih-btn span{font-size:15px;color:var(--muted)}
+.pilih-btn[aria-pressed=true]{background:var(--yellow);color:#111;border-color:#111}
+.pilih-btn[aria-pressed=true] span{color:#333}
+@media(max-width:600px){.pilih{grid-template-columns:minmax(0,1fr)}}

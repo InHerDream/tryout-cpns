@@ -180,6 +180,7 @@ import { gambarSoal, gambarSel } from './figur.js';
     for (const b of document.querySelectorAll('.tab button')) b.setAttribute('aria-selected', 'false');
     $('pembahasan').innerHTML = '<p class="kecil">Pilih subtes untuk membuka pembahasan.</p>';
     tampil('hasil');
+    bukaBagian(state.bagian ?? null, false);
   }
 
   function renderDiagnosis(h) {
@@ -221,6 +222,19 @@ import { gambarSoal, gambarSel } from './figur.js';
       err.textContent = e.message;
       $('rencana').innerHTML = '';
     }
+  }
+
+  // Diagnosis dan pembahasan hanya tampil setelah peserta memilih salah satunya.
+  function bukaBagian(bagian, gulir = true) {
+    for (const nama of ['diagnosis', 'pembahasan']) {
+      $('bagian-' + nama).hidden = nama !== bagian;
+      $('btn-buka-' + nama).setAttribute('aria-pressed', String(nama === bagian));
+    }
+    if (!bagian) return;
+    state.bagian = bagian;
+    simpan();
+    if (bagian === 'pembahasan' && !document.querySelector('.tab button[aria-selected=true]')) renderPembahasan('TWK');
+    if (gulir) $('bagian-' + bagian).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   // ---------- Pembahasan ----------
@@ -303,6 +317,7 @@ import { gambarSoal, gambarSel } from './figur.js';
     if (b) pindah(Number(b.dataset.idx));
   });
   $('btn-selesai').addEventListener('click', bukaKonfirmasi);
+  for (const b of document.querySelectorAll('.pilih-btn')) b.addEventListener('click', () => bukaBagian(b.dataset.bagian));
   $('btn-batal').addEventListener('click', () => { $('konfirmasi').hidden = true; masukSoal = Date.now(); });
   $('btn-kirim').addEventListener('click', submit);
   document.querySelector('.tab').addEventListener('click', (e) => {
