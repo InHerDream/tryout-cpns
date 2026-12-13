@@ -1,6 +1,9 @@
 {
-  "name": "tryout-cpns-prototipe",
+  "name": "siapasn",
   "private": true,
-  "type": "module",
-  "scripts": { "test": "node --test tests/*.test.js" }
+  "workspaces": ["packages/*", "app"],
+  "scripts": {
+    "test": "npm run test -w @siapasn/inti && node --test prototipe/tests/*.test.js",
+    "test:db": "bash supabase/tests/jalankan.sh"
+  }
 }
