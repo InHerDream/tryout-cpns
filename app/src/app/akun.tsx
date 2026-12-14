@@ -7,6 +7,7 @@ import { useSesi } from '@/lib/sesi';
 import { pesanGalat, supabase } from '@/lib/supabase';
 import { JARAK } from '@/lib/tema';
 import { pulihkanPembelian } from '@/lib/toko';
+import { RILIS } from '@/lib/rilis';
 import Constants from 'expo-constants';
 
 export default function Akun() {
@@ -89,7 +90,7 @@ export default function Akun() {
       )}
       <Garis />
       <Teks kecil redup>{MEREK.disclaimer}</Teks>
-      <Teks kecil redup>Kontak: {MEREK.kontak} · Versi {Constants.expoConfig?.version}</Teks>
+      <Teks kecil redup>Kontak: {MEREK.kontak} · Versi {Constants.expoConfig?.version} · {RILIS}</Teks>
     </Layar>
   );
 }
