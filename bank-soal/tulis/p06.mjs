@@ -816,7 +816,7 @@ const tkp = [
     o: [
       ["Berangkat dengan memperhatikan keselamatan, memberi kabar perkiraan waktu tiba kepada perangkat desa, dan tetap melayani.",5,"Komitmen dengan tetap aman."],
       ["Menunda keberangkatan sampai hujan reda, lalu memberi tahu perangkat desa bahwa tim akan datang lebih siang dari jadwal.",4,"Hati-hati dan komunikatif."],
-      ["Membatalkan layanan dan menjadwalkan ulang bulan depan, karena keselamatan tim lebih utama daripada ketepatan jadwal yang sudah diumumkan.",3,"Aman, tetapi warga dirugikan."],
+      ["Membatalkan layanan dan menjadwalkan ulang bulan depan, karena keselamatan tim lebih utama.",3,"Aman, tetapi warga dirugikan."],
       ["Membatalkan tanpa kabar.",1,"Mengabaikan warga."],
       ["Meminta warga datang ke kantor kecamatan saja.",2,"Memindahkan beban ke warga."],
     ],
@@ -830,7 +830,7 @@ const tkp = [
     o: [
       ["Membacakan isi formulir, menuliskan jawabannya sesuai keterangannya, lalu membacakan ulang sebelum ia membubuhkan cap jempol.",5,"Membantu dan menjaga keabsahan."],
       ["Membantunya mengisi formulir.",4,"Membantu, tanpa memastikan ia memahami isinya."],
-      ["Memintanya kembali bersama anggota keluarga yang dapat membaca dan menulis, agar data yang diisi benar dan dapat dipertanggungjawabkan.",3,"Berhati-hati, tetapi menunda layanan."],
+      ["Memintanya kembali bersama anggota keluarga yang dapat membaca dan menulis.",3,"Berhati-hati, tetapi menunda layanan."],
       ["Meminta pemohon lain membantunya.",2,"Melempar tanggung jawab."],
       ["Menolak karena formulir harus diisi sendiri.",1,"Tidak melayani."],
     ],
@@ -1054,7 +1054,7 @@ const tkp = [
     o: [
       ["Mengingatkan di grup dengan santun agar candaan tidak menyinggung fisik, lalu menyapa rekan tersebut secara pribadi.",5,"Tegas, santun, dan peduli."],
       ["Menyapa rekan tersebut secara pribadi untuk memberi dukungan.",4,"Peduli, tetapi candaan tetap berlanjut."],
-      ["Mengirim stiker lucu untuk mengalihkan topik pembicaraan di grup, agar candaan berhenti tanpa ada yang merasa ditegur secara langsung.",3,"Mengalihkan, tidak menyelesaikan."],
+      ["Mengirim stiker lucu untuk mengalihkan topik pembicaraan di grup.",3,"Mengalihkan, tidak menyelesaikan."],
       ["Diam karena rekan tersebut tidak protes.",2,"Mengira diam berarti setuju."],
       ["Ikut tertawa agar tidak dianggap kaku.",1,"Ikut merendahkan."],
     ],
@@ -1083,7 +1083,7 @@ const tkp = [
       ["Segera melapor ke bagian TI untuk upaya pemulihan, menyusun ulang dari sumber yang ada, dan mulai rutin mencadangkan ke penyimpanan resmi kantor.",5,"Menangani dan mencegah terulang."],
       ["Melapor ke bagian TI dan menunggu hasil pemulihan.",4,"Tepat, tetapi pasif."],
       ["Membawa laptop ke tempat servis umum agar cepat selesai, karena antrean perbaikan di bagian TI kantor biasanya memakan waktu berhari-hari.",2,"Berisiko membocorkan data dinas."],
-      ["Meminta perpanjangan tenggat kepada atasan tanpa mencoba memulihkan data, karena kerusakan perangkat berada di luar kendali Anda sebagai pengguna.",3,"Jujur, tetapi kurang berupaya."],
+      ["Meminta perpanjangan tenggat kepada atasan tanpa mencoba memulihkan data.",3,"Jujur, tetapi kurang berupaya."],
       ["Menyalahkan bagian TI karena laptop tua.",1,"Tidak bertanggung jawab."],
     ],
     p: "Pencadangan rutin adalah kebiasaan dasar pengelolaan data digital.",
@@ -1096,7 +1096,7 @@ const tkp = [
     o: [
       ["Segera memberi tahu rekan untuk membatasi akses hanya pada pegawai yang berwenang dan memeriksa apakah tautan sudah tersebar.",5,"Cepat menutup risiko."],
       ["Memberi tahu rekan bahwa pengaturan aksesnya berisiko.",4,"Benar, tetapi kurang tuntas."],
-      ["Mengunduh salinan berkas tersebut ke komputer Anda sebagai cadangan, agar data tetap aman jika ada pihak luar yang mengubah atau menghapusnya.",2,"Menambah titik kebocoran."],
+      ["Mengunduh salinan berkas tersebut ke komputer Anda sebagai cadangan, agar data tetap aman.",2,"Menambah titik kebocoran."],
       ["Membiarkan karena tautan hanya dibagikan di grup kantor.",3,"Meremehkan risiko."],
       ["Meneruskan tautan ke rekan lain yang membutuhkan.",1,"Memperluas kebocoran."],
     ],
@@ -1278,7 +1278,7 @@ const tkp = [
     o: [
       ["Mendengarkan ceritanya dengan tenang, menjelaskan bahaya ajakan itu, memberi tahu orang tuanya, dan melaporkan akun tersebut.",5,"Melindungi dan mencegah."],
       ["Memberi tahu orang tuanya agar mengawasi kegiatan daringnya.",4,"Tepat, tetapi kurang dialog."],
-      ["Melarangnya bermain gim daring sama sekali mulai hari ini, karena dunia gim penuh dengan pengaruh buruk yang sulit diawasi orang dewasa.",3,"Reaktif tanpa penjelasan."],
+      ["Melarangnya bermain gim daring sama sekali mulai hari ini.",3,"Reaktif tanpa penjelasan."],
       ["Menganggapnya obrolan biasa antarpemain gim.",2,"Meremehkan risiko."],
       ["Membiarkannya bergabung agar ia belajar sendiri.",1,"Membahayakan anak."],
     ],
@@ -1348,7 +1348,7 @@ const tkp = [
     o: [
       ["Menyampaikan dengan tegas tetapi santun bahwa kekerasan terhadap rumah ibadah bukan bahan candaan, dan meminta admin menghapusnya.",5,"Menolak normalisasi kekerasan."],
       ["Meminta admin menghapus meme tersebut secara pribadi.",4,"Tepat, tetapi tidak menyampaikan sikap."],
-      ["Diam karena hanya candaan dan tidak ada yang serius menanggapinya, sehingga teguran justru akan membuat suasana grup menjadi canggung.",2,"Membiarkan normalisasi kekerasan."],
+      ["Diam karena hanya candaan dan tidak ada yang serius menanggapinya.",2,"Membiarkan normalisasi kekerasan."],
       ["Keluar dari grup tanpa berkata apa-apa.",3,"Menghindar."],
       ["Ikut menanggapi dengan emotikon tertawa.",1,"Ikut menormalisasi kekerasan."],
     ],

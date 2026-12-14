@@ -184,10 +184,18 @@ export function periksa(paket) {
     }
     if (panjang > qs.length * BATAS_PANJANG) e.push(`${s}: jawaban terbaik paling panjang di ${panjang}/${qs.length} soal`);
     if (pendek > qs.length * BATAS_PANJANG) e.push(`${s}: jawaban terbaik paling pendek di ${pendek}/${qs.length} soal`);
+    // Kebalikannya juga tidak boleh: opsi terpanjang jangan hampir selalu pengecoh.
+    if (panjang < qs.length * BATAS_MIN_PANJANG) e.push(`${s}: jawaban terbaik hanya ${panjang}/${qs.length} kali paling panjang`);
   }
+  // TKP: opsi terpanjang jangan didominasi skor menengah (2-3), agar tidak menjadi pola tebakan baru.
+  const tkpQ = paket.soal.filter((q) => q.subtes === 'TKP');
+  const tengah = tkpQ.filter((q) => { const L = q.opsi.map((o) => o.teks.length); return [2, 3].includes(q.opsi[L.indexOf(Math.max(...L))].skor); }).length;
+  if (tkpQ.length && tengah > tkpQ.length * BATAS_TENGAH) e.push(`TKP: opsi terpanjang berskor 2-3 di ${tengah}/${tkpQ.length} soal`);
   return e;
 }
 export const BATAS_PANJANG = 0.4;
+export const BATAS_MIN_PANJANG = 0.15;
+export const BATAS_TENGAH = 0.6;
 
 // ---------- SQL ----------
 const lit = (v) => `'${JSON.stringify(v).replaceAll("'", "''")}'::jsonb`;

@@ -761,7 +761,7 @@ const tkp = [
       ["Menjelaskan dengan santun bahwa surat perlu diverifikasi, menanyakan dari mana ia mendapatkannya, dan membantu mengurus surat yang sah.",5,"Teliti tanpa menghakimi."],
       ["Menunda permohonan sampai surat diverifikasi ke instansi penerbit.",4,"Teliti, kurang membantu."],
       ["Menerima surat itu karena pemohon sudah tua dan tampaknya tidak berniat curang.",2,"Mengabaikan keabsahan dokumen."],
-      ["Langsung menolak permohonan dan menyita surat tersebut tanpa banyak penjelasan, karena dokumen palsu tidak boleh diproses dalam kondisi apa pun.",3,"Tegas, tetapi tidak membantu pemohon yang mungkin menjadi korban."],
+      ["Langsung menolak permohonan dan menyita surat tersebut karena dokumen palsu tidak boleh diproses.",3,"Tegas, tetapi tidak membantu pemohon yang mungkin menjadi korban."],
       ["Memarahi pemohon di depan umum.",1,"Mempermalukan."],
     ],
     p: "Ketelitian dokumen dijalankan bersama empati terhadap warga.",
@@ -787,7 +787,7 @@ const tkp = [
     t: "Seorang pemohon ingin berkonsultasi panjang mengenai banyak hal di luar keperluannya hari itu, padahal antrean di belakangnya ramai. Apa yang Anda lakukan?",
     o: [
       ["Menyelesaikan keperluan utamanya, lalu menawarkan waktu konsultasi lanjutan atau mengarahkannya ke meja informasi.",5,"Melayani tanpa merugikan antrean."],
-      ["Menjawab semua pertanyaannya sampai tuntas karena setiap pemohon berhak mendapat penjelasan lengkap, meskipun antrean di belakangnya menjadi lebih lama.",3,"Melayani satu orang, merugikan yang lain."],
+      ["Menjawab semua pertanyaannya sampai tuntas karena setiap pemohon berhak mendapat penjelasan lengkap.",3,"Melayani satu orang, merugikan yang lain."],
       ["Menyelesaikan keperluan utamanya dan memberikan brosur informasi.",4,"Efisien, kurang personal."],
       ["Memotong pembicaraannya dan memanggil nomor berikutnya.",2,"Tidak santun."],
       ["Mengabaikan pertanyaannya.",1,"Tidak melayani."],
@@ -885,7 +885,7 @@ const tkp = [
     t: "Pada hari libur, rekan dari dinas lain menghubungi Anda karena membutuhkan data untuk rapat darurat penanganan bencana esok pagi. Apa yang Anda lakukan?",
     o: [
       ["Menanyakan data yang dibutuhkan, mengirim data yang dapat dibagikan sesuai kewenangan, dan memberi tahu atasan.",5,"Responsif dan tetap sesuai aturan."],
-      ["Mengirim semua data yang ia minta tanpa memeriksa kewenangan, karena situasi darurat bencana membuat prosedur boleh dikesampingkan sepenuhnya.",3,"Responsif, tetapi abai aturan."],
+      ["Mengirim semua data yang ia minta tanpa memeriksa kewenangan, karena situasinya darurat.",3,"Responsif, tetapi abai aturan."],
       ["Berjanji mengirim data pada hari kerja berikutnya.",2,"Tidak responsif dalam keadaan darurat."],
       ["Mengabaikan pesan karena hari libur.",1,"Tidak peduli."],
       ["Mengarahkannya menghubungi atasan Anda.",4,"Benar jalur, kurang membantu langsung."],
@@ -1026,7 +1026,7 @@ const tkp = [
     o: [
       ["Melayaninya sesuai ketentuan yang berlaku dan menjelaskan kepada rekan bahwa penghayat kepercayaan berhak atas layanan yang setara.",5,"Melayani setara sesuai aturan."],
       ["Melayaninya sesuai ketentuan tanpa membahasnya dengan rekan.",4,"Melayani, tanpa memperbaiki pemahaman rekan."],
-      ["Menyarankannya mengisi kolom agama yang paling dekat dengan kepercayaannya agar proses lebih cepat dan tidak menimbulkan pertanyaan di kemudian hari.",2,"Mengabaikan hak warga."],
+      ["Menyarankannya mengisi kolom agama yang paling dekat dengan kepercayaannya agar proses lebih cepat.",2,"Mengabaikan hak warga."],
       ["Menunda layanan sampai ada arahan atasan.",3,"Menunda hak warga."],
       ["Menolak karena tidak sesuai dengan agama yang dikenal.",1,"Diskriminatif."],
     ],
@@ -1054,7 +1054,7 @@ const tkp = [
     o: [
       ["Berbicara baik-baik dengan tuan rumah dan pengurus RT agar disediakan jalur darurat serta pengaturan waktu penutupan.",5,"Menghormati tradisi dan keselamatan."],
       ["Menyampaikan keluhan warga kepada ketua RT.",4,"Tepat, kurang aktif."],
-      ["Membiarkan karena hajatan adat hanya berlangsung sesekali dan warga semestinya memaklumi tradisi yang sudah turun-temurun di kampung ini.",3,"Toleran, mengabaikan keselamatan."],
+      ["Membiarkan karena hajatan adat hanya berlangsung sesekali dan warga semestinya memaklumi.",3,"Toleran, mengabaikan keselamatan."],
       ["Melaporkan tetangga kepada polisi.",2,"Konfrontatif."],
       ["Membongkar sendiri penutup jalan.",1,"Merusak hubungan."],
     ],
@@ -1068,7 +1068,7 @@ const tkp = [
     o: [
       ["Menyambut para tetua dengan hormat, menyesuaikan agenda hari itu, dan ke depan menyepakati jadwal rapat yang memperhitungkan waktu ritual.",5,"Menghormati adat dan memperbaiki perencanaan."],
       ["Menyambut para tetua dan melanjutkan rapat sesuai agenda yang tersisa.",4,"Menghormati, tanpa perbaikan jadwal."],
-      ["Meminta para tetua datang tepat waktu pada rapat berikutnya karena jadwal kantor sudah ditetapkan dan peserta lain juga memiliki pekerjaan yang harus diselesaikan.",3,"Kurang memahami adat."],
+      ["Meminta para tetua datang tepat waktu pada rapat berikutnya karena jadwal kantor sudah ditetapkan.",3,"Kurang memahami adat."],
       ["Membatalkan rapat dan menjadwalkannya ulang tanpa konsultasi.",2,"Tidak menghargai kehadiran tetua."],
       ["Ikut menggerutu di depan para tetua.",1,"Tidak menghormati."],
     ],
@@ -1082,7 +1082,7 @@ const tkp = [
     o: [
       ["Menjelaskan dengan santun bahwa akun bersifat pribadi, lalu mengusulkan pendelegasian akses resmi melalui admin sistem.",5,"Menjaga keamanan dengan solusi."],
       ["Menolak memberikan kata sandi dengan santun.",4,"Benar, kurang solusi."],
-      ["Memberikan kata sandi karena yang meminta adalah atasan langsung, lalu menggantinya segera setelah Anda kembali bekerja dari cuti.",2,"Melanggar keamanan akun."],
+      ["Memberikan kata sandi karena yang meminta adalah atasan langsung, lalu menggantinya setelah cuti.",2,"Melanggar keamanan akun."],
       ["Menunda cuti agar tidak perlu memberikan kata sandi.",3,"Mengorbankan hak tanpa menyelesaikan masalah."],
       ["Menuliskan kata sandi di kertas dan menyimpannya di meja.",1,"Sangat tidak aman."],
     ],
@@ -1166,7 +1166,7 @@ const tkp = [
     o: [
       ["Tidak mencolokkan flashdisk ke komputer yang terhubung sistem, lalu menawarkan cara aman seperti mengirim berkas melalui kanal resmi atau perangkat terpisah.",5,"Menjaga keamanan sistem dan tetap membantu."],
       ["Menolak dengan sopan dan menjelaskan risiko keamanannya.",4,"Aman, kurang solusi."],
-      ["Mencolokkan flashdisk setelah memindainya dengan antivirus, karena warga sangat membutuhkan dokumennya dan antivirus kantor biasanya sudah cukup untuk menangkal ancaman.",2,"Tetap berisiko bagi sistem."],
+      ["Mencolokkan flashdisk setelah memindainya dengan antivirus, karena warga sangat membutuhkan dokumennya.",2,"Tetap berisiko bagi sistem."],
       ["Meminta warga mencetak di tempat fotokopi terdekat.",3,"Aman, tetapi kurang membantu."],
       ["Langsung mencolokkan flashdisk agar warga cepat terlayani.",1,"Membahayakan sistem."],
     ],
@@ -1180,7 +1180,7 @@ const tkp = [
     o: [
       ["Tidak menyukai, mengomentari, atau membagikan unggahan itu, serta melepas penandaan, karena ASN wajib netral.",5,"Menjaga netralitas secara konsisten."],
       ["Tidak memberikan tanda suka maupun komentar.",4,"Netral, tetapi masih tertanda."],
-      ["Memberi tanda suka saja karena hanya bentuk dukungan pertemanan, bukan ajakan memilih calon tertentu kepada pengikut akun Anda.",2,"Melanggar netralitas."],
+      ["Memberi tanda suka saja karena itu hanya bentuk dukungan pertemanan.",2,"Melanggar netralitas."],
       ["Membagikan unggahan dengan keterangan \"bukan dukungan\".",1,"Tetap menyebarkan kampanye."],
       ["Memblokir akun teman tersebut.",3,"Berlebihan."],
     ],
@@ -1222,7 +1222,7 @@ const tkp = [
     o: [
       ["Menjalankan tugas baru dengan sungguh-sungguh sambil mempelajari bidangnya, dan menyampaikan aspirasi karier melalui jalur resmi.",5,"Adaptif dan profesional."],
       ["Menjalankan tugas baru sambil mempelajari bidangnya.",4,"Adaptif."],
-      ["Menjalankan tugas seadanya sambil menunggu kesempatan mengajukan pindah kembali, karena pekerjaan di unit baru tidak sesuai dengan kompetensi Anda.",2,"Setengah hati."],
+      ["Menjalankan tugas seadanya sambil menunggu kesempatan mengajukan pindah kembali.",2,"Setengah hati."],
       ["Menolak mutasi.",1,"Tidak taat."],
       ["Meminta bantuan kenalan pejabat agar dimutasi kembali.",3,"Memakai jalur tidak resmi."],
     ],
@@ -1306,7 +1306,7 @@ const tkp = [
     o: [
       ["Menolak ikut, mengingatkan bahwa setiap warga berhak beribadah, dan melapor kepada aparat bila rencana pembubaran berlanjut.",5,"Menolak intoleransi dan mencegah."],
       ["Menolak ikut dan mengajak warga lain tidak ikut.",4,"Menolak, belum mencegah."],
-      ["Mengusulkan agar perayaan dibatasi waktunya supaya tidak mengganggu, sehingga tokoh itu dan warganya tidak perlu membubarkan secara paksa.",3,"Kompromi yang membatasi hak."],
+      ["Mengusulkan agar perayaan dibatasi waktunya supaya tidak mengganggu warga lain.",3,"Kompromi yang membatasi hak."],
       ["Tidak ikut tetapi diam saja.",2,"Pasif."],
       ["Ikut karena diajak tokoh kampung.",1,"Ikut intoleran."],
     ],
@@ -1320,7 +1320,7 @@ const tkp = [
     o: [
       ["Menolak tegas, mengingatkan bahaya dan larangan bergabung dengan kelompok teror, dan melaporkannya kepada pihak berwenang.",5,"Tegas dan mencegah."],
       ["Menolak tegas dan berusaha menyadarkannya.",4,"Menolak, tanpa melapor."],
-      ["Menolak dengan halus agar pertemanan tetap terjaga, lalu tidak membahas hal itu lagi karena setiap orang berhak menentukan jalan hidupnya sendiri.",2,"Membiarkan bahaya."],
+      ["Menolak dengan halus agar pertemanan tetap terjaga, lalu tidak membahasnya lagi.",2,"Membiarkan bahaya."],
       ["Memutus komunikasi tanpa berbuat apa-apa.",3,"Melindungi diri saja."],
       ["Mempertimbangkan ajakan tersebut.",1,"Berbahaya."],
     ],
@@ -1335,7 +1335,7 @@ const tkp = [
       ["Membantah dengan argumen kemanusiaan dan ajaran agama yang damai, meminta admin bertindak, dan melaporkan bila ada ajakan nyata.",5,"Melawan narasi dan bertindak."],
       ["Membantah pernyataan itu di forum.",4,"Melawan narasi."],
       ["Keluar dari forum agar tidak terlibat.",3,"Menghindar."],
-      ["Diam karena takut dianggap tidak paham agama dan khawatir perdebatan di forum akan semakin panas bila ada yang membantah pernyataan tersebut.",2,"Membiarkan narasi kekerasan."],
+      ["Diam karena takut dianggap tidak paham agama dan khawatir perdebatan semakin panas.",2,"Membiarkan narasi kekerasan."],
       ["Ikut menyetujui agar diterima di forum.",1,"Mendukung kekerasan."],
     ],
     p: "Narasi yang membenarkan pembunuhan harus dilawan.",
