@@ -25,7 +25,7 @@ const twk = [
     a: "Nasionalisme",
     t: "Seorang pemuda dari desa Anda ditawari pekerjaan bergaji tinggi oleh perusahaan asing yang ternyata melakukan penangkapan ikan ilegal di perairan Indonesia. Keluarganya sangat membutuhkan penghasilan.\nNasihat paling tepat dari Anda sebagai ASN di dinas kelautan adalah ....",
     o: [
-      "Menjelaskan bahwa kegiatan itu melanggar hukum dan merugikan bangsa, lalu membantu mencarikan alternatif pekerjaan atau program pemberdayaan nelayan yang sah.",
+      "Menjelaskan bahwa kegiatan itu melanggar hukum dan merugikan bangsa, lalu membantu mencarikan pekerjaan atau program pemberdayaan yang sah.",
       "Membiarkan karena kebutuhan ekonomi keluarga lebih penting.",
       "Melarangnya tanpa memberi alternatif.",
       "Menyarankan bekerja sebentar untuk mengumpulkan modal.",
@@ -48,7 +48,7 @@ const twk = [
       "Mengusulkan pemakaian kain batik lokal dengan menyampaikan data harga, kualitas, dan dampaknya bagi perekonomian pengrajin daerah.",
       "Mengikuti pilihan mayoritas karena itu keputusan demokratis.",
       "Memaksakan batik lokal tanpa mendengar pendapat pegawai.",
-      "Menggabungkan dua merek agar semua pihak puas walau anggaran membengkak.",
+      "Menggabungkan kedua pilihan, sebagian seragam memakai merek luar dan sebagian batik lokal, agar semua pihak puas walau anggaran membengkak.",
       "Membatalkan pengadaan seragam.",
     ],
     j: [
@@ -106,7 +106,7 @@ const twk = [
     t: "Pada lomba desain logo hari jadi kabupaten, sebuah karya menggabungkan motif khas beberapa suku yang hidup di kabupaten itu. Sebagian juri ingin karya yang hanya menampilkan motif suku mayoritas.\nPandangan paling tepat adalah ....",
     o: [
       "Karya yang merepresentasikan keberagaman suku di kabupaten lebih mencerminkan persatuan dan rasa memiliki seluruh warga.",
-      "Motif suku mayoritas lebih tepat karena mewakili sebagian besar warga.",
+      "Motif suku mayoritas lebih tepat karena mewakili sebagian besar warga, sehingga logo lebih mudah dikenali sebagai identitas kabupaten.",
       "Logo sebaiknya tidak memuat unsur budaya apa pun agar netral.",
       "Penilaian logo cukup berdasarkan estetika tanpa mempertimbangkan makna.",
       "Juri sebaiknya memilih karya yang paling banyak disukai di media sosial.",
@@ -147,7 +147,7 @@ const twk = [
     o: [
       "Menolak kuitansi kosong dan meminta kuitansi yang diisi toko sesuai transaksi sebenarnya.",
       "Menerima dan mengisinya sesuai harga sebenarnya.",
-      "Menerima dan mengisinya sedikit lebih tinggi untuk menutup biaya tak terduga.",
+      "Menerima dan mengisinya sedikit lebih tinggi dari harga sebenarnya untuk menutup biaya tak terduga kegiatan.",
       "Menerima untuk berjaga-jaga tanpa digunakan.",
       "Menyerahkannya kepada atasan agar memutuskan.",
     ],
@@ -169,7 +169,7 @@ const twk = [
       "Meminjam sebentar karena akan dikembalikan utuh.",
       "Meminjam setelah meminta izin lisan kepada rekan bendahara.",
       "Meminjam sebagian kecil saja.",
-      "Meminjam dan mencatatnya sebagai utang pribadi di buku catatan sendiri.",
+      "Meminjam sebentar dan mencatatnya sebagai utang pribadi di buku catatan sendiri, lalu mengembalikannya utuh sebelum dana kegiatan itu benar-benar digunakan.",
     ],
     j: [
       ["konsep-keliru","Menggunakan uang negara untuk pribadi tetap penyalahgunaan walau dikembalikan."],
@@ -188,7 +188,7 @@ const twk = [
       "Menolak menandatangani atas namanya dan menjelaskan bahwa daftar hadir adalah dokumen resmi yang menjadi dasar pembayaran.",
       "Menandatangani karena hanya sekali.",
       "Menandatangani lalu memberi tahu atasan.",
-      "Menolak dan meminta panitia menghapus namanya dari daftar.",
+      "Menolak menandatangani dan meminta panitia menghapus nama rekan itu dari daftar, agar honor rapat tidak dibayarkan secara keliru.",
       "Menandatangani dengan paraf saja agar tidak sama persis.",
     ],
     j: [
@@ -208,7 +208,7 @@ const twk = [
       "Menegur dan menindak sesuai tata tertib ujian, mencatatnya dalam berita acara seperti peserta lain.",
       "Pura-pura tidak melihat karena menghormati senior.",
       "Menegur secara halus tanpa mencatat pelanggaran.",
-      "Melaporkannya setelah ujian selesai tanpa menegur saat itu.",
+      "Melaporkannya kepada panitia setelah ujian selesai tanpa menegur saat itu, agar peserta lain tidak terganggu.",
       "Mengambil ponselnya tanpa berkata apa pun.",
     ],
     j: [
@@ -247,7 +247,7 @@ const twk = [
     o: [
       "Mendonorkan darah dan mengajak rekan kantor yang memenuhi syarat untuk ikut donor melalui kegiatan bersama PMI.",
       "Menunggu ada keluarga yang membutuhkan baru mendonorkan darah.",
-      "Membagikan informasi kekurangan darah di media sosial tanpa ikut donor.",
+      "Membagikan informasi kekurangan darah di media sosial seluas-luasnya agar lebih banyak orang yang tergerak untuk donor.",
       "Menyumbang uang kepada PMI sebagai pengganti donor.",
       "Menganggap urusan stok darah tanggung jawab rumah sakit.",
     ],
@@ -268,7 +268,7 @@ const twk = [
       "Mengikuti simulasi dengan sungguh-sungguh dan mengajak rekan memahami jalur evakuasi serta titik kumpul.",
       "Mengikuti simulasi hanya untuk absensi.",
       "Tidak mengikuti karena pekerjaan menumpuk.",
-      "Mengusulkan simulasi dihapus agar tidak mengganggu pelayanan.",
+      "Mengusulkan simulasi dihapus atau cukup diganti dengan pembagian brosur evakuasi agar tidak mengganggu pelayanan.",
       "Mengikuti simulasi sambil merekam video untuk media sosial.",
     ],
     j: [
@@ -288,7 +288,7 @@ const twk = [
       "Melaporkan kepada pengelola dan aparat setempat, serta mengusulkan kegiatan positif bagi remaja bersama pengurus lingkungan.",
       "Menangkap remaja tersebut dan menghukum mereka sendiri.",
       "Membiarkan karena bukan fasilitas milik pribadi.",
-      "Mengusulkan taman ditutup agar tidak dirusak lagi.",
+      "Mengusulkan taman ditutup sementara pada malam hari dan dipagari, agar fasilitas yang baru dibangun tidak dirusak lagi oleh remaja.",
       "Mengunggah foto wajah remaja itu di media sosial agar jera.",
     ],
     j: [
@@ -366,7 +366,7 @@ const twk = [
     t: "Rumusan Pancasila sebagai dasar negara yang sah dan berlaku hingga kini ditetapkan oleh PPKI pada tanggal ....",
     o: [
       "18 Agustus 1945, bersamaan dengan pengesahan UUD 1945 yang memuatnya dalam Pembukaan.",
-      "1 Juni 1945, saat pidato Ir. Soekarno di sidang BPUPKI.",
+      "1 Juni 1945, saat Ir. Soekarno menyampaikan pidato tentang dasar negara dalam sidang BPUPKI.",
       "22 Juni 1945, saat penandatanganan Piagam Jakarta.",
       "17 Agustus 1945, saat Proklamasi Kemerdekaan.",
       "5 Juli 1959, saat Dekret Presiden.",
@@ -386,7 +386,7 @@ const twk = [
     t: "Seorang pengusaha tambang menguasai sumber mata air yang selama ini dipakai warga beberapa desa dan menjual airnya kepada warga dengan harga tinggi.\nPrinsip UUD 1945 yang paling relevan untuk menilai kasus ini adalah ....",
     o: [
       "Pasal 33 ayat (3): bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.",
-      "Pasal 28H ayat (4): setiap orang berhak mempunyai hak milik pribadi yang tidak boleh diambil alih sewenang-wenang.",
+      "Pasal 28H ayat (4): setiap orang berhak mempunyai hak milik pribadi dan hak milik tersebut tidak boleh diambil alih secara sewenang-wenang oleh siapa pun.",
       "Pasal 27 ayat (2): tiap warga negara berhak atas pekerjaan dan penghidupan yang layak.",
       "Pasal 31 ayat (1): setiap warga negara berhak mendapat pendidikan.",
       "Pasal 30 ayat (1): hak dan kewajiban warga dalam pertahanan negara.",
@@ -467,7 +467,7 @@ const twk = [
     o: [
       "Warga berbagai suku di sebuah kelurahan bergotong royong membangun posyandu dan menyelesaikan perbedaan pendapat melalui musyawarah.",
       "Warga sebuah desa menolak menerima pegawai dari daerah lain.",
-      "Sebuah kelompok menuntut daerahnya hanya dipimpin oleh suku tertentu.",
+      "Sebuah kelompok menuntut daerahnya selalu dipimpin oleh putra daerah dari suku tertentu agar kepentingan warga asli lebih terlindungi.",
       "Warga berlomba memasang bendera partai di sepanjang jalan.",
       "Sebuah komunitas melarang anggotanya menikah dengan suku lain.",
     ],
@@ -526,7 +526,7 @@ const twk = [
     t: "Kata yang bercetak miring dalam kalimat \"Pemerintah berupaya *meminimalkan* dampak banjir\" paling tepat bermakna ....",
     o: [
       "mengurangi sampai sekecil mungkin",
-      "menghilangkan sama sekali",
+      "menghilangkan sama sekali hingga tidak bersisa",
       "memperkirakan besarnya",
       "menunda terjadinya",
       "mengalihkan ke tempat lain",
@@ -569,7 +569,7 @@ const twk = [
       "Daur ulang adalah solusi utama masalah sampah plastik.",
       "Semua jenis plastik dapat didaur ulang secara ekonomis.",
       "Banyak orang tidak peduli terhadap sampah plastik.",
-      "Plastik sekali pakai harus dilarang di seluruh Indonesia.",
+      "Plastik sekali pakai harus segera dilarang di seluruh Indonesia karena daur ulang terbukti gagal mengatasinya.",
     ],
     j: [
       ["salah-tanda","Ini anggapan yang dibantah oleh paragraf."],
@@ -775,7 +775,7 @@ const tkp = [
       ["Membantunya mengajukan melalui perangkat kantor, memastikan datanya benar, dan mengusulkan pojok layanan pendampingan digital.",5,"Inklusif dan mendorong perbaikan."],
       ["Membantunya mengajukan melalui perangkat kantor.",4,"Membantu, tanpa perbaikan sistem."],
       ["Menyarankan ia meminta bantuan anaknya.",3,"Membebani keluarga."],
-      ["Memberi brosur cara memakai aplikasi.",2,"Kurang membantu."],
+      ["Memberi brosur berisi langkah-langkah memakai aplikasi, agar ia dapat mempelajarinya di rumah dan mengajukan permohonan sendiri pada kesempatan berikutnya.",2,"Kurang membantu."],
       ["Menyampaikan bahwa layanan hanya melalui aplikasi.",1,"Mengabaikan warga rentan."],
     ],
     p: "Layanan digital yang tetap inklusif.",
@@ -788,7 +788,7 @@ const tkp = [
     o: [
       ["Memverifikasi kesalahan, memperbaikinya sesuai prosedur, memberi tahu warga perkembangannya, dan menginformasikan rekan setelah ia kembali.",5,"Mengutamakan warga dan tetap koordinatif."],
       ["Memperbaiki kesalahan dan memberi tahu warga.",4,"Solutif, kurang koordinasi."],
-      ["Mencatat pengaduan dan menunggu rekan kembali.",3,"Tertib, tetapi warga menunggu."],
+      ["Mencatat pengaduan warga secara lengkap dan menunggu rekan kembali dari cuti, karena rekan tersebut yang memproses berkas dan paling memahami letak kesalahannya.",3,"Tertib, tetapi warga menunggu."],
       ["Meminta warga datang lagi setelah rekan kembali.",2,"Membebani warga."],
       ["Menyampaikan bahwa itu bukan kesalahan Anda.",1,"Tidak bertanggung jawab."],
     ],
@@ -801,7 +801,7 @@ const tkp = [
     t: "Seorang kepala sekolah yang Anda kenal meminta agar izin operasional sekolahnya diproses tanpa visitasi karena \"sudah pasti layak\". Apa yang Anda lakukan?",
     o: [
       ["Menjelaskan dengan santun bahwa visitasi adalah bagian prosedur, lalu membantu menjadwalkan visitasi secepatnya.",5,"Adil, tegas, dan membantu."],
-      ["Menjelaskan bahwa visitasi wajib dilakukan.",4,"Tegas, kurang solutif."],
+      ["Menjelaskan kepada pemohon bahwa visitasi wajib dilakukan sesuai prosedur dan permohonan tidak dapat diproses sebelum visitasi selesai dilaksanakan.",4,"Tegas, kurang solutif."],
       ["Meminta pendapat atasan.",3,"Ragu menerapkan aturan yang jelas."],
       ["Memproses dengan visitasi singkat formalitas.",2,"Mengurangi kualitas pemeriksaan."],
       ["Memproses tanpa visitasi karena kenal baik.",1,"Melanggar prosedur."],
@@ -816,7 +816,7 @@ const tkp = [
     o: [
       ["Tetap tenang dan sopan, menjelaskan dasar penolakan beserta langkah yang dapat ia tempuh, termasuk saluran pengaduan resmi.",5,"Profesional dan transparan."],
       ["Tetap tenang dan menjelaskan dasar penolakan.",4,"Profesional, kurang solutif."],
-      ["Meminta atasan menangani pemohon.",3,"Melempar penanganan."],
+      ["Meminta atasan untuk menangani pemohon tersebut, karena atasan memiliki kewenangan lebih besar untuk menjelaskan dasar penolakan dan meredakan situasi yang memanas.",3,"Melempar penanganan."],
       ["Memintanya berhenti merekam.",2,"Defensif."],
       ["Menyetujui permohonan agar tidak viral.",1,"Melanggar aturan karena tekanan."],
     ],
@@ -830,7 +830,7 @@ const tkp = [
     o: [
       ["Menolak dan mengusulkan pembagian kuesioner secara acak kepada semua pemohon agar hasilnya objektif dan berguna untuk perbaikan.",5,"Objektif dan berorientasi perbaikan."],
       ["Membagikan kuesioner kepada semua pemohon.",4,"Objektif, tanpa menjelaskan alasan."],
-      ["Membagikan kepada sebagian pemohon secara acak tanpa menegur rekan.",3,"Cukup objektif, kurang tegas."],
+      ["Membagikan kuesioner kepada sebagian pemohon yang dipilih secara acak tanpa menegur rekan, karena yang terpenting hasil survei tetap objektif dan dapat dipakai.",3,"Cukup objektif, kurang tegas."],
       ["Mengikuti saran rekan agar nilai kantor baik.",2,"Manipulatif."],
       ["Mengisi sendiri kuesioner dengan nilai tinggi.",1,"Tidak jujur."],
     ],
@@ -857,7 +857,7 @@ const tkp = [
     t: "Dalam rapat, atasan memuji ide yang sebenarnya pertama kali diusulkan rekan Anda, tetapi atasan mengira ide itu dari Anda. Apa yang Anda lakukan?",
     o: [
       ["Menyampaikan bahwa ide tersebut berasal dari rekan Anda dan mendukungnya untuk memaparkan lebih lanjut.",5,"Jujur dan menghargai kontribusi rekan."],
-      ["Meluruskan setelah rapat kepada atasan secara pribadi.",4,"Jujur, tetapi tidak terbuka."],
+      ["Meluruskan hal tersebut setelah rapat kepada atasan secara pribadi, agar atasan tidak merasa dipermalukan di depan peserta rapat lainnya.",4,"Jujur, tetapi tidak terbuka."],
       ["Memberi tahu rekan bahwa ia perlu mengklaim idenya.",3,"Membiarkan kesalahpahaman sementara."],
       ["Diam karena tidak ingin mempermalukan atasan.",2,"Membiarkan ketidakadilan."],
       ["Menerima pujian tersebut.",1,"Tidak jujur."],
@@ -871,7 +871,7 @@ const tkp = [
     t: "Anda akan melakukan survei lapangan ke beberapa desa. Rekan menyarankan langsung datang tanpa memberi tahu perangkat desa agar lebih cepat. Apa yang Anda lakukan?",
     o: [
       ["Berkoordinasi lebih dulu dengan perangkat desa untuk menjelaskan tujuan, menyepakati jadwal, dan meminta pendampingan.",5,"Membangun hubungan baik dengan mitra lapangan."],
-      ["Memberi tahu perangkat desa melalui pesan singkat sebelum datang.",4,"Koordinatif, kurang lengkap."],
+      ["Memberi tahu perangkat desa melalui pesan singkat sebelum datang, agar mereka mengetahui jadwal survei dan dapat menyiapkan warga yang akan didata.",4,"Koordinatif, kurang lengkap."],
       ["Datang langsung lalu melapor ke kantor desa.",3,"Kurang menghormati mitra."],
       ["Datang langsung tanpa memberi tahu.",2,"Mengabaikan koordinasi."],
       ["Meminta perangkat desa mengisi data survei sendiri.",1,"Melempar tugas."],
@@ -887,7 +887,7 @@ const tkp = [
       ["Berterima kasih atas masukan, mengakui kekurangan, memperbarui data, dan mengajaknya berdiskusi untuk sinkronisasi data ke depan.",5,"Terbuka dan membangun kerja sama."],
       ["Berterima kasih dan memperbarui data.",4,"Terbuka, tanpa membangun hubungan."],
       ["Memperbarui data tanpa menanggapi.",3,"Memperbaiki, kurang komunikatif."],
-      ["Menjelaskan alasan data belum mutakhir.",2,"Defensif."],
+      ["Menjelaskan kepada rekan tersebut alasan data belum mutakhir, yaitu karena laporan dari unit lain terlambat masuk, agar ia memahami kendala yang Anda hadapi.",2,"Defensif."],
       ["Membalas dengan mengkritik laporan unitnya.",1,"Merusak hubungan."],
     ],
     p: "Terbuka terhadap masukan dan menjaga hubungan kerja.",
@@ -899,7 +899,7 @@ const tkp = [
     t: "Dalam tugas kelompok pelatihan, salah satu anggota tidak berkontribusi. Apa yang Anda lakukan?",
     o: [
       ["Mengajaknya berdiskusi, menanyakan kendala, dan memberinya bagian tugas yang sesuai kemampuannya.",5,"Melibatkan semua anggota."],
-      ["Membagi ulang tugas secara jelas dalam kelompok.",4,"Terstruktur, kurang personal."],
+      ["Membagi ulang tugas secara jelas dalam kelompok beserta tenggat masing-masing, agar setiap anggota tahu tanggung jawabnya sendiri.",4,"Terstruktur, kurang personal."],
       ["Mengingatkannya dalam grup.",3,"Mengingatkan, kurang efektif."],
       ["Melaporkannya kepada fasilitator.",2,"Melompati upaya internal."],
       ["Mengerjakan bagiannya tanpa berkata apa-apa.",1,"Tidak menyelesaikan masalah."],
@@ -914,7 +914,7 @@ const tkp = [
     o: [
       ["Mendukung kerja sama dengan kesepakatan tertulis tentang tujuan dan penggunaan data, serta melihat kritik sebagai bahan perbaikan program.",5,"Terbuka terhadap evaluasi eksternal."],
       ["Mendukung kerja sama dengan persetujuan atasan.",4,"Terbuka, kurang terstruktur."],
-      ["Mendukung asalkan hasilnya dibahas internal dulu.",3,"Kolaboratif, tetapi defensif."],
+      ["Mendukung kerja sama tersebut asalkan seluruh hasil penelitian dibahas secara internal lebih dulu, agar temuan yang kurang baik tidak langsung menimbulkan polemik di masyarakat.",3,"Kolaboratif, tetapi defensif."],
       ["Menunda sampai program selesai.",2,"Melewatkan kesempatan perbaikan."],
       ["Menolak kerja sama agar dinas tidak dikritik.",1,"Menutup diri."],
     ],
@@ -926,8 +926,8 @@ const tkp = [
     dl: "Grup koordinasi vs informasi berlebih",
     t: "Grup percakapan koordinasi lintas instansi yang Anda kelola dipenuhi pesan di luar topik sehingga informasi penting tenggelam. Apa yang Anda lakukan?",
     o: [
-      ["Menyepakati aturan grup bersama anggota, membuat ringkasan informasi penting secara berkala, dan menyediakan kanal terpisah untuk obrolan umum.",5,"Memperbaiki komunikasi jejaring."],
-      ["Mengingatkan anggota agar fokus pada topik.",4,"Tepat, kurang sistematis."],
+      ["Menyepakati aturan grup bersama anggota, membuat ringkasan informasi penting, dan menyediakan kanal terpisah untuk obrolan umum.",5,"Memperbaiki komunikasi jejaring."],
+      ["Mengingatkan anggota secara berkala agar fokus pada topik grup, karena grup koordinasi dibuat khusus untuk menyampaikan informasi pekerjaan saja.",4,"Tepat, kurang sistematis."],
       ["Menyematkan pesan penting saja.",3,"Membantu sebagian."],
       ["Membiarkan karena sulit diatur.",2,"Pasif."],
       ["Mengeluarkan anggota yang sering mengirim pesan di luar topik.",1,"Merusak hubungan."],
@@ -941,7 +941,7 @@ const tkp = [
     t: "Rekan seangkatan Anda dipromosikan lebih dulu. Beberapa rekan lain mulai bergosip bahwa ia \"dekat dengan pimpinan\". Apa yang Anda lakukan?",
     o: [
       ["Memberi selamat dengan tulus, tidak ikut bergosip, dan belajar dari pencapaiannya.",5,"Menjaga hubungan kerja yang sehat."],
-      ["Memberi selamat dan tidak ikut bergosip.",4,"Positif, tanpa pembelajaran."],
+      ["Memberi selamat dengan tulus dan tidak ikut bergosip, sambil menyampaikan bahwa kerja kerasnya memang layak dihargai.",4,"Positif, tanpa pembelajaran."],
       ["Tidak ikut bergosip, tetapi menjaga jarak.",3,"Netral, kurang membangun hubungan."],
       ["Ikut mendengarkan gosip tanpa berkomentar.",2,"Membiarkan suasana negatif."],
       ["Ikut bergosip.",1,"Merusak hubungan kerja."],
@@ -956,7 +956,7 @@ const tkp = [
     o: [
       ["Menyusun ringkasan dengan bahasa sederhana dan contoh, lalu mengadakan pertemuan untuk menjelaskan dan mendengar masukan mereka.",5,"Membangun kemitraan yang setara."],
       ["Menjelaskan istilah teknis saat pertemuan.",4,"Membantu, kurang sistematis."],
-      ["Meminta ketua kelompok menjelaskan kepada anggota.",3,"Melempar tugas."],
+      ["Meminta ketua kelompok tani menjelaskan isi dokumen kepada anggotanya, karena ketua lebih dekat dengan anggota dan memahami bahasa yang mereka gunakan sehari-hari.",3,"Melempar tugas."],
       ["Menyerahkan dokumen apa adanya.",2,"Kurang peduli."],
       ["Menganggap kelompok tani tidak perlu memahami detail.",1,"Meremehkan mitra."],
     ],
@@ -984,7 +984,7 @@ const tkp = [
     o: [
       ["Meminta forum memberi kesempatan usulan itu dibahas, menyampaikan alasan Anda melihatnya masuk akal, dan menghormati hasil musyawarah.",5,"Mendorong musyawarah yang adil."],
       ["Mendukung usulan tersebut di forum.",4,"Mendukung, tanpa membuka ruang diskusi."],
-      ["Menyampaikan dukungan secara pribadi kepada warga tersebut.",3,"Empatik, tetapi tidak di forum."],
+      ["Menyampaikan dukungan secara pribadi kepada warga tersebut setelah forum selesai, agar ia tetap merasa dihargai tanpa membuat suasana musyawarah menjadi tegang.",3,"Empatik, tetapi tidak di forum."],
       ["Diam karena mayoritas menolak.",2,"Membiarkan ketidakadilan."],
       ["Ikut menolak tanpa mempertimbangkan.",1,"Diskriminatif."],
     ],
@@ -1025,7 +1025,7 @@ const tkp = [
     t: "Panitia acara kantor menetapkan iuran yang sama untuk semua pegawai. Beberapa pegawai honorer merasa berat. Apa yang Anda lakukan?",
     o: [
       ["Mengusulkan iuran sukarela atau proporsional sesuai kemampuan dan menjaga kerahasiaan besarnya iuran masing-masing.",5,"Adil dan peka terhadap kemampuan rekan."],
-      ["Mengusulkan pegawai honorer dibebaskan dari iuran.",4,"Peduli, tetapi berpotensi menimbulkan sekat."],
+      ["Mengusulkan agar pegawai honorer dibebaskan dari iuran, karena penghasilan mereka lebih kecil dan kekurangannya dapat ditanggung oleh pegawai lain.",4,"Peduli, tetapi berpotensi menimbulkan sekat."],
       ["Membayarkan iuran untuk satu rekan honorer.",3,"Membantu individu, tidak menyelesaikan masalah."],
       ["Mengikuti keputusan panitia.",2,"Pasif."],
       ["Menganggap iuran sama adalah adil.",1,"Tidak peka."],
@@ -1039,7 +1039,7 @@ const tkp = [
     t: "Dalam acara kantor, panitia hanya memutar musik dari satu daerah. Beberapa rekan dari daerah lain merasa kurang dilibatkan. Apa yang Anda lakukan?",
     o: [
       ["Mengusulkan agar acara menampilkan ragam musik atau kesenian dari berbagai daerah asal pegawai.",5,"Merayakan keberagaman."],
-      ["Mengusulkan musik nasional yang dikenal semua.",4,"Netral, kurang merayakan keragaman."],
+      ["Mengusulkan agar acara cukup menampilkan musik nasional yang dikenal semua pegawai, sehingga tidak ada daerah tertentu yang merasa diistimewakan.",4,"Netral, kurang merayakan keragaman."],
       ["Mengajak rekan dari daerah lain menikmati acara.",3,"Menjaga suasana, tanpa perubahan."],
       ["Diam karena hanya acara hiburan.",2,"Kurang peka."],
       ["Menganggap rekan tersebut berlebihan.",1,"Tidak menghargai perasaan rekan."],
@@ -1053,7 +1053,7 @@ const tkp = [
     t: "Terjadi longsor di desa yang warganya berbeda suku dengan mayoritas warga di wilayah Anda. Penggalangan bantuan di lingkungan Anda sepi. Apa yang Anda lakukan?",
     o: [
       ["Menggalang bantuan bersama pengurus lingkungan dan menyampaikan bahwa kemanusiaan tidak memandang suku.",5,"Solidaritas lintas kelompok."],
-      ["Menyumbang secara pribadi melalui lembaga resmi.",4,"Peduli, cakupan terbatas."],
+      ["Menyumbang secara pribadi melalui lembaga resmi yang menyalurkan bantuan ke desa tersebut, karena cara ini paling cepat dan dapat dipertanggungjawabkan.",4,"Peduli, cakupan terbatas."],
       ["Membagikan informasi penggalangan di media sosial.",3,"Membantu sebagian."],
       ["Menunggu ada penggalangan resmi.",2,"Pasif."],
       ["Menganggap itu urusan warga desa tersebut.",1,"Tidak peduli."],
@@ -1083,7 +1083,7 @@ const tkp = [
       ["Mempelajari panduan, meminta pendampingan admin, berlatih dengan data uji, dan memeriksa ulang input sebelum disimpan.",5,"Belajar aktif dan teliti."],
       ["Meminta pendampingan admin.",4,"Mau belajar, kurang mandiri."],
       ["Meminta rekan menginput data Anda.",3,"Bergantung pada orang lain."],
-      ["Tetap membuat laporan manual sebagai cadangan.",2,"Setengah hati beradaptasi."],
+      ["Tetap membuat laporan manual sebagai cadangan di samping input aplikasi, karena data dalam aplikasi baru belum tentu tersimpan dengan benar dan lengkap.",2,"Setengah hati beradaptasi."],
       ["Menunda input sampai akhir bulan.",1,"Menghambat sistem."],
     ],
     p: "Beradaptasi dengan sistem baru secara aktif.",
@@ -1109,7 +1109,7 @@ const tkp = [
     t: "Atasan Anda membagikan berita di grup kantor yang ternyata hoaks. Rekan-rekan mulai meneruskannya. Apa yang Anda lakukan?",
     o: [
       ["Menyampaikan secara santun dan pribadi kepada atasan disertai tautan klarifikasi, lalu menyarankan klarifikasi di grup.",5,"Santun dan menghentikan penyebaran."],
-      ["Mengirim tautan klarifikasi di grup dengan bahasa santun.",4,"Menghentikan penyebaran, kurang menjaga perasaan atasan."],
+      ["Mengirim tautan klarifikasi langsung di grup dengan bahasa yang santun, agar seluruh anggota grup segera mengetahui bahwa informasi tersebut tidak benar.",4,"Menghentikan penyebaran, kurang menjaga perasaan atasan."],
       ["Tidak ikut meneruskan.",3,"Tidak menyebarkan, tetapi pasif."],
       ["Diam karena dibagikan atasan.",2,"Membiarkan hoaks menyebar."],
       ["Ikut meneruskan karena dari atasan.",1,"Menyebarkan hoaks."],
@@ -1124,7 +1124,7 @@ const tkp = [
     o: [
       ["Mengusulkan otomasi kepada atasan sambil melibatkan rekan dalam pengembangannya dan memanfaatkan pengalamannya untuk validasi data.",5,"Inovatif dan inklusif."],
       ["Mengusulkan otomasi kepada atasan.",4,"Inovatif, kurang memperhatikan rekan."],
-      ["Mengajarkan otomasi kepada rekan tersebut.",3,"Membantu, tanpa dukungan organisasi."],
+      ["Mengajarkan cara kerja otomasi kepada rekan tersebut lebih dulu secara pribadi, agar ia tidak merasa tersaingi ketika usulan itu nantinya disampaikan kepada atasan.",3,"Membantu, tanpa dukungan organisasi."],
       ["Menunda usulan agar rekan tidak tersinggung.",2,"Menghambat inovasi."],
       ["Menerapkan otomasi diam-diam untuk pekerjaan sendiri.",1,"Tidak terbuka."],
     ],
@@ -1138,7 +1138,7 @@ const tkp = [
     o: [
       ["Tidak mengakses sistem melalui wifi publik terbuka, dan memakai jaringan seluler pribadi atau VPN resmi kantor.",5,"Menerapkan keamanan digital."],
       ["Menunda akses sampai kembali ke kantor.",4,"Aman, tetapi menunda pekerjaan."],
-      ["Mengakses sistem secepatnya lalu mengganti kata sandi.",3,"Masih berisiko."],
+      ["Mengakses sistem secepatnya karena laporan mendesak, lalu segera mengganti kata sandi akun setelah selesai agar risiko penyadapan dapat diperkecil.",3,"Masih berisiko."],
       ["Meminta rekan di kantor mengakses dengan akun Anda.",2,"Melanggar keamanan akun."],
       ["Mengakses langsung melalui wifi publik.",1,"Berisiko kebocoran."],
     ],
@@ -1152,7 +1152,7 @@ const tkp = [
     o: [
       ["Menganalisis pertanyaan yang gagal dijawab, memperbarui basis pengetahuan chatbot, dan menyediakan opsi beralih ke petugas manusia.",5,"Memperbaiki layanan digital secara berkelanjutan."],
       ["Menyediakan opsi beralih ke petugas manusia.",4,"Solutif sebagian."],
-      ["Melaporkan keluhan kepada vendor.",3,"Melempar penanganan."],
+      ["Melaporkan keluhan warga kepada vendor penyedia chatbot, karena perbaikan sistem merupakan tanggung jawab vendor sesuai kontrak pengadaan yang telah disepakati.",3,"Melempar penanganan."],
       ["Mematikan chatbot.",2,"Mundur dari inovasi."],
       ["Membiarkan karena chatbot sudah dibeli.",1,"Mengabaikan keluhan."],
     ],
@@ -1165,7 +1165,7 @@ const tkp = [
     t: "Anda ingin mengunggah foto kegiatan rapat internal di media sosial pribadi. Di latar foto terlihat papan berisi rencana kebijakan yang belum diumumkan. Apa yang Anda lakukan?",
     o: [
       ["Tidak mengunggah foto tersebut, atau memilih foto lain yang tidak memuat informasi internal.",5,"Menjaga kerahasiaan informasi dinas."],
-      ["Mengaburkan bagian papan sebelum mengunggah.",4,"Berhati-hati, tetapi masih berisiko."],
+      ["Mengaburkan bagian papan yang memuat informasi internal sebelum mengunggah, agar dokumentasi kegiatan tetap bisa dibagikan kepada publik.",4,"Berhati-hati, tetapi masih berisiko."],
       ["Mengunggah untuk teman dekat saja.",3,"Masih berisiko tersebar."],
       ["Mengunggah dengan keterangan \"rapat internal\".",2,"Membuka informasi."],
       ["Mengunggah apa adanya.",1,"Membocorkan informasi dinas."],
@@ -1179,7 +1179,7 @@ const tkp = [
     t: "Sehari sebelum cuti yang sudah disetujui, atasan meminta Anda menyelesaikan laporan mendesak. Apa yang Anda lakukan?",
     o: [
       ["Menyelesaikan bagian terpenting hari itu, menyerahkan sisanya kepada rekan dengan catatan lengkap, dan berkomunikasi dengan atasan.",5,"Bertanggung jawab dan komunikatif."],
-      ["Lembur menyelesaikan seluruh laporan sebelum cuti.",4,"Berdedikasi, kurang komunikasi."],
+      ["Lembur menyelesaikan seluruh laporan sebelum cuti dimulai, agar tidak ada pekerjaan yang tertinggal dan rekan tidak terbebani tugas tambahan selama Anda pergi.",4,"Berdedikasi, kurang komunikasi."],
       ["Membawa pekerjaan saat cuti.",3,"Mengorbankan hak cuti."],
       ["Menolak karena cuti sudah disetujui.",2,"Kurang peduli kebutuhan organisasi."],
       ["Menyerahkan kepada rekan tanpa penjelasan.",1,"Tidak bertanggung jawab."],
@@ -1193,7 +1193,7 @@ const tkp = [
     t: "Anda menemukan kesalahan kecil dalam laporan yang sudah dikirim ke instansi lain. Kesalahan itu tidak mengubah kesimpulan. Apa yang Anda lakukan?",
     o: [
       ["Mengirim ralat resmi dengan penjelasan singkat agar data yang dipakai instansi lain tetap akurat.",5,"Akurat dan bertanggung jawab."],
-      ["Memberi tahu kontak di instansi tersebut secara informal.",4,"Bertanggung jawab, kurang formal."],
+      ["Memberi tahu kontak di instansi tersebut secara informal melalui pesan, agar perbaikan data bisa segera dilakukan tanpa menunggu surat.",4,"Bertanggung jawab, kurang formal."],
       ["Memperbaiki di arsip kantor saja.",3,"Akurat sebagian."],
       ["Membiarkan karena tidak mengubah kesimpulan.",2,"Kurang teliti."],
       ["Menyembunyikan kesalahan.",1,"Tidak jujur."],
@@ -1208,7 +1208,7 @@ const tkp = [
     o: [
       ["Meminta izin pimpinan rapat untuk meninggalkan rapat, membuka loket tepat waktu, dan meminta rekan menyampaikan hasil rapat.",5,"Mengutamakan layanan dengan komunikasi."],
       ["Meninggalkan rapat tepat waktu tanpa pamit.",4,"Mengutamakan layanan, kurang sopan."],
-      ["Meminta rekan lain membuka loket.",3,"Solusi, tetapi membebani rekan."],
+      ["Meminta rekan lain yang tidak ikut rapat untuk membuka loket, agar pelayanan tetap berjalan tepat waktu sementara Anda mengikuti rapat sampai benar-benar selesai.",3,"Solusi, tetapi membebani rekan."],
       ["Tetap di rapat sampai selesai.",2,"Mengorbankan layanan."],
       ["Membuka loket terlambat tanpa pemberitahuan.",1,"Mengabaikan warga."],
     ],
@@ -1249,7 +1249,7 @@ const tkp = [
     t: "Anda ditugaskan dinas luar kota tiga hari, tetapi anak Anda tiba-tiba sakit dan perlu dirawat. Apa yang Anda lakukan?",
     o: [
       ["Segera menyampaikan kondisi kepada atasan, mengusulkan pengganti yang siap, dan menyerahkan bahan tugas secara lengkap.",5,"Bertanggung jawab pada tugas dan keluarga."],
-      ["Meminta izin kepada atasan untuk tidak berangkat.",4,"Komunikatif, tanpa solusi pengganti."],
+      ["Meminta izin kepada atasan untuk tidak berangkat dengan menjelaskan kondisi anak yang sedang sakit dan membutuhkan pendampingan Anda di rumah.",4,"Komunikatif, tanpa solusi pengganti."],
       ["Berangkat sambil meminta keluarga mengurus anak.",3,"Bertanggung jawab pada tugas, mengabaikan keluarga."],
       ["Tidak berangkat dan memberi tahu atasan setelahnya.",2,"Kurang komunikatif."],
       ["Tidak berangkat tanpa kabar.",1,"Tidak bertanggung jawab."],
@@ -1265,7 +1265,7 @@ const tkp = [
       ["Menjalankan keputusan dengan sungguh-sungguh, mencatat hasilnya, dan menyampaikan evaluasi berbasis data pada waktu yang tepat.",5,"Loyal dan konstruktif."],
       ["Menjalankan keputusan dengan sungguh-sungguh.",4,"Loyal, tanpa evaluasi."],
       ["Menjalankan keputusan setengah hati.",3,"Kurang profesional."],
-      ["Terus membujuk atasan mengubah keputusan.",2,"Tidak menghormati keputusan."],
+      ["Terus membujuk atasan agar mengubah keputusan dengan menunjukkan kelebihan metode lama, karena metode itu sudah terbukti berhasil selama bertahun-tahun.",2,"Tidak menghormati keputusan."],
       ["Memakai metode sendiri diam-diam.",1,"Tidak loyal."],
     ],
     p: "Loyal terhadap keputusan organisasi dan memberi masukan konstruktif.",
