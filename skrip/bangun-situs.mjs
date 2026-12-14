@@ -1,7 +1,7 @@
 // Membangun situs pastiasn.id ke folder dist/:
 //   dist/        halaman depan statis dari folder web/
 //   dist/app/    versi web aplikasi Expo (peserta dan panel admin), dipasang di /app
-// Dipakai oleh Vercel (lihat vercel.json). Bisa juga dijalankan lokal: npm run build:situs
+// Dipakai oleh Netlify (lihat netlify.toml). Bisa juga dijalankan lokal: npm run build:situs
 import { execSync } from 'node:child_process';
 import { cpSync, readFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

@@ -107,11 +107,19 @@ npm run start -w @siapasn/app # pindai QR dengan Expo Go di ponsel
 Expo Go cukup untuk mencoba tryout. Untuk mencoba pembelian di aplikasi, pakai development build:
 `npx eas-cli@latest build --profile development --platform android` (atau ios).
 
-## 5. Web
+## 5. Web (pastiasn.id)
 
-`npm run build:web -w @siapasn/app` menghasilkan `app/dist`, situs statis satu halaman. Unggah ke hosting statis
-(Vercel, Netlify, Cloudflare Pages) dengan aturan "semua rute ke index.html". Isi variabel `EXPO_PUBLIC_SUPABASE_URL`
-dan `EXPO_PUBLIC_SUPABASE_ANON_KEY` di pengaturan build hosting. Di web, paket dibeli lewat Midtrans atau transfer manual.
+Situs dibangun dengan `npm run build:situs` ke folder `dist/`:
+
+- `dist/` berisi halaman depan statis dari folder `web/` (tampil di https://pastiasn.id).
+- `dist/app/` berisi versi web aplikasi, termasuk panel admin (tampil di https://pastiasn.id/app).
+
+Hosting memakai Netlify paket gratis (boleh untuk situs yang menjual paket). Semua pengaturan build ada di
+`netlify.toml`, jadi tidak ada variabel yang perlu diisi: alamat dan kunci publik Supabase diambil dari profil
+`production` di `app/eas.json`. Domain diarahkan dari DNS Exabytes dengan record A `@` ke `75.2.60.5` dan
+CNAME `www` ke alamat `*.netlify.app` situs. Setelah domain aktif, isi Site URL Supabase dengan
+`https://pastiasn.id/app` dan secret `APP_URL=https://pastiasn.id/app` untuk Midtrans.
+Di web, paket dibeli lewat Midtrans atau transfer manual.
 
 ## 6. Build Android dan iOS dengan EAS **[akun Anda]**
 
