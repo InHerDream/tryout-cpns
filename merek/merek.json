@@ -1,0 +1,19 @@
+{
+  "nama": "SiapASN",
+  "judulToko": "SiapASN: Tryout CPNS & SKD",
+  "tagline": "Latihan SKD dengan soal HOTS, pembahasan, dan diagnosis",
+  "slug": "siapasn",
+  "skema": "siapasn",
+  "bundleId": "id.siapasn.app",
+  "versi": "1.0.0",
+  "warna": {
+    "latar": "#fbfaf6",
+    "latarGelap": "#0f1a29",
+    "tinta": "#1c3552",
+    "tintaGelap": "#e9eef4",
+    "aksen": "#e8b04a",
+    "ikonLatar": "#fbfaf6"
+  },
+  "disclaimer": "Aplikasi latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Soal adalah latihan buatan, bukan soal asli ujian.",
+  "kontak": "[EMAIL DUKUNGAN]"
+}

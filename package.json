@@ -1,9 +1,16 @@
 {
   "name": "siapasn",
   "private": true,
-  "workspaces": ["packages/*", "app"],
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
   "scripts": {
     "test": "npm run test -w @siapasn/inti && node --test prototipe/tests/*.test.js",
-    "test:db": "bash supabase/tests/jalankan.sh"
+    "test:db": "node --test supabase/tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "supabase": "^2.120.0"
   }
 }
