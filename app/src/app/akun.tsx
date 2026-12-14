@@ -1,0 +1,60 @@
+import { useState } from 'react';
+import { View } from 'react-native';
+import { Garis, Isian, Judul, Layar, Pesan, Teks, Tombol } from '@/komponen/ui';
+import { api } from '@/lib/api';
+import { MEREK } from '@/lib/merek';
+import { useSesi } from '@/lib/sesi';
+import { pesanGalat, supabase } from '@/lib/supabase';
+import { JARAK } from '@/lib/tema';
+import Constants from 'expo-constants';
+
+export default function Akun() {
+  const { sesi, profil, muatUlangProfil } = useSesi();
+  const [nama, setNama] = useState(profil?.nama ?? '');
+  const [pesan, setPesan] = useState<{ jenis: 'ok' | 'galat'; teks: string } | null>(null);
+  const [sibuk, setSibuk] = useState('');
+  const [yakinHapus, setYakinHapus] = useState(false);
+
+  async function simpanNama() {
+    const n = nama.trim();
+    if (n.length < 2 || n.length > 60) { setPesan({ jenis: 'galat', teks: 'Nama 2 sampai 60 karakter.' }); return; }
+    setSibuk('nama');
+    const { error } = await supabase.from('profil').update({ nama: n }).eq('id', sesi!.user.id);
+    setSibuk('');
+    if (error) setPesan({ jenis: 'galat', teks: pesanGalat(error) });
+    else { setPesan({ jenis: 'ok', teks: 'Nama tersimpan.' }); muatUlangProfil(); }
+  }
+
+  async function hapus() {
+    setSibuk('hapus');
+    try { await api.hapusAkun(); await supabase.auth.signOut(); } catch (e) { setPesan({ jenis: 'galat', teks: pesanGalat(e) }); setSibuk(''); }
+  }
+
+  return (
+    <Layar>
+      <Judul>Akun</Judul>
+      <Teks redup>Masuk sebagai {sesi?.user.email}</Teks>
+      {pesan && <Pesan jenis={pesan.jenis}>{pesan.teks}</Pesan>}
+      <Isian label="Nama panggilan" value={nama} onChangeText={setNama} placeholder="Nama Anda" autoComplete="name" maxLength={60} />
+      <Tombol label="Simpan nama" jenis="kedua" onPress={simpanNama} memuat={sibuk === 'nama'} />
+      <Tombol label="Keluar" jenis="kedua" onPress={() => supabase.auth.signOut()} />
+      <Garis />
+      <Judul tingkat={2}>Hapus akun</Judul>
+      <Teks>Menghapus akun akan menghapus riwayat tryout dan akses paket yang sudah dibeli. Tindakan ini tidak bisa dibatalkan.</Teks>
+      {!yakinHapus ? (
+        <Tombol label="Hapus akun saya" jenis="kedua" onPress={() => setYakinHapus(true)} />
+      ) : (
+        <View style={{ gap: JARAK.s }}>
+          <Pesan>Yakin menghapus akun {sesi?.user.email}?</Pesan>
+          <View style={{ flexDirection: 'row', gap: JARAK.s, flexWrap: 'wrap' }}>
+            <Tombol label="Batal" jenis="kedua" onPress={() => setYakinHapus(false)} style={{ flexGrow: 1 }} />
+            <Tombol label="Ya, hapus permanen" jenis="bahaya" onPress={hapus} memuat={sibuk === 'hapus'} style={{ flexGrow: 1 }} />
+          </View>
+        </View>
+      )}
+      <Garis />
+      <Teks kecil redup>{MEREK.disclaimer}</Teks>
+      <Teks kecil redup>Kontak: {MEREK.kontak} · Versi {Constants.expoConfig?.version}</Teks>
+    </Layar>
+  );
+}

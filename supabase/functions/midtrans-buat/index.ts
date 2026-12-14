@@ -22,23 +22,34 @@ Deno.serve(async (req) => {
   const paket = p.data?.[0];
 
   const appUrl = Deno.env.get('APP_URL') ?? '';
-  const res = await fetch(SNAP_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Authorization: 'Basic ' + btoa(SERVER_KEY + ':'),
-    },
-    body: JSON.stringify({
-      transaction_details: { order_id: beli.order_id, gross_amount: beli.jumlah },
-      item_details: [{ id: paket_id, price: beli.jumlah, quantity: 1, name: (paket?.judul ?? paket_id).slice(0, 50) }],
-      customer_details: { email: user.email },
-      ...(appUrl ? { callbacks: { finish: `${appUrl}/pembelian?order_id=${beli.order_id}` } } : {}),
-    }),
-  });
+  const gagal = async () => {
+    await sb.ubahService('pembelian', `id=eq.${beli.id}`, { status: 'gagal', catatan_admin: 'Transaksi Midtrans gagal dibuat.' });
+    return json({ pesan: 'Gagal membuat transaksi pembayaran. Coba lagi beberapa saat lagi atau gunakan transfer manual.' }, 502);
+  };
+  let res: Response;
+  try {
+    res = await fetch(SNAP_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: 'Basic ' + btoa(SERVER_KEY + ':'),
+      },
+      body: JSON.stringify({
+        transaction_details: { order_id: beli.order_id, gross_amount: beli.jumlah },
+        item_details: [{ id: paket_id, price: beli.jumlah, quantity: 1, name: (paket?.judul ?? paket_id).slice(0, 50) }],
+        customer_details: { email: user.email },
+        ...(appUrl ? { callbacks: { finish: `${appUrl}/beli/${encodeURIComponent(paket_id)}` } } : {}),
+      }),
+    });
+  } catch (e) {
+    console.error('Midtrans tidak terjangkau', e);
+    return await gagal();
+  }
   const snap = await res.json().catch(() => ({}));
   if (!res.ok || !snap.token) {
-    return json({ pesan: 'Gagal membuat transaksi pembayaran. Coba lagi beberapa saat lagi.', detail: snap.error_messages }, 502);
+    console.error('Midtrans menolak', res.status, snap.error_messages);
+    return await gagal();
   }
   await sb.ubahService('pembelian', `id=eq.${beli.id}`, { data_gateway: { snap_token: snap.token } });
   return json({ order_id: beli.order_id, token: snap.token, redirect_url: snap.redirect_url });

@@ -157,7 +157,7 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "http://127.0.0.1:3000"
+site_url = "http://localhost:8081"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
@@ -419,3 +419,11 @@ verify_jwt = true
 
 [functions.midtrans-notifikasi]
 verify_jwt = false
+
+[auth.email.template.magic_link]
+subject = "Kode masuk Anda"
+content_path = "./supabase/templates/kode-masuk.html"
+
+[auth.email.template.confirmation]
+subject = "Kode masuk Anda"
+content_path = "./supabase/templates/kode-masuk.html"

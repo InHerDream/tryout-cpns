@@ -199,3 +199,11 @@ test('impor soal ditolak jika TKP tidak memakai skor 1 sampai 5', async () => {
   const tamu = await anon.from('paket').select('id').eq('id', `uji-impor-${acak}`);
   assert.equal(tamu.data.length, 0, 'paket belum terbit tidak terlihat');
 });
+
+test('peserta bisa menghapus akunnya sendiri', async () => {
+  const p = await pengguna('hapus');
+  const r = await p.c.rpc('hapus_akun_saya');
+  assert.ifError(r.error);
+  const { data } = await svc.auth.admin.getUserById(p.id);
+  assert.equal(data.user, null);
+});

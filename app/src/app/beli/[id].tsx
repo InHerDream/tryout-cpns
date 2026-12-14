@@ -1,0 +1,144 @@
+import * as ImagePicker from 'expo-image-picker';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { useState } from 'react';
+import { Platform, View } from 'react-native';
+import { Garis, Judul, Kartu, Layar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
+import { api, rupiah, STATUS_BELI, type Pembelian } from '@/lib/api';
+import { bisaBeliDiSini } from '@/lib/kebijakan';
+import { useSesi } from '@/lib/sesi';
+import { pesanGalat, supabase } from '@/lib/supabase';
+import { JARAK, useTema } from '@/lib/tema';
+import { useMuat } from '@/lib/useMuat';
+
+const nadaStatus = (s: Pembelian['status']) => (s === 'lunas' ? 'ok' : s === 'ditolak' || s === 'gagal' || s === 'kedaluwarsa' ? 'buruk' : 'netral');
+
+export default function BeliPaket() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
+  const { w } = useTema();
+  const { sesi } = useSesi();
+  const [sibuk, setSibuk] = useState<'' | 'midtrans' | 'transfer' | 'unggah'>('');
+  const [galat, setGalat] = useState('');
+  const [info, setInfo] = useState('');
+  const muat = useMuat(async () => {
+    const [paket, akses, beli, rekening] = await Promise.all([api.paket(id), api.aksesSaya(), api.pembelianSaya(id), api.rekening()]);
+    return { paket, dimiliki: akses.has(id), beli, rekening };
+  }, [id]);
+
+  if (!bisaBeliDiSini()) {
+    return <Layar><Pesan jenis="info">Pembelian paket belum tersedia di aplikasi ini.</Pesan></Layar>;
+  }
+  if (muat.memuat && !muat.data) return <Layar><Memuat /></Layar>;
+  if (muat.galat) return <Layar><Pesan ulangi={muat.ulangi}>{muat.galat}</Pesan></Layar>;
+  const { paket, dimiliki, beli, rekening } = muat.data!;
+  if (!paket) return <Layar><Pesan jenis="info">Paket tidak ditemukan.</Pesan></Layar>;
+  const transferAktif = beli.find((b) => b.metode === 'transfer' && ['menunggu', 'menunggu_konfirmasi', 'ditolak'].includes(b.status));
+
+  async function bayarOnline() {
+    setSibuk('midtrans'); setGalat(''); setInfo('');
+    try {
+      const r = await api.bayarMidtrans(id);
+      if (Platform.OS === 'web') window.location.assign(r.redirect_url);
+      else { await WebBrowser.openBrowserAsync(r.redirect_url); muat.ulangi(); }
+    } catch (e) { setGalat(pesanGalat(e)); } finally { setSibuk(''); }
+  }
+
+  async function mulaiTransfer() {
+    setSibuk('transfer'); setGalat('');
+    try { await api.buatPembelian(id, 'transfer'); await muat.ulangi(); } catch (e) { setGalat(pesanGalat(e)); } finally { setSibuk(''); }
+  }
+
+  async function unggahBukti(b: Pembelian) {
+    setGalat(''); setInfo('');
+    const pilih = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.7 });
+    if (pilih.canceled || !pilih.assets?.[0]) return;
+    const aset = pilih.assets[0];
+    const tipe = aset.mimeType ?? 'image/jpeg';
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(tipe)) { setGalat('Format bukti harus JPG, PNG, atau WEBP.'); return; }
+    if ((aset.fileSize ?? 0) > 5 * 1024 * 1024) { setGalat('Ukuran bukti maksimal 5 MB.'); return; }
+    setSibuk('unggah');
+    try {
+      const isi = await (await fetch(aset.uri)).arrayBuffer();
+      const path = `${sesi!.user.id}/${b.id}-${Date.now()}.${tipe.split('/')[1]}`;
+      const { error } = await supabase.storage.from('bukti-transfer').upload(path, isi, { contentType: tipe, upsert: true });
+      if (error) throw error;
+      await api.kirimBukti(b.id, path);
+      setInfo('Bukti terkirim. Admin akan memeriksa dan membuka paket setelah pembayaran sesuai.');
+      await muat.ulangi();
+    } catch (e) { setGalat(pesanGalat(e)); } finally { setSibuk(''); }
+  }
+
+  return (
+    <Layar>
+      <Judul>{paket.judul}</Judul>
+      <Teks>Harga <Teks tebal>{rupiah(paket.harga)}</Teks>, sekali bayar.</Teks>
+      {dimiliki && (
+        <View style={{ gap: JARAK.s }}>
+          <Pesan jenis="ok">Paket ini sudah Anda miliki.</Pesan>
+          <Tombol label="Buka paket" onPress={() => router.replace({ pathname: '/paket/[id]', params: { id } })} />
+        </View>
+      )}
+      {galat && <Pesan>{galat}</Pesan>}
+      {info && <Pesan jenis="ok">{info}</Pesan>}
+
+      {!dimiliki && (
+        <>
+          <Kartu>
+            <Judul tingkat={2}>Bayar online</Judul>
+            <Teks redup>QRIS, e-wallet, virtual account bank, atau kartu lewat Midtrans. Paket terbuka otomatis setelah pembayaran berhasil.</Teks>
+            <Tombol label="Bayar online" onPress={bayarOnline} memuat={sibuk === 'midtrans'} nonaktif={!!sibuk} />
+          </Kartu>
+
+          <Kartu>
+            <Judul tingkat={2}>Transfer manual</Judul>
+            {!transferAktif ? (
+              <>
+                <Teks redup>Transfer ke rekening kami, lalu unggah foto bukti transfer. Admin memeriksa dalam jam kerja.</Teks>
+                <Tombol label="Pilih transfer manual" jenis="kedua" onPress={mulaiTransfer} memuat={sibuk === 'transfer'} nonaktif={!!sibuk} />
+              </>
+            ) : (
+              <View style={{ gap: JARAK.s }}>
+                <Lencana teks={STATUS_BELI[transferAktif.status]} nada={nadaStatus(transferAktif.status)} />
+                {rekening ? (
+                  <View>
+                    <Teks>Bank: <Teks tebal selectable>{rekening.bank}</Teks></Teks>
+                    <Teks>Nomor rekening: <Teks tebal selectable>{rekening.nomor}</Teks></Teks>
+                    <Teks>Atas nama: <Teks tebal selectable>{rekening.atas_nama}</Teks></Teks>
+                    <Teks>Jumlah: <Teks tebal selectable>{rupiah(transferAktif.jumlah)}</Teks></Teks>
+                    <Teks kecil redup>Kode pesanan: {transferAktif.order_id}. Tulis kode ini di berita transfer.</Teks>
+                  </View>
+                ) : <Pesan jenis="info">Rekening tujuan belum diatur admin.</Pesan>}
+                {transferAktif.status === 'ditolak' && (
+                  <Pesan>Bukti sebelumnya ditolak: {transferAktif.catatan_admin ?? 'tidak sesuai'}. Unggah bukti yang benar.</Pesan>
+                )}
+                {transferAktif.status === 'menunggu_konfirmasi' ? (
+                  <Teks redup>Bukti sudah diterima dan sedang diperiksa. Tekan "Perbarui status" di bawah untuk melihat hasil pemeriksaan.</Teks>
+                ) : (
+                  <Tombol label="Unggah bukti transfer" onPress={() => unggahBukti(transferAktif)} memuat={sibuk === 'unggah'} nonaktif={!!sibuk} />
+                )}
+              </View>
+            )}
+          </Kartu>
+        </>
+      )}
+
+      {beli.length > 0 && (
+        <>
+          <Garis />
+          <Judul tingkat={2}>Riwayat pembayaran paket ini</Judul>
+          {beli.map((b) => (
+            <View key={b.id} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: JARAK.s, borderBottomWidth: 1, borderColor: w.garis, paddingVertical: JARAK.s }}>
+              <View style={{ flex: 1 }}>
+                <Teks>{b.metode === 'midtrans' ? 'Bayar online' : 'Transfer manual'} · {rupiah(b.jumlah)}</Teks>
+                <Teks kecil redup>{new Date(b.dibuat).toLocaleString('id-ID')} · {b.order_id}</Teks>
+              </View>
+              <Lencana teks={STATUS_BELI[b.status]} nada={nadaStatus(b.status)} />
+            </View>
+          ))}
+          <Tombol label="Perbarui status" jenis="kedua" onPress={muat.ulangi} />
+        </>
+      )}
+    </Layar>
+  );
+}

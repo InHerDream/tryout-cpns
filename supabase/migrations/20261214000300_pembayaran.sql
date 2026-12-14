@@ -175,3 +175,14 @@ begin
   return i;
 end $$;
 grant execute on function public.admin_impor_soal(text, jsonb) to authenticated;
+
+-- Hapus akun oleh pemiliknya sendiri (wajib di App Store dan Google Play).
+-- Riwayat pembelian ikut terhapus karena relasi on delete cascade.
+create function public.hapus_akun_saya() returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null then raise exception 'Silakan masuk terlebih dahulu.' using errcode = '28000'; end if;
+  delete from auth.users where id = auth.uid();
+end $$;
+revoke execute on function public.hapus_akun_saya() from public, anon;
+grant execute on function public.hapus_akun_saya() to authenticated;

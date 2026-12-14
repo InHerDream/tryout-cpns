@@ -1,0 +1,63 @@
+// Konfigurasi Expo. Nama, ikon, warna, dan bundle id diambil dari ../merek/merek.json
+// sehingga penggantian merek cukup di satu folder.
+const merek = require('../merek/merek.json');
+
+const projectId = process.env.EAS_PROJECT_ID;
+
+module.exports = () => ({
+  expo: {
+    name: merek.nama,
+    slug: merek.slug,
+    scheme: merek.skema,
+    version: merek.versi,
+    orientation: 'portrait',
+    icon: '../merek/ikon.png',
+    userInterfaceStyle: 'automatic',
+    backgroundColor: merek.warna.latar,
+    ios: {
+      bundleIdentifier: merek.bundleId,
+      supportsTablet: true,
+      config: { usesNonExemptEncryption: false },
+      infoPlist: {
+        NSPhotoLibraryUsageDescription: 'Dipakai untuk memilih foto bukti transfer pembayaran.',
+      },
+    },
+    android: {
+      package: merek.bundleId,
+      adaptiveIcon: {
+        foregroundImage: '../merek/ikon-adaptif.png',
+        backgroundColor: merek.warna.ikonLatar,
+      },
+    },
+    web: {
+      favicon: '../merek/favicon.png',
+      output: 'single',
+      name: merek.judulToko,
+      shortName: merek.nama,
+      description: merek.tagline,
+      themeColor: merek.warna.tinta,
+    },
+    plugins: [
+      'expo-router',
+      'expo-web-browser',
+      'expo-font',
+      ['expo-splash-screen', {
+        image: '../merek/splash.png',
+        imageWidth: 180,
+        resizeMode: 'contain',
+        backgroundColor: merek.warna.latar,
+        dark: { image: '../merek/splash.png', backgroundColor: merek.warna.latarGelap },
+      }],
+      ['expo-image-picker', { photosPermission: 'Dipakai untuk memilih foto bukti transfer pembayaran.', cameraPermission: false }],
+    ],
+    experiments: { typedRoutes: true },
+    runtimeVersion: { policy: 'appVersion' },
+    updates: projectId ? { url: `https://u.expo.dev/${projectId}` } : { enabled: false },
+    extra: {
+      merek,
+      supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
+      supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+      ...(projectId ? { eas: { projectId } } : {}),
+    },
+  },
+});
