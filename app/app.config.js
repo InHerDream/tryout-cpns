@@ -48,6 +48,8 @@ module.exports = () => ({
         backgroundColor: merek.warna.latar,
         dark: { image: '../merek/splash.png', backgroundColor: merek.warna.latarGelap },
       }],
+      // Pembelian di App Store dan Google Play. Butuh development build, tidak jalan di Expo Go.
+      'expo-iap',
       ['expo-image-picker', { photosPermission: 'Dipakai untuk memilih foto bukti transfer pembayaran.', cameraPermission: false }],
     ],
     experiments: { typedRoutes: true },

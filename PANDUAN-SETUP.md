@@ -50,6 +50,52 @@ Tetapkan `bundleId` final sebelum build pertama ke toko, karena tidak bisa digan
 
 Tanpa langkah ini, tombol "Bayar online" menampilkan pesan gagal dan peserta tetap bisa memakai transfer manual.
 
+## 3b. Pembelian di aplikasi: App Store dan Google Play **[akun Anda]**
+
+Cara bayar per platform:
+
+| Platform | Cara bayar | Yang diterima |
+|---|---|---|
+| iOS | In-App Purchase (wajib Apple untuk konten digital) | metode di akun Apple pengguna |
+| Android | Google Play Billing (wajib Google) | QRIS, GoPay, DANA, OVO, ShopeePay, pulsa, kartu |
+| Web | Midtrans atau transfer manual | semua metode Midtrans, transfer bank |
+
+Paket yang dibeli di satu platform terbuka di semua platform untuk akun yang sama. Setiap pembelian di aplikasi
+dicek langsung ke server Apple atau Google oleh Edge Function `iap-verifikasi` sebelum paket dibuka, dan satu
+transaksi hanya bisa dipakai satu akun.
+
+**Produk.** Untuk setiap paket berbayar, buat produk **sekali beli** dengan ID yang sama persis di kedua toko,
+misalnya `paket.tryout.02`, lalu isi ID itu di **Panel admin > paket > ID produk di App Store dan Google Play**.
+Paket tanpa ID produk tidak bisa dibeli di aplikasi (pesan "belum bisa dibeli di aplikasi" tampil). Harga di
+aplikasi mengikuti harga yang Anda atur di toko, bukan kolom harga di admin.
+
+- App Store Connect: aplikasi > **Monetization > In-App Purchases > +**, tipe **Non-Consumable**.
+- Play Console: aplikasi > **Monetize with Play > Products > In-app products > Create product**.
+
+**Kunci Apple.** App Store Connect > **Users and Access > Integrations > In-App Purchase**, buat kunci, unduh file
+`.p8` (hanya bisa diunduh sekali), catat Key ID dan Issuer ID.
+
+**Kunci Google.**
+1. Di Google Cloud Console, aktifkan **Google Play Android Developer API**, buat service account, lalu buat kunci JSON.
+2. Di Play Console, **Users and permissions > Invite new users**, masukkan email service account, beri izin
+   **View financial data** dan **Manage orders and subscriptions** untuk aplikasi ini. Izin baru bisa butuh
+   hingga 24 jam sebelum aktif.
+
+**Simpan sebagai secrets dan kirim fungsinya:**
+```bash
+npx supabase secrets set APPLE_ISSUER_ID=<issuer-id> APPLE_KEY_ID=<key-id> APPLE_BUNDLE_ID=id.pastiasn.app \
+  APPLE_PRIVATE_KEY="$(cat SubscriptionKey_XXXX.p8)"
+npx supabase secrets set GOOGLE_PACKAGE_NAME=id.pastiasn.app GOOGLE_SERVICE_ACCOUNT_JSON="$(cat kunci-google.json)"
+npx supabase functions deploy iap-verifikasi
+```
+
+**Uji sebelum rilis.** iOS: akun Sandbox di App Store Connect > Users and Access > Sandbox, lalu beli dari build
+TestFlight (fungsi otomatis mencoba server produksi lalu sandbox). Android: tambahkan email penguji di Play Console
+> **Settings > License testing**, unggah build ke jalur Internal testing, beli dengan akun penguji.
+
+Pembelian di aplikasi butuh development build atau build toko, tidak jalan di Expo Go. Tombol **Pulihkan pembelian**
+ada di halaman paket dan di layar Akun (syarat Apple).
+
 ## 4. Menjalankan aplikasi
 
 ```bash
@@ -58,11 +104,14 @@ npm run web -w @siapasn/app   # buka di browser
 npm run start -w @siapasn/app # pindai QR dengan Expo Go di ponsel
 ```
 
+Expo Go cukup untuk mencoba tryout. Untuk mencoba pembelian di aplikasi, pakai development build:
+`npx eas-cli@latest build --profile development --platform android` (atau ios).
+
 ## 5. Web
 
 `npm run build:web -w @siapasn/app` menghasilkan `app/dist`, situs statis satu halaman. Unggah ke hosting statis
 (Vercel, Netlify, Cloudflare Pages) dengan aturan "semua rute ke index.html". Isi variabel `EXPO_PUBLIC_SUPABASE_URL`
-dan `EXPO_PUBLIC_SUPABASE_ANON_KEY` di pengaturan build hosting. Pembelian paket bawaan hanya muncul di web.
+dan `EXPO_PUBLIC_SUPABASE_ANON_KEY` di pengaturan build hosting. Di web, paket dibeli lewat Midtrans atau transfer manual.
 
 ## 6. Build Android dan iOS dengan EAS **[akun Anda]**
 
@@ -92,9 +141,10 @@ di `merek/merek.json`. Soal dan paket tidak perlu update sama sekali karena diam
 
 ## 7. Catatan kebijakan toko
 
-- **Pembayaran.** Bawaan aplikasi: tombol beli hanya ada di web (`app/src/lib/kebijakan.ts`). Apple mewajibkan
-  In-App Purchase untuk konten digital di iOS. Google Play mewajibkan Play Billing kecuali aplikasi ikut program
-  billing alternatif untuk Indonesia. Ubah `BELI_DI` hanya setelah metode pembayaran diputuskan.
+- **Pembayaran.** iOS memakai In-App Purchase, Android memakai Google Play Billing, web memakai Midtrans dan
+  transfer (aturan ada di `app/src/lib/kebijakan.ts`). Aplikasi iOS dan Android tidak menampilkan tautan atau
+  ajakan membayar di web, karena kedua toko melarangnya untuk konten digital. Midtrans di dalam aplikasi Android
+  hanya boleh lewat program user choice billing Google, yang tetap mewajibkan Play Billing sebagai pilihan.
 - **Hapus akun.** Sudah tersedia di layar Akun (syarat App Store dan Google Play).
 - **Kebijakan privasi.** Kedua toko meminta URL kebijakan privasi. Data yang disimpan: email, nama panggilan,
   jawaban dan nilai tryout, data pembelian, foto bukti transfer.

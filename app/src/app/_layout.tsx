@@ -10,6 +10,7 @@ import { JudulMerek } from '@/komponen/Kepala';
 import { Layar, Memuat, Pesan } from '@/komponen/ui';
 import { PenyediaSesi, useSesi } from '@/lib/sesi';
 import { SUPABASE_SIAP } from '@/lib/supabase';
+import { nyalakanToko } from '@/lib/toko';
 import { HURUF, useTema } from '@/lib/tema';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -17,6 +18,9 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 function Navigasi() {
   const { w, gelap } = useTema();
   const { sesi, profil, memuat } = useSesi();
+  const adaSesi = Boolean(sesi);
+  // Toko aplikasi didengarkan selama pengguna masuk, agar pembayaran yang selesai belakangan tetap tercatat.
+  useEffect(() => (adaSesi ? nyalakanToko() : undefined), [adaSesi]);
   if (!SUPABASE_SIAP) {
     return (
       <Layar>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Image, Linking, Platform, View } from 'react-native';
 import { Isian, Judul, Kartu, Layar, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { admin } from '@/lib/admin';
-import { rupiah, STATUS_BELI } from '@/lib/api';
+import { NAMA_METODE, rupiah, STATUS_BELI } from '@/lib/api';
 import { pesanGalat } from '@/lib/supabase';
 import { JARAK } from '@/lib/tema';
 import { useMuat } from '@/lib/useMuat';
@@ -46,7 +46,7 @@ export default function Pembayaran() {
       {data?.map((b) => (
         <Kartu key={b.id}>
           <Teks tebal>{b.paket?.judul ?? b.paket_id} · {rupiah(b.jumlah)}</Teks>
-          <Teks kecil redup>{b.metode === 'midtrans' ? 'Bayar online' : 'Transfer manual'} · {b.order_id} · {new Date(b.dibuat).toLocaleString('id-ID')}</Teks>
+          <Teks kecil redup>{NAMA_METODE[b.metode]} · {b.order_id} · {new Date(b.dibuat).toLocaleString('id-ID')}</Teks>
           {b.catatan_admin && <Teks kecil>Catatan: {b.catatan_admin}</Teks>}
           {b.bukti_path && !bukti[b.id] && <Tombol label="Lihat bukti transfer" jenis="kedua" onPress={() => lihat(b.id, b.bukti_path!)} />}
           {bukti[b.id] && (

@@ -4,8 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { Garis, Judul, Kartu, Layar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
-import { api, rupiah, STATUS_BELI, type Pembelian } from '@/lib/api';
-import { bisaBeliDiSini } from '@/lib/kebijakan';
+import { api, NAMA_METODE, rupiah, STATUS_BELI, type Pembelian } from '@/lib/api';
 import { useSesi } from '@/lib/sesi';
 import { pesanGalat, supabase } from '@/lib/supabase';
 import { JARAK, useTema } from '@/lib/tema';
@@ -26,8 +25,9 @@ export default function BeliPaket() {
     return { paket, dimiliki: akses.has(id), beli, rekening };
   }, [id]);
 
-  if (!bisaBeliDiSini()) {
-    return <Layar><Pesan jenis="info">Pembelian paket belum tersedia di aplikasi ini.</Pesan></Layar>;
+  // Halaman ini khusus web. Di iOS dan Android pembelian lewat toko aplikasi dari halaman paket.
+  if (Platform.OS !== 'web') {
+    return <Layar><Pesan jenis="info">Pembelian di aplikasi dilakukan dari halaman paket.</Pesan></Layar>;
   }
   if (muat.memuat && !muat.data) return <Layar><Memuat /></Layar>;
   if (muat.galat) return <Layar><Pesan ulangi={muat.ulangi}>{muat.galat}</Pesan></Layar>;
@@ -113,7 +113,7 @@ export default function BeliPaket() {
                   <Pesan>Bukti sebelumnya ditolak: {transferAktif.catatan_admin ?? 'tidak sesuai'}. Unggah bukti yang benar.</Pesan>
                 )}
                 {transferAktif.status === 'menunggu_konfirmasi' ? (
-                  <Teks redup>Bukti sudah diterima dan sedang diperiksa. Tekan "Perbarui status" di bawah untuk melihat hasil pemeriksaan.</Teks>
+                  <Teks redup>Bukti sudah diterima dan sedang diperiksa. Tekan tombol Perbarui status di bawah untuk melihat hasil pemeriksaan.</Teks>
                 ) : (
                   <Tombol label="Unggah bukti transfer" onPress={() => unggahBukti(transferAktif)} memuat={sibuk === 'unggah'} nonaktif={!!sibuk} />
                 )}
@@ -130,7 +130,7 @@ export default function BeliPaket() {
           {beli.map((b) => (
             <View key={b.id} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: JARAK.s, borderBottomWidth: 1, borderColor: w.garis, paddingVertical: JARAK.s }}>
               <View style={{ flex: 1 }}>
-                <Teks>{b.metode === 'midtrans' ? 'Bayar online' : 'Transfer manual'} · {rupiah(b.jumlah)}</Teks>
+                <Teks>{NAMA_METODE[b.metode]} · {rupiah(b.jumlah)}</Teks>
                 <Teks kecil redup>{new Date(b.dibuat).toLocaleString('id-ID')} · {b.order_id}</Teks>
               </View>
               <Lencana teks={STATUS_BELI[b.status]} nada={nadaStatus(b.status)} />

@@ -207,3 +207,32 @@ test('peserta bisa menghapus akunnya sendiri', async () => {
   const { data } = await svc.auth.admin.getUserById(p.id);
   assert.equal(data.user, null);
 });
+
+test('pembelian toko (App Store / Google Play): hanya service role, satu transaksi untuk satu akun', async () => {
+  const PAKET_TOKO = `uji-toko-${acak}`;
+  const ins = await adm.c.from('paket').insert({ id: PAKET_TOKO, judul: 'Paket uji toko', harga: 29000, terbit: true, produk_toko: `paket.uji.${acak}` });
+  assert.ifError(ins.error);
+  const salahId = await adm.c.from('paket').update({ produk_toko: 'Bukan ID Valid!' }).eq('id', PAKET_TOKO);
+  assert.ok(salahId.error, 'ID produk harus huruf kecil, angka, titik, garis bawah');
+
+  const arg = { p_user: p1.id, p_paket: PAKET_TOKO, p_metode: 'appstore', p_order_id: `ios-${acak}`, p_data: { uji: true } };
+  const curang = await p1.c.rpc('catat_pembelian_toko', arg);
+  assert.ok(curang.error, 'peserta tidak bisa mencatat pembelian toko sendiri');
+
+  const r1 = await svc.rpc('catat_pembelian_toko', arg);
+  assert.ifError(r1.error);
+  assert.equal(r1.data, 'lunas');
+  assert.equal((await p1.c.rpc('punya_akses', { p_paket: PAKET_TOKO })).data, true);
+
+  const ulang = await svc.rpc('catat_pembelian_toko', arg);
+  assert.equal(ulang.data, 'sudah-tercatat', 'pemulihan pembelian tidak membuat baris ganda');
+  const { data: baris } = await svc.from('pembelian').select('metode,status,jumlah').eq('order_id', arg.p_order_id);
+  assert.deepEqual(baris, [{ metode: 'appstore', status: 'lunas', jumlah: 29000 }]);
+
+  const pinjam = await svc.rpc('catat_pembelian_toko', { ...arg, p_user: p2.id });
+  assert.equal(pinjam.data, 'milik-akun-lain');
+  assert.equal((await p2.c.rpc('punya_akses', { p_paket: PAKET_TOKO })).data, false);
+
+  const metode = await svc.rpc('catat_pembelian_toko', { ...arg, p_metode: 'midtrans', p_order_id: `x-${acak}` });
+  assert.ok(metode.error);
+});

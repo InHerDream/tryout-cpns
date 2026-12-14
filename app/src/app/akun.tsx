@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { Garis, Isian, Judul, Layar, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { api } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
 import { pesanGalat, supabase } from '@/lib/supabase';
 import { JARAK } from '@/lib/tema';
+import { pulihkanPembelian } from '@/lib/toko';
 import Constants from 'expo-constants';
 
 export default function Akun() {
@@ -25,6 +26,14 @@ export default function Akun() {
     else { setPesan({ jenis: 'ok', teks: 'Nama tersimpan.' }); muatUlangProfil(); }
   }
 
+  async function pulihkan() {
+    setSibuk('pulihkan');
+    try {
+      const n = await pulihkanPembelian();
+      setPesan({ jenis: 'ok', teks: n > 0 ? `${n} pembelian dipulihkan.` : 'Tidak ada pembelian sebelumnya di akun toko ini.' });
+    } catch (e) { setPesan({ jenis: 'galat', teks: pesanGalat(e) }); } finally { setSibuk(''); }
+  }
+
   async function hapus() {
     setSibuk('hapus');
     try { await api.hapusAkun(); await supabase.auth.signOut(); } catch (e) { setPesan({ jenis: 'galat', teks: pesanGalat(e) }); setSibuk(''); }
@@ -37,10 +46,13 @@ export default function Akun() {
       {pesan && <Pesan jenis={pesan.jenis}>{pesan.teks}</Pesan>}
       <Isian label="Nama panggilan" value={nama} onChangeText={setNama} placeholder="Nama Anda" autoComplete="name" maxLength={60} />
       <Tombol label="Simpan nama" jenis="kedua" onPress={simpanNama} memuat={sibuk === 'nama'} />
+      {Platform.OS !== 'web' && (
+        <Tombol label="Pulihkan pembelian" jenis="kedua" onPress={pulihkan} memuat={sibuk === 'pulihkan'} />
+      )}
       <Tombol label="Keluar" jenis="kedua" onPress={() => supabase.auth.signOut()} />
       <Garis />
       <Judul tingkat={2}>Hapus akun</Judul>
-      <Teks>Menghapus akun akan menghapus riwayat tryout dan akses paket yang sudah dibeli. Tindakan ini tidak bisa dibatalkan.</Teks>
+      <Teks>Menghapus akun akan menghapus riwayat tryout dan akses paket yang sudah dibeli. Tindakan ini tidak bisa dibatalkan. Pembelian lewat App Store atau Google Play tidak otomatis dikembalikan dananya; ajukan ke toko masing-masing bila perlu.</Teks>
       {!yakinHapus ? (
         <Tombol label="Hapus akun saya" jenis="kedua" onPress={() => setYakinHapus(true)} />
       ) : (

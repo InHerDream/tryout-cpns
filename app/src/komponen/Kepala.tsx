@@ -1,7 +1,6 @@
-import { Image, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { LOGO, MEREK } from '@/lib/merek';
 import { HURUF, useTema } from '@/lib/tema';
-import { Text } from 'react-native';
 
 // Judul kepala layar: lambang dan nama dari folder /merek.
 export function JudulMerek() {

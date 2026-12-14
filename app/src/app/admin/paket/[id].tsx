@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Garis, Isian, Judul, Kartu, Layar, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { admin, type SoalAdmin } from '@/lib/admin';
@@ -62,14 +62,19 @@ export default function UbahPaket() {
   const [p, setP] = useState<Paket | null>(null);
   const [harga, setHarga] = useState('');
   const [menit, setMenit] = useState('');
+  const [produk, setProduk] = useState('');
   const [pesan, setPesan] = useState<Pesan_>(null);
   const [sibuk, setSibuk] = useState('');
   const [impor, setImpor] = useState('');
   const [edit, setEdit] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (muat.data) { setP(muat.data.paket); setHarga(String(muat.data.paket.harga)); setMenit(String(Math.round(muat.data.paket.durasi_detik / 60))); }
-  }, [muat.data]);
+  // Isi formulir saat paket pertama kali dimuat. Memuat ulang daftar soal tidak menghapus isian yang belum disimpan.
+  const [asal, setAsal] = useState<Paket | null>(null);
+  const dariServer = muat.data?.paket ?? null;
+  if (dariServer && dariServer.id !== asal?.id) {
+    setAsal(dariServer); setP(dariServer); setHarga(String(dariServer.harga));
+    setMenit(String(Math.round(dariServer.durasi_detik / 60))); setProduk(dariServer.produk_toko ?? '');
+  }
 
   if (muat.memuat && !muat.data) return <Layar><Memuat /></Layar>;
   if (muat.galat) return <Layar><Pesan ulangi={muat.ulangi}>{muat.galat}</Pesan></Layar>;
@@ -80,10 +85,12 @@ export default function UbahPaket() {
     const h = Number(harga); const m = Number(menit);
     if (!Number.isInteger(h) || h < 0) { setPesan({ jenis: 'galat', teks: 'Harga harus angka rupiah tanpa titik, 0 untuk gratis.' }); return; }
     if (!Number.isInteger(m) || m < 1 || m > 240) { setPesan({ jenis: 'galat', teks: 'Durasi 1 sampai 240 menit.' }); return; }
+    const pt = produk.trim();
+    if (pt && !/^[a-z0-9_.]{3,100}$/.test(pt)) { setPesan({ jenis: 'galat', teks: 'ID produk toko hanya huruf kecil, angka, titik, dan garis bawah (3 sampai 100 karakter).' }); return; }
     if (terbit && soal.length === 0) { setPesan({ jenis: 'galat', teks: 'Isi soal dulu sebelum menerbitkan paket.' }); return; }
     setSibuk('simpan'); setPesan(null);
     try {
-      const baru = await admin.simpanPaket({ id: p!.id, judul: p!.judul, deskripsi: p!.deskripsi, catatan: p!.catatan, harga: h, durasi_detik: m * 60, terbit, urutan: p!.urutan });
+      const baru = await admin.simpanPaket({ id: p!.id, judul: p!.judul, deskripsi: p!.deskripsi, catatan: p!.catatan, harga: h, durasi_detik: m * 60, terbit, urutan: p!.urutan, produk_toko: pt || null });
       setP(baru); setPesan({ jenis: 'ok', teks: terbit ? 'Tersimpan dan terbit.' : 'Tersimpan.' });
     } catch (e) { setPesan({ jenis: 'galat', teks: pesanGalat(e) }); } finally { setSibuk(''); }
   }
@@ -104,6 +111,11 @@ export default function UbahPaket() {
       <Isian label="Judul" value={p.judul} onChangeText={(judul) => setP({ ...p, judul })} />
       <Isian label="Deskripsi" value={p.deskripsi} onChangeText={(deskripsi) => setP({ ...p, deskripsi })} multiline style={{ minHeight: 80 }} />
       <Isian label="Harga (rupiah, 0 = gratis)" value={harga} onChangeText={setHarga} keyboardType="number-pad" />
+      <Isian
+        label="ID produk di App Store dan Google Play"
+        petunjuk="Kosongkan jika paket tidak dijual di aplikasi. Buat produk sekali beli (non-consumable) dengan ID yang sama persis di kedua toko. Harga di aplikasi mengikuti harga yang diatur di toko."
+        value={produk} onChangeText={setProduk} autoCapitalize="none" autoCorrect={false} placeholder="paket.tryout.02"
+      />
       <Isian label="Durasi (menit)" value={menit} onChangeText={setMenit} keyboardType="number-pad" />
       <Isian label="Catatan di halaman paket" value={p.catatan} onChangeText={(catatan) => setP({ ...p, catatan })} />
       <View style={{ flexDirection: 'row', gap: JARAK.s, flexWrap: 'wrap' }}>

@@ -17,14 +17,16 @@ rencana latihan 3 hari, riwayat, hapus akun, pembelian (Midtrans dan transfer ma
 (konfirmasi pembayaran, paket, soal, impor JSON, rekening). Kunci jawaban dan pembahasan tidak pernah dikirim ke
 perangkat sebelum percobaan selesai.
 
-Cara memasang, menghubungkan Supabase dan Midtrans, serta membuat build toko: [PANDUAN-SETUP.md](PANDUAN-SETUP.md).
+Cara memasang, menghubungkan Supabase, Midtrans, App Store dan Google Play, serta membuat build toko: [PANDUAN-SETUP.md](PANDUAN-SETUP.md).
 
 ## Tes
 
 ```bash
 npm test                       # logika inti dan prototipe
 npx supabase start && npx supabase db reset
-npm run test:db                # 10 tes database, keamanan, pembayaran (butuh Docker)
+npm run env:uji                # kunci uji dan server tiruan Apple/Google untuk Edge Function
+npx supabase functions serve --env-file supabase/functions/.env.uji   # di terminal lain
+npm run test:db                # 15 tes database, keamanan, Midtrans, App Store, Google Play (butuh Docker)
 npm run build:web -w @siapasn/app && npx serve -s app/dist -l 8081
 node app/e2e/alur.mjs          # uji alur di browser (butuh Playwright)
 ```

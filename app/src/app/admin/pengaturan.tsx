@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Isian, Judul, Layar, Memuat, Pesan, Tombol } from '@/komponen/ui';
 import { admin } from '@/lib/admin';
 import { api, type Rekening } from '@/lib/api';
@@ -10,7 +10,9 @@ export default function Pengaturan() {
   const [r, setR] = useState<Rekening>({ bank: '', nomor: '', atas_nama: '' });
   const [pesan, setPesan] = useState<{ jenis: 'ok' | 'galat'; teks: string } | null>(null);
   const [sibuk, setSibuk] = useState(false);
-  useEffect(() => { if (data) setR(data); }, [data]);
+  // Isi formulir sekali setiap data dari server berubah.
+  const [asal, setAsal] = useState<Rekening | null>(null);
+  if (data && data !== asal) { setAsal(data); setR(data); }
 
   async function simpan() {
     if (!r.bank.trim() || !/^[0-9 -]{5,30}$/.test(r.nomor.trim()) || !r.atas_nama.trim()) {

@@ -4,6 +4,8 @@ import { supabase } from './supabase';
 export interface Paket {
   id: string; judul: string; deskripsi: string; catatan: string; durasi_detik: number;
   harga: number; terbit: boolean; urutan: number;
+  /** ID produk non-consumable di App Store Connect dan Google Play Console. Kosong = tidak dijual di aplikasi. */
+  produk_toko: string | null;
 }
 export interface Percobaan {
   id: string; paket_id: string; status: 'berjalan' | 'selesai'; mulai: string; batas: string;
@@ -11,7 +13,7 @@ export interface Percobaan {
   waktu: Record<string, number>; hasil: Hasil | null;
 }
 export interface Pembelian {
-  id: string; user_id: string; paket_id: string; jumlah: number; metode: 'midtrans' | 'transfer';
+  id: string; user_id: string; paket_id: string; jumlah: number; metode: 'midtrans' | 'transfer' | 'appstore' | 'playstore';
   status: 'menunggu' | 'menunggu_konfirmasi' | 'lunas' | 'ditolak' | 'kedaluwarsa' | 'gagal';
   order_id: string; bukti_path: string | null; catatan_admin: string | null; dibuat: string; diubah: string;
 }
@@ -21,6 +23,21 @@ export interface IsiPercobaan {
   soal: Soal[];
 }
 export interface Rekening { bank: string; nomor: string; atas_nama: string }
+
+export const NAMA_METODE: Record<Pembelian['metode'], string> = {
+  midtrans: 'Bayar online', transfer: 'Transfer manual', appstore: 'App Store', playstore: 'Google Play',
+};
+
+// Memanggil Edge Function dan mengubah respons galat menjadi pesan dari server.
+async function fungsi<T>(nama: string, body: unknown, cadangan: string): Promise<T> {
+  const { data, error } = await supabase.functions.invoke(nama, { body: body as Record<string, unknown> });
+  if (error) {
+    let isi: { pesan?: string } | null = null;
+    try { isi = await (error as { context?: Response }).context?.clone().json(); } catch { /* bukan JSON */ }
+    throw new Error(isi?.pesan ?? cadangan);
+  }
+  return data as T;
+}
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args);
@@ -72,15 +89,11 @@ export const api = {
   buatPembelian: (paket: string, metode: 'transfer' | 'midtrans') =>
     rpc<Pembelian>('buat_pembelian', { p_paket: paket, p_metode: metode }),
   kirimBukti: (id: string, path: string) => rpc<Pembelian>('kirim_bukti_transfer', { p_pembelian: id, p_path: path }),
-  bayarMidtrans: async (paket: string) => {
-    const { data, error } = await supabase.functions.invoke('midtrans-buat', { body: { paket_id: paket } });
-    if (error) {
-      let isi: { pesan?: string } | null = null;
-      try { isi = await (error as { context?: Response }).context?.clone().json(); } catch { /* bukan JSON */ }
-      throw new Error(isi?.pesan ?? 'Pembayaran online sedang tidak tersedia. Gunakan transfer manual.');
-    }
-    return data as { order_id: string; token: string; redirect_url: string };
-  },
+  bayarMidtrans: (paket: string) => fungsi<{ order_id: string; token: string; redirect_url: string }>(
+    'midtrans-buat', { paket_id: paket }, 'Pembayaran online sedang tidak tersedia. Gunakan transfer manual.'),
+  verifikasiToko: (body: { platform: 'ios' | 'android'; paket_id: string; transaksi?: string; token?: string }) =>
+    fungsi<{ hasil?: 'lunas' | 'sudah-tercatat'; alasan?: string; pesan?: string }>(
+      'iap-verifikasi', body, 'Pembelian belum bisa diverifikasi. Coba Pulihkan pembelian beberapa saat lagi.'),
   rekening: async () => {
     const { data, error } = await supabase.from('pengaturan').select('nilai').eq('kunci', 'rekening_transfer').maybeSingle();
     if (error) throw error;

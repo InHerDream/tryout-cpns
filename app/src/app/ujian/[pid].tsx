@@ -32,27 +32,33 @@ export default function Ujian() {
 
   const selisih = useRef(0);
   const waktu = useRef<Record<string, number>>({});
-  const masuk = useRef(Date.now());
+  const masuk = useRef(0);
   const selesaiRef = useRef(false);
   const antrean = useRef<Record<string, { huruf: string | null; ragu: boolean }>>({});
 
-  const muat = useCallback(async () => {
+  const terapkan = useCallback((d: IsiPercobaan) => {
     setGalatMuat('');
-    try {
-      const d = await api.isi(pid);
-      if (d.percobaan.status === 'selesai') { router.replace({ pathname: '/hasil/[pid]', params: { pid } }); return; }
-      selisih.current = new Date(d.percobaan.sekarang).getTime() - Date.now();
-      waktu.current = { ...d.percobaan.waktu };
-      setJawaban(d.percobaan.jawaban);
-      setRagu(d.percobaan.ragu);
-      setIsi(d);
-      const kosong = d.soal.findIndex((q) => !d.percobaan.jawaban[q.id]);
-      setIdx(kosong >= 0 ? kosong : 0);
-      masuk.current = Date.now();
-    } catch (e) { setGalatMuat(pesanGalat(e)); }
+    if (d.percobaan.status === 'selesai') { router.replace({ pathname: '/hasil/[pid]', params: { pid } }); return; }
+    selisih.current = new Date(d.percobaan.sekarang).getTime() - Date.now();
+    waktu.current = { ...d.percobaan.waktu };
+    setJawaban(d.percobaan.jawaban);
+    setRagu(d.percobaan.ragu);
+    setIsi(d);
+    const kosong = d.soal.findIndex((q) => !d.percobaan.jawaban[q.id]);
+    setIdx(kosong >= 0 ? kosong : 0);
+    masuk.current = Date.now();
   }, [pid, router]);
 
-  useEffect(() => { muat(); }, [muat]);
+  const muat = useCallback(
+    () => api.isi(pid).then(terapkan, (e) => setGalatMuat(pesanGalat(e))),
+    [pid, terapkan],
+  );
+
+  useEffect(() => {
+    let aktif = true;
+    api.isi(pid).then((d) => { if (aktif) terapkan(d); }, (e) => { if (aktif) setGalatMuat(pesanGalat(e)); });
+    return () => { aktif = false; };
+  }, [pid, terapkan]);
 
   const soal: Soal | undefined = isi?.soal[idx];
 
