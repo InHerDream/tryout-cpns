@@ -236,3 +236,44 @@ test('pembelian toko (App Store / Google Play): hanya service role, satu transak
   const metode = await svc.rpc('catat_pembelian_toko', { ...arg, p_metode: 'midtrans', p_order_id: `x-${acak}` });
   assert.ok(metode.error);
 });
+
+test('bundel: satu pembelian membuka semua paket isinya, bundel tidak bisa dikerjakan langsung', async () => {
+  const isi = [`uji-isi-a-${acak}`, `uji-isi-b-${acak}`];
+  const bundel = `uji-bundel-${acak}`;
+  for (const id of isi) {
+    const r = await adm.c.from('paket').insert({ id, judul: id, harga: 19750, terbit: true });
+    assert.ifError(r.error);
+    const imp = await adm.c.rpc('admin_impor_soal', { p_paket: id, p_soal: PAKET.soal.slice(0, 3) });
+    assert.ifError(imp.error);
+  }
+  const b = await adm.c.from('paket').insert({ id: bundel, judul: 'Bundel uji', harga: 30000, terbit: true, isi });
+  assert.ifError(b.error);
+
+  const { data: beli, error } = await p2.c.rpc('buat_pembelian', { p_paket: bundel, p_metode: 'transfer' });
+  assert.ifError(error);
+  assert.equal(beli.jumlah, 30000);
+  const ok = await adm.c.rpc('konfirmasi_pembelian', { p_pembelian: beli.id, p_setuju: true });
+  assert.ifError(ok.error);
+
+  const { data: akses } = await p2.c.from('akses_paket').select('paket_id,sumber');
+  const punya = new Set(akses.map((a) => a.paket_id));
+  for (const id of [bundel, ...isi]) assert.ok(punya.has(id), `akses ${id}`);
+  assert.equal(akses.find((a) => a.paket_id === isi[0]).sumber, `bundel:${bundel}`);
+
+  const mulaiIsi = await p2.c.rpc('mulai_percobaan', { p_paket: isi[1] });
+  assert.ifError(mulaiIsi.error);
+  const mulaiBundel = await p2.c.rpc('mulai_percobaan', { p_paket: bundel });
+  assert.match(mulaiBundel.error?.message ?? '', /Bundel tidak dikerjakan langsung|sudah memiliki|Paket/);
+  assert.ok(mulaiBundel.error);
+
+  // Peserta yang sudah memiliki semua isinya tidak perlu membeli bundel lagi.
+  await svc.from('akses_paket').delete().eq('user_id', p2.id).eq('paket_id', bundel);
+  const lagi = await p2.c.rpc('buat_pembelian', { p_paket: bundel, p_metode: 'transfer' });
+  assert.match(lagi.error?.message ?? '', /sudah Anda miliki/);
+
+  // Pembelian lewat toko aplikasi juga membuka isinya.
+  const toko = await svc.rpc('catat_pembelian_toko', { p_user: p1.id, p_paket: bundel, p_metode: 'playstore', p_order_id: `GPA.uji-${acak}`, p_data: {} });
+  assert.ifError(toko.error);
+  const { data: a1 } = await p1.c.from('akses_paket').select('paket_id').in('paket_id', isi);
+  assert.equal(a1.length, 2);
+});

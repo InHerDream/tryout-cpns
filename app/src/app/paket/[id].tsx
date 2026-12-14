@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Judul, Kartu, Layar, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
-import { api, rupiah } from '@/lib/api';
+import { adalahBundel, api, hematBundel, rupiah } from '@/lib/api';
 import { caraBeli } from '@/lib/kebijakan';
 import { useSesi } from '@/lib/sesi';
 import { pesanGalat } from '@/lib/supabase';
@@ -19,8 +19,8 @@ export default function DetailPaket() {
   const [toko, setToko] = useState<{ produk: string; harga: string | null; galat: string } | null>(null);
   const [beli, setBeli] = useState<{ sibuk: '' | 'beli' | 'pulihkan'; pesan: string; jenis: 'ok' | 'info' | 'galat' }>({ sibuk: '', pesan: '', jenis: 'info' });
   const { data, galat, memuat, ulangi } = useMuat(async () => {
-    const [paket, akses, riwayat] = await Promise.all([api.paket(id), api.aksesSaya(), api.riwayat()]);
-    return { paket, akses, berjalan: riwayat.find((r) => r.paket_id === id && r.status === 'berjalan' && new Date(r.batas) > new Date()) };
+    const [paket, akses, riwayat, semua] = await Promise.all([api.paket(id), api.aksesSaya(), api.riwayat(), api.daftarPaket()]);
+    return { paket, akses, semua, berjalan: riwayat.find((r) => r.paket_id === id && r.status === 'berjalan' && new Date(r.batas) > new Date()) };
   }, [id]);
 
   const produk = data?.paket?.produk_toko ?? null;
@@ -65,27 +65,53 @@ export default function DetailPaket() {
   if (galat) return <Layar><Pesan ulangi={ulangi}>{galat}</Pesan></Layar>;
   const p = data?.paket;
   if (!p) return <Layar><Pesan jenis="info">Paket tidak ditemukan atau belum terbit.</Pesan></Layar>;
-  const dimiliki = p.harga === 0 || data.akses.has(p.id);
+  const bundel = adalahBundel(p);
+  const dimiliki = p.harga === 0 || data.akses.has(p.id) || (bundel && p.isi.every((i) => data.akses.has(i)));
   const cara = caraBeli(p);
+  const isiBundel = bundel ? data.semua.filter((x) => p.isi.includes(x.id)) : [];
+  const hemat = bundel ? hematBundel(p, data.semua) : 0;
+  // Paket satuan yang belum dimiliki: tawarkan bundel yang memuatnya.
+  const bundelPemuat = !bundel && !dimiliki ? data.semua.find((b) => adalahBundel(b) && b.isi.includes(p.id)) : undefined;
+  const kata = bundel ? 'bundel' : 'paket';
 
   return (
     <Layar>
       <Stack.Screen options={{ title: p.judul }} />
       <Judul>{p.judul}</Judul>
       {!!p.deskripsi && <Teks>{p.deskripsi}</Teks>}
-      <Kartu>
+      {bundel ? (
+        <Kartu>
+          <Teks tebal>Isi bundel ({isiBundel.length} paket){hemat ? `, hemat ${rupiah(hemat)}` : ''}</Teks>
+          {isiBundel.map((x) => (
+            <Tombol key={x.id} label={data.akses.has(x.id) ? `${x.judul} (dimiliki)` : x.judul} jenis="kedua"
+              onPress={() => router.push({ pathname: '/paket/[id]', params: { id: x.id } })} />
+          ))}
+        </Kartu>
+      ) : (
+        <Kartu>
         <Teks><Teks tebal>Waktu:</Teks> {Math.round(p.durasi_detik / 60)} menit, berjalan terus walau aplikasi ditutup.</Teks>
         <Teks><Teks tebal>Penilaian:</Teks> TWK dan TIU benar 5, salah atau kosong 0. TKP 1 sampai 5 per soal.</Teks>
         <Teks><Teks tebal>Setelah selesai:</Teks> skor per subtes dibandingkan ambang batas, lalu pembahasan dan diagnosis bisa dibuka.</Teks>
         <Teks kecil redup>{p.catatan}</Teks>
-      </Kartu>
+        </Kartu>
+      )}
+      {bundelPemuat && (
+        <Pesan jenis="info">
+          Lebih hemat: {bundelPemuat.judul} berisi paket ini dan {bundelPemuat.isi.length - 1} paket lain seharga {rupiah(bundelPemuat.harga)}.
+        </Pesan>
+      )}
+      {bundelPemuat && (
+        <Tombol label={`Lihat ${bundelPemuat.judul}`} jenis="kedua" onPress={() => router.push({ pathname: '/paket/[id]', params: { id: bundelPemuat.id } })} />
+      )}
       {galatMulai && <Pesan>{galatMulai}</Pesan>}
-      {dimiliki ? (
+      {dimiliki && bundel ? (
+        <Pesan jenis="ok">Bundel ini sudah Anda miliki. Pilih salah satu paket di atas untuk mulai mengerjakan.</Pesan>
+      ) : dimiliki ? (
         <Tombol label={data.berjalan ? 'Lanjutkan tryout' : 'Mulai tryout'} onPress={mulai} memuat={sibuk} />
       ) : cara === 'web' ? (
         <View style={{ gap: JARAK.s }}>
-          <Teks>Paket ini berbayar: <Teks tebal>{rupiah(p.harga)}</Teks>, sekali bayar untuk akses selamanya.</Teks>
-          <Tombol label={`Beli paket ${rupiah(p.harga)}`} onPress={() => router.push({ pathname: '/beli/[id]', params: { id: p.id } })} />
+          <Teks>{bundel ? 'Bundel' : 'Paket'} ini berbayar: <Teks tebal>{rupiah(p.harga)}</Teks>, sekali bayar untuk akses selamanya.</Teks>
+          <Tombol label={`Beli ${kata} ${rupiah(p.harga)}`} onPress={() => router.push({ pathname: '/beli/[id]', params: { id: p.id } })} />
         </View>
       ) : cara === 'toko' ? (
         <View style={{ gap: JARAK.s }}>
@@ -94,7 +120,7 @@ export default function DetailPaket() {
           ) : (
             <>
               <Teks>Sekali bayar untuk akses selamanya, juga di web dengan akun yang sama.</Teks>
-              <Tombol label={`Beli paket ${toko.harga}`} onPress={beliToko} memuat={beli.sibuk === 'beli'} nonaktif={beli.sibuk !== ''} />
+              <Tombol label={`Beli ${kata} ${toko.harga}`} onPress={beliToko} memuat={beli.sibuk === 'beli'} nonaktif={beli.sibuk !== ''} />
             </>
           )}
           {!!beli.pesan && <Pesan jenis={beli.jenis}>{beli.pesan}</Pesan>}
