@@ -46,7 +46,7 @@ test('peserta dan tamu tidak bisa membaca tabel soal dan opsi', async () => {
     assert.equal(s.data?.length ?? 0, 0);
     assert.equal(o.data?.length ?? 0, 0);
   }
-  const s = await adm.c.from('soal').select('kode').eq('paket_id', 'paket-01');
+  const s = await adm.c.from('soal').select('kode').eq('paket_id', 'pengenalan');
   assert.equal(s.data.length, 26);
 });
 
@@ -58,9 +58,9 @@ test('peserta tidak bisa menjadikan dirinya admin', async () => {
 });
 
 test('alur tryout: soal tanpa kunci, simpan, nilai sama dengan inti, pembahasan setelah selesai', async () => {
-  const { data: pid, error } = await p1.c.rpc('mulai_percobaan', { p_paket: 'paket-01' });
+  const { data: pid, error } = await p1.c.rpc('mulai_percobaan', { p_paket: 'pengenalan' });
   assert.ifError(error);
-  const ulang = await p1.c.rpc('mulai_percobaan', { p_paket: 'paket-01' });
+  const ulang = await p1.c.rpc('mulai_percobaan', { p_paket: 'pengenalan' });
   assert.equal(ulang.data, pid, 'percobaan berjalan dilanjutkan, bukan dibuat baru');
 
   const { data: isi } = await p1.c.rpc('soal_percobaan', { p_percobaan: pid });
@@ -112,12 +112,12 @@ test('alur tryout: soal tanpa kunci, simpan, nilai sama dengan inti, pembahasan 
 });
 
 test('batas waktu: jawaban ditolak setelah habis, percobaan lama dinilai otomatis', async () => {
-  const { data: pid } = await p2.c.rpc('mulai_percobaan', { p_paket: 'paket-01' });
+  const { data: pid } = await p2.c.rpc('mulai_percobaan', { p_paket: 'pengenalan' });
   await p2.c.rpc('simpan_jawaban', { p_percobaan: pid, p_kode: 'TIU-01', p_huruf: 'D' });
   await svc.from('percobaan').update({ batas: new Date(Date.now() - 120000).toISOString() }).eq('id', pid);
   const r = await p2.c.rpc('simpan_jawaban', { p_percobaan: pid, p_kode: 'TIU-02', p_huruf: 'E' });
   assert.match(r.error?.message ?? '', /habis/);
-  const { data: baru } = await p2.c.rpc('mulai_percobaan', { p_paket: 'paket-01' });
+  const { data: baru } = await p2.c.rpc('mulai_percobaan', { p_paket: 'pengenalan' });
   assert.notEqual(baru, pid);
   const { data: lama } = await p2.c.from('percobaan').select('status,hasil').eq('id', pid).single();
   assert.equal(lama.status, 'selesai');
