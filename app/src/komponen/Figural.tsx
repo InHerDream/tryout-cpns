@@ -4,13 +4,14 @@ import { SvgXml } from 'react-native-svg';
 import { JARAK, useTema } from '@/lib/tema';
 import { Teks } from './ui';
 
-// Gambar soal TIU figural. Deskripsi teks tetap ditampilkan untuk pembaca layar.
+// Gambar soal TIU figural. Lebar matriks = 3 sel + 2px garis tepi, supaya tetap 3 kolom.
+// Deskripsi teks tetap ditampilkan untuk pembaca layar.
 export function GambarSoalFigural({ gambar }: { gambar: GambarSoal }) {
   const { w } = useTema();
   const bagian = bagianSoal(gambar, { tinta: w.tinta, latar: w.latar });
   if (gambar.jenis === 'matriks') {
     return (
-      <View accessibilityLabel="Matriks gambar 3 kali 3" style={{ flexDirection: 'row', flexWrap: 'wrap', width: 264, alignSelf: 'center', borderWidth: 1, borderColor: w.garis }}>
+      <View accessibilityLabel="Matriks gambar 3 kali 3" style={{ flexDirection: 'row', flexWrap: 'wrap', width: 3 * 88 + 2, alignSelf: 'center', borderWidth: 1, borderColor: w.garis }}>
         {bagian.map((b, i) => (
           <View key={i} style={{ width: 88, height: 88, padding: 6, borderWidth: 0.5, borderColor: w.garis }} accessibilityLabel={b.jenis === 'sel' ? b.label : undefined}>
             {b.jenis === 'sel' && <SvgXml xml={b.svg} width="100%" height="100%" />}
