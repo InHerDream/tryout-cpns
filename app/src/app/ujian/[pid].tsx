@@ -161,26 +161,31 @@ export default function Ujian() {
 
   return (
     <View style={{ flex: 1, backgroundColor: w.latar }}>
-      <View style={[s.status, { borderColor: w.garis, backgroundColor: w.latar }]}>
+      <View style={[s.status, { backgroundColor: w.latar }]}>
         <View style={s.statusIsi}>
           <Text style={{ fontFamily: HURUF.teksTebal, color: w.tinta }} accessibilityLabel={`${dijawab} dari ${total} soal dijawab`}>{dijawab}/{total} dijawab</Text>
           <Text
             role="timer"
             accessibilityLabel={`Sisa waktu ${Math.floor(sisa / 60)} menit ${sisa % 60} detik`}
-            style={{ fontFamily: HURUF.judul, fontSize: 20, color: kritis ? w.buruk : w.tinta, fontVariant: ['tabular-nums'] }}
+            style={{ fontFamily: HURUF.judul, fontSize: 20, color: kritis ? w.buruk : w.tinta, fontVariant: ['tabular-nums'], borderWidth: 2, borderColor: kritis ? w.buruk : w.tinta, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 2 }}
           >
             {fmt(sisa)}
           </Text>
           <Tombol label="Selesai" jenis="kedua" onPress={() => setKonfirmasi(true)} style={{ minHeight: 44 }} />
         </View>
       </View>
+      <View style={{ height: 4, backgroundColor: w.bidang }} aria-hidden>
+        <View style={{ width: `${(dijawab / total) * 100}%`, height: 4, backgroundColor: w.tinta }} />
+      </View>
 
       <ScrollView contentContainerStyle={{ padding: JARAK.l, alignItems: 'center', paddingBottom: 120 }}>
         <View style={{ width: '100%', maxWidth: LEBAR_MAKS, gap: JARAK.m }}>
           {gagalSimpan && <Pesan ulangi={kirimUlangAntrean}>Sebagian jawaban belum tersimpan ke server karena koneksi terputus.</Pesan>}
           {galatMuat && <Pesan>{galatMuat}</Pesan>}
-          <Teks kecil redup>Soal {idx + 1} dari {total} · {soal.subtes} · {soal.aspek}</Teks>
-          <Judul tingkat={2} style={{ fontSize: 18 }}>Soal {idx + 1}</Judul>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: JARAK.s, flexWrap: 'wrap' }}>
+            <Judul tingkat={2} style={{ fontSize: 22 }}>Soal {idx + 1}</Judul>
+            <Teks kecil redup>dari {total} · {soal.subtes} · {soal.aspek}</Teks>
+          </View>
           <Teks selectable>{soal.teks}</Teks>
           {soal.gambar && (
             <View style={{ gap: JARAK.s }}>
@@ -201,10 +206,10 @@ export default function Ujian() {
                   aria-checked={aktif}
                   accessibilityLabel={`${o.huruf}. ${o.teks}`}
                   onPress={() => pilih(o.huruf)}
-                  style={({ pressed }) => [s.opsi, { borderColor: aktif ? w.tinta : w.garis, backgroundColor: aktif ? w.bidang : w.latar }, aktif && { borderWidth: 2 }, pressed && { opacity: 0.8 }, kursor]}
+                  style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [s.opsi, { borderColor: aktif ? w.emas : hovered ? w.tinta : w.garis, backgroundColor: w.lembar }, aktif && { borderWidth: 2, padding: JARAK.m - 1 }, pressed && { opacity: 0.8 }, kursor]}
                 >
-                  <View style={[s.huruf, { backgroundColor: aktif ? w.tinta : 'transparent', borderColor: w.tinta }]}>
-                    <Text style={{ fontFamily: HURUF.teksTebal, color: aktif ? w.latar : w.tinta }}>{o.huruf}</Text>
+                  <View style={[s.huruf, { backgroundColor: aktif ? w.emas : 'transparent', borderColor: aktif ? w.emas : w.tinta }]}>
+                    <Text style={{ fontFamily: HURUF.judul, color: aktif ? w.diEmas : w.tinta }}>{o.huruf}</Text>
                   </View>
                   {o.gambar && soal.gambar
                     ? <GambarOpsi jenis={soal.gambar.jenis} sel={o.gambar} label={o.teks} />
@@ -250,7 +255,8 @@ export default function Ujian() {
           <View style={{ flexDirection: 'row', gap: JARAK.m, flexWrap: 'wrap' }}>
             <Teks kecil redup>Terisi: tinta gelap · Ragu: garis kuning · Aktif: garis tebal</Teks>
           </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: JARAK.s }}>
+          {/* 110 nomor tidak muat di lembar setinggi 75% layar, jadi daftar nomor bisa digulir. */}
+          <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: JARAK.s, paddingBottom: JARAK.s }}>
             {isi.soal.map((q, i) => {
               const isiQ = !!jawaban[q.id];
               const raguQ = !!ragu[q.id];
@@ -270,13 +276,13 @@ export default function Ujian() {
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
         </View>
       </Modal>
 
       <Modal visible={konfirmasi} transparent animationType="fade" onRequestClose={() => setKonfirmasi(false)}>
         <View style={[s.latarModal, { justifyContent: 'center', padding: JARAK.l }]}>
-          <View style={[s.dialog, { backgroundColor: w.latar, borderColor: w.garis }]} role="alertdialog" aria-modal accessibilityLabel="Konfirmasi selesai">
+          <View style={[s.dialog, { backgroundColor: w.lembar, borderColor: w.tinta }]} role="alertdialog" aria-modal accessibilityLabel="Konfirmasi selesai">
             <Judul tingkat={2}>Selesaikan tryout?</Judul>
             <Teks>
               {total - dijawab > 0 ? `${total - dijawab} soal belum dijawab dan akan bernilai 0. ` : 'Semua soal sudah dijawab. '}
@@ -295,9 +301,9 @@ export default function Ujian() {
 }
 
 const s = StyleSheet.create({
-  status: { borderBottomWidth: 1, paddingHorizontal: JARAK.l, paddingVertical: JARAK.s, alignItems: 'center' },
+  status: { paddingHorizontal: JARAK.l, paddingVertical: JARAK.s, alignItems: 'center' },
   statusIsi: { width: '100%', maxWidth: LEBAR_MAKS, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: JARAK.s },
-  opsi: { flexDirection: 'row', alignItems: 'center', gap: JARAK.m, borderWidth: 1, borderRadius: 10, padding: JARAK.m, minHeight: 52 },
+  opsi: { flexDirection: 'row', alignItems: 'center', gap: JARAK.m, borderWidth: 1, borderRadius: 8, padding: JARAK.m, minHeight: 52 },
   huruf: { width: 32, height: 32, borderRadius: 16, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   kotak: { width: 24, height: 24, borderRadius: 4, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   bawah: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopWidth: 1, paddingTop: JARAK.s, paddingHorizontal: JARAK.l, alignItems: 'center' },
@@ -305,5 +311,5 @@ const s = StyleSheet.create({
   latarModal: { flex: 1, backgroundColor: 'rgba(10,20,35,0.45)' },
   lembar: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: JARAK.l, gap: JARAK.m, maxHeight: '75%' },
   nomor: { width: 48, height: 48, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  dialog: { width: '100%', maxWidth: 460, alignSelf: 'center', borderRadius: 14, borderWidth: 1, padding: JARAK.l, gap: JARAK.m },
+  dialog: { width: '100%', maxWidth: 460, alignSelf: 'center', borderRadius: 8, borderWidth: 2, padding: JARAK.l, gap: JARAK.m },
 });

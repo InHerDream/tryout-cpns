@@ -9,6 +9,8 @@ const terang = {
   redup: '#5a6472',
   bidang: '#e3e8ee',
   lembut: '#f1f3f5',
+  // Permukaan lembar jawaban (motif utama): kertas sedikit lebih terang dari latar.
+  lembar: '#fffdf8',
   garis: '#c9d1da',
   emas: MEREK.warna.aksen,
   diEmas: MEREK.warna.diAksen,
@@ -22,6 +24,7 @@ const gelap: typeof terang = {
   redup: '#a9b4c2',
   bidang: '#1a2a3e',
   lembut: '#15233a',
+  lembar: '#132238',
   garis: '#2c3d54',
   emas: MEREK.warna.aksen,
   diEmas: MEREK.warna.diAksen,

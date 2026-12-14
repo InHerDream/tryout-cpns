@@ -3,6 +3,9 @@
 const merek = require('../merek/merek.json');
 
 const projectId = process.env.EAS_PROJECT_ID;
+// Versi web dipasang di pastiasn.id/app (halaman depan ada di pastiasn.id). Hanya diisi saat
+// membangun web (lihat skrip/bangun-situs.mjs), supaya build Android/iOS dan update OTA tidak terpengaruh.
+const baseUrl = process.env.EXPO_WEB_BASE_URL;
 
 module.exports = () => ({
   expo: {
@@ -52,7 +55,7 @@ module.exports = () => ({
       'expo-iap',
       ['expo-image-picker', { photosPermission: 'Dipakai untuk memilih foto bukti transfer pembayaran.', cameraPermission: false }],
     ],
-    experiments: { typedRoutes: true },
+    experiments: { typedRoutes: true, ...(baseUrl ? { baseUrl } : {}) },
     runtimeVersion: { policy: 'appVersion' },
     updates: projectId ? { url: `https://u.expo.dev/${projectId}` } : { enabled: false },
     extra: {

@@ -1,34 +1,15 @@
-import { diagnosis, LABEL_KATEGORI, rencanaLatihan, SUBTES, type Hasil, type HariLatihan, type Soal, type Subtes } from '@siapasn/inti';
+import { diagnosis, LABEL_KATEGORI, rencanaLatihan, SUBTES, type HariLatihan, type Soal, type Subtes } from '@siapasn/inti';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { GambarOpsi, GambarSoalFigural } from '@/komponen/Figural';
-import { Garis, Isian, Judul, Kartu, Layar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
+import { BatangAmbang, Garis, Isian, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { api } from '@/lib/api';
 import { JARAK, useTema } from '@/lib/tema';
 import { useMuat } from '@/lib/useMuat';
 
 const gabung = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')}${xs.length > 2 ? ',' : ''} dan ${xs[xs.length - 1]}`);
-
-function BatangSkor({ subtes, r }: { subtes: Subtes; r: Hasil[Subtes] }) {
-  const { w } = useTema();
-  const persen = (r.skor / r.maks) * 100;
-  const ambang = (r.ambang / r.maks) * 100;
-  return (
-    <View style={{ gap: 4 }} accessible accessibilityLabel={`${subtes}: skor ${r.skor} dari ${r.maks}, ambang ${r.ambang}, ${r.lolos ? 'lolos' : `kurang ${r.kurang}`}`}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Teks tebal>{subtes}</Teks>
-        <Lencana teks={r.lolos ? 'LOLOS' : `KURANG ${r.kurang}`} nada={r.lolos ? 'ok' : 'buruk'} />
-      </View>
-      <View style={{ height: 14, borderRadius: 7, backgroundColor: w.bidang, overflow: 'visible' }}>
-        <View style={{ width: `${persen}%`, height: 14, borderRadius: 7, backgroundColor: r.lolos ? w.ok : w.buruk }} />
-        <View style={{ position: 'absolute', left: `${ambang}%`, top: -4, width: 3, height: 22, marginLeft: -1.5, backgroundColor: w.tinta }} />
-      </View>
-      <Teks kecil redup>Skor {r.skor} dari {r.maks} · ambang {r.ambang}</Teks>
-    </View>
-  );
-}
 
 function Baris({ judul, children }: { judul: string; children: React.ReactNode }) {
   return <View style={{ gap: 2 }}><Teks tebal>{judul}</Teks>{typeof children === 'string' ? <Teks>{children}</Teks> : children}</View>;
@@ -44,7 +25,7 @@ function Pembahasan({ q, no, dipilih }: { q: Soal; no: number; dipilih: string |
     ? `Jawaban Anda: ${dipilih ?? 'kosong'} (skor ${opsi(dipilih ?? undefined)?.skor ?? 0})`
     : `Jawaban Anda: ${dipilih ?? 'kosong'} · Kunci: ${q.kunci}`;
   return (
-    <Kartu style={!benar ? { borderLeftWidth: 4, borderLeftColor: w.buruk } : undefined}>
+    <Kartu style={!benar ? { borderColor: w.buruk, borderWidth: 1.5 } : undefined}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: JARAK.s, alignItems: 'center' }}>
         <Teks tebal>No. {no}</Teks>
         <Teks kecil redup>{q.subtes} · {q.aspek}{q.subaspek ? ` · ${q.subaspek}` : ''}</Teks>
@@ -158,28 +139,31 @@ export default function HasilTryout() {
 
   return (
     <Layar>
-      <Kartu aksen>
-        <Teks redup>Total skor</Teks>
-        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: JARAK.s }}>
-          <Judul style={{ fontSize: 40, lineHeight: 46 }}>{h.total}</Judul>
-          <Teks redup>/ {h.maksTotal}</Teks>
+      <Lembar
+        judul="Rekap skor"
+        keterangan={new Date(p.selesai ?? p.mulai).toLocaleDateString('id-ID', { dateStyle: 'medium' })}
+        kaki={
+          <Teks>
+            {h.lolosSemua
+              ? 'Ketiga subtes melewati ambang batas. Tingkatkan selisih aman, terutama pada subtes dengan persentase terendah.'
+              : `Fokus latihan di ${gabung(gagal)}. Satu subtes di bawah ambang batas sudah membuat hasil SKD tidak lolos.`}
+          </Teks>
+        }
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: JARAK.m, flexWrap: 'wrap' }}>
+          <View>
+            <Teks kecil redup>Total skor</Teks>
+            <Judul style={{ fontSize: 48, lineHeight: 54 }}>{h.total}<Teks redup> / {h.maksTotal}</Teks></Judul>
+          </View>
+          <Lencana teks={h.lolosSemua ? 'Lolos ambang batas' : 'Belum lolos'} nada={h.lolosSemua ? 'ok' : 'buruk'} />
         </View>
-        <Lencana teks={h.lolosSemua ? 'Lolos ambang batas' : 'Belum lolos'} nada={h.lolosSemua ? 'ok' : 'buruk'} />
-        <Teks>
-          {h.lolosSemua
-            ? 'Ketiga subtes melewati ambang batas. Tingkatkan selisih aman, terutama pada subtes dengan persentase terendah.'
-            : `Fokus latihan di ${gabung(gagal)}. Satu subtes di bawah ambang batas sudah membuat hasil SKD tidak lolos.`}
-        </Teks>
-      </Kartu>
-
-      <View style={{ gap: JARAK.l }}>
-        {SUBTES.map((s) => <BatangSkor key={s} subtes={s} r={h[s]} />)}
+        {SUBTES.map((s) => <BatangAmbang key={s} label={s} {...h[s]} />)}
         <Teks kecil redup>Garis tegak menandai ambang batas, disesuaikan dari ketentuan SKD dengan jumlah soal paket ini.</Teks>
-      </View>
+      </Lembar>
 
       <Judul tingkat={2}>Soal yang belum maksimal</Judul>
       {h.salah.length === 0 ? <Pesan jenis="ok">Semua jawaban benar atau bernilai maksimal.</Pesan> : (
-        <View style={{ borderWidth: 1, borderColor: w.garis, borderRadius: 10 }}>
+        <View style={{ borderWidth: 1, borderColor: w.garis, borderRadius: 8, backgroundColor: w.lembar }}>
           {h.salah.map((s, i) => (
             <View key={s.id} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: JARAK.m, padding: JARAK.m, borderTopWidth: i ? 1 : 0, borderColor: w.garis }}>
               <Teks tebal style={{ minWidth: 56 }}>No. {nomor(s.id)}</Teks>
