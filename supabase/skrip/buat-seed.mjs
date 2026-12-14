@@ -13,8 +13,8 @@ const soal = PAKET.soal.map((q, i) => ({
 
 const sql = `-- Dibuat otomatis oleh supabase/skrip/buat-seed.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-01', ${JSON.stringify(PAKET.judul).replace(/^"|"$/g, "'")}, 'Paket gratis: 8 TWK, 10 TIU, 8 TKP dengan pembahasan dan diagnosis.',
-        ${`'${PAKET.catatan.replaceAll("'", "''")}'`}, ${PAKET.durasiDetik}, 0, true, 1)
+values ('pengenalan', 'Tryout Gratis: Pengenalan SKD', 'Paket gratis: 8 TWK, 10 TIU, 8 TKP dengan pembahasan dan diagnosis.',
+        ${`'${PAKET.catatan.replaceAll("'", "''")}'`}, ${PAKET.durasiDetik}, 0, true, 0)
 on conflict (id) do nothing;
 
 with data as (select ${lit(soal)} as j),
@@ -23,7 +23,7 @@ baris as (select x.* from data, jsonb_to_recordset(data.j) as x(
   gambar jsonb, target_detik int, kunci text, pembahasan jsonb, opsi jsonb)),
 s as (
   insert into public.soal (paket_id, kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan)
-  select 'paket-01', kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan from baris
+  select 'pengenalan', kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan from baris
   returning id, kode)
 insert into public.opsi (soal_id, huruf, teks, gambar, skor, jebakan, alasan)
 select s.id, o.huruf, o.teks, o.gambar, o.skor, o.jebakan, o.alasan

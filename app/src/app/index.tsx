@@ -2,7 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import { Platform, Pressable, View, type ViewStyle } from 'react-native';
 import { SUBTES } from '@siapasn/inti';
 import { BatangAmbang, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
-import { api, rupiah } from '@/lib/api';
+import { adalahBundel, api, hematBundel, rupiah, type Paket } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
 import { JARAK } from '@/lib/tema';
@@ -65,31 +65,44 @@ export default function Beranda() {
       {memuat && !data && <Memuat teks="Memuat daftar paket…" />}
       {galat && <Pesan ulangi={ulangi}>{galat}</Pesan>}
       {data && data.paket.length === 0 && <Pesan jenis="info">Belum ada paket yang terbit. Paket baru akan muncul di sini.</Pesan>}
-      {data?.paket.map((p) => {
-        const dimiliki = p.harga === 0 || data.akses.has(p.id);
-        return (
-          <Link key={p.id} href={{ pathname: '/paket/[id]', params: { id: p.id } }} asChild>
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel={`${p.judul}, ${dimiliki ? (p.harga === 0 ? 'gratis' : 'sudah dimiliki') : rupiah(p.harga)}`}
-              style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }, Platform.OS === 'web' && ({ cursor: 'pointer' } as ViewStyle)]}
-            >
-              <Kartu aksen={p.harga === 0}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: JARAK.s, alignItems: 'flex-start' }}>
-                  <Judul tingkat={3} style={{ flex: 1 }}>{p.judul}</Judul>
-                  <Lencana teks={p.harga === 0 ? 'Gratis' : dimiliki ? 'Dimiliki' : rupiah(p.harga)} nada={p.harga === 0 ? 'emas' : dimiliki ? 'ok' : 'netral'} />
-                </View>
-                {!!p.deskripsi && <Teks redup>{p.deskripsi}</Teks>}
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: JARAK.s }}>
-                  <Teks kecil redup>{Math.round(p.durasi_detik / 60)} menit · TWK, TIU, TKP</Teks>
-                  <Teks kecil tebal>{dimiliki ? 'Kerjakan' : 'Lihat paket'}</Teks>
-                </View>
-              </Kartu>
-            </Pressable>
-          </Link>
-        );
-      })}
+      {data?.paket.filter((p) => !adalahBundel(p)).map((p) => <KartuPaket key={p.id} p={p} dimiliki={p.harga === 0 || data.akses.has(p.id)} />)}
+      {!!data && data.paket.some(adalahBundel) && (
+        <>
+          <Judul tingkat={2} style={{ marginTop: JARAK.m }}>Hemat dengan bundel</Judul>
+          <Teks redup>Beli lima paket sekaligus dengan harga lebih murah. Semua paket di dalamnya langsung terbuka.</Teks>
+          {data.paket.filter(adalahBundel).map((p) => (
+            <KartuPaket key={p.id} p={p} dimiliki={data.akses.has(p.id) || p.isi.every((i) => data.akses.has(i))} hemat={hematBundel(p, data.paket)} />
+          ))}
+        </>
+      )}
       <Teks kecil redup style={{ marginTop: JARAK.l }}>{MEREK.disclaimer}</Teks>
     </Layar>
+  );
+}
+
+function KartuPaket({ p, dimiliki, hemat }: { p: Paket; dimiliki: boolean; hemat?: number }) {
+  const bundel = adalahBundel(p);
+  return (
+    <Link href={{ pathname: '/paket/[id]', params: { id: p.id } }} asChild>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`${p.judul}, ${dimiliki ? (p.harga === 0 ? 'gratis' : 'sudah dimiliki') : rupiah(p.harga)}`}
+        style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }, Platform.OS === 'web' && ({ cursor: 'pointer' } as ViewStyle)]}
+      >
+        <Kartu aksen={p.harga === 0}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: JARAK.s, alignItems: 'flex-start' }}>
+            <Judul tingkat={3} style={{ flex: 1 }}>{p.judul}</Judul>
+            <Lencana teks={p.harga === 0 ? 'Gratis' : dimiliki ? 'Dimiliki' : rupiah(p.harga)} nada={p.harga === 0 ? 'emas' : dimiliki ? 'ok' : 'netral'} />
+          </View>
+          {!!p.deskripsi && <Teks redup>{p.deskripsi}</Teks>}
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: JARAK.s }}>
+            {bundel
+              ? <Teks kecil redup>{p.isi.length} paket{hemat ? `, hemat ${rupiah(hemat)}` : ''}</Teks>
+              : <Teks kecil redup>{Math.round(p.durasi_detik / 60)} menit · TWK, TIU, TKP</Teks>}
+            <Teks kecil tebal>{dimiliki && !bundel ? 'Kerjakan' : 'Lihat paket'}</Teks>
+          </View>
+        </Kartu>
+      </Pressable>
+    </Link>
   );
 }

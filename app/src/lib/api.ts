@@ -6,6 +6,14 @@ export interface Paket {
   harga: number; terbit: boolean; urutan: number;
   /** ID produk non-consumable di App Store Connect dan Google Play Console. Kosong = tidak dijual di aplikasi. */
   produk_toko: string | null;
+  /** Untuk bundel: ID paket yang ikut terbuka saat bundel dibeli. Kosong = paket biasa. */
+  isi: string[];
+}
+export const adalahBundel = (p: Pick<Paket, 'isi'>) => (p.isi?.length ?? 0) > 0;
+/** Selisih harga bundel dibanding membeli isinya satu per satu. */
+export function hematBundel(b: Paket, semua: Paket[]) {
+  const satuan = b.isi.reduce((n, id) => n + (semua.find((p) => p.id === id)?.harga ?? 0), 0);
+  return Math.max(0, satuan - b.harga);
 }
 export interface Percobaan {
   id: string; paket_id: string; status: 'berjalan' | 'selesai'; mulai: string; batas: string;

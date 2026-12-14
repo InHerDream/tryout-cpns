@@ -24,6 +24,7 @@ export function useMuat<T>(muat: () => Promise<T>, deps: unknown[] = []) {
   const kunci = JSON.stringify(deps);
   const jalankan = useCallback(async () => {
     const ini = ++nomor.current;
+    jumlahPanggil.current += 1;
     setMemuat(true); setGalat('');
     try {
       const hasil = await denganBatasWaktu(muatTerbaru.current());
@@ -37,6 +38,16 @@ export function useMuat<T>(muat: () => Promise<T>, deps: unknown[] = []) {
   }, [kunci]);
   // Muat pertama tidak bergantung pada event fokus, yang di Android bisa terlewat saat layar dipasang.
   useEffect(() => { void Promise.resolve().then(jalankan); }, [jalankan]);
+  // Penjaga terakhir: apa pun yang terjadi, layar tidak boleh memuat lebih dari batas waktu.
+  const jumlahPanggil = useRef(0);
+  useEffect(() => {
+    if (!memuat) return;
+    const t = setTimeout(() => {
+      setGalat(`Server tidak menjawab. Periksa internet Anda lalu coba lagi. (kode M${jumlahPanggil.current})`);
+      setMemuat(false);
+    }, BATAS_TUNGGU_MS + 2000);
+    return () => clearTimeout(t);
+  }, [memuat]);
   const pernahFokus = useRef(false);
   useFocusEffect(useCallback(() => {
     if (pernahFokus.current) void jalankan();

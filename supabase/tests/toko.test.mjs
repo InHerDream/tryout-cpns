@@ -117,6 +117,6 @@ test('permintaan tanpa masuk atau untuk paket yang tidak dijual di aplikasi dito
   const tamu = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: st.ANON_KEY, Authorization: `Bearer ${st.ANON_KEY}` }, body: '{}' });
   assert.equal(tamu.status, 401);
   const a = await peserta('lain');
-  const r = await a.panggil({ platform: 'ios', paket_id: 'paket-01', transaksi: 'x' });
+  const r = await a.panggil({ platform: 'ios', paket_id: 'pengenalan', transaksi: 'x' });
   assert.equal(r.status, 400);
 });

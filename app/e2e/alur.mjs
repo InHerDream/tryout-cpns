@@ -12,10 +12,10 @@ const SHOT = process.env.SHOT_DIR ?? '/tmp/e2e-shot';
 mkdirSync(SHOT, { recursive: true });
 const acak = Math.random().toString(36).slice(2, 7);
 const sql = (q) => execSync(`docker exec supabase_db_tryout-cpns psql -U postgres -q -c "${q}"`);
-// Paket berbayar untuk alur pembelian di web, memakai 6 soal pertama paket-01.
+// Paket berbayar untuk alur pembelian di web, memakai 6 soal pertama paket pengenalan.
 sql(`insert into paket (id, judul, harga, terbit, urutan) values ('paket-uji-bayar', 'Paket Uji Berbayar', 49000, true, 2) on conflict (id) do nothing`);
-sql(`insert into soal (paket_id, kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan) select 'paket-uji-bayar', kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan from soal where paket_id = 'paket-01' and urutan <= 6 on conflict do nothing`);
-sql(`insert into opsi (soal_id, huruf, teks, gambar, skor, jebakan, alasan) select b.id, o.huruf, o.teks, o.gambar, o.skor, o.jebakan, o.alasan from opsi o join soal a on a.id = o.soal_id and a.paket_id = 'paket-01' join soal b on b.paket_id = 'paket-uji-bayar' and b.kode = a.kode on conflict do nothing`);
+sql(`insert into soal (paket_id, kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan) select 'paket-uji-bayar', kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan from soal where paket_id = 'pengenalan' and urutan <= 6 on conflict do nothing`);
+sql(`insert into opsi (soal_id, huruf, teks, gambar, skor, jebakan, alasan) select b.id, o.huruf, o.teks, o.gambar, o.skor, o.jebakan, o.alasan from opsi o join soal a on a.id = o.soal_id and a.paket_id = 'pengenalan' join soal b on b.paket_id = 'paket-uji-bayar' and b.kode = a.kode on conflict do nothing`);
 const galat = [];
 const langkah = [];
 const catat = (t) => { langkah.push(t); console.log('✓', t); };
@@ -61,7 +61,7 @@ catat('Login OTP lewat email berhasil');
 await cekLebar(page, 'beranda');
 await page.screenshot({ path: `${SHOT}/01-beranda.png` });
 
-await page.getByRole('link', { name: /Tryout SKD HOTS Paket 01/ }).click();
+await page.getByRole('link', { name: /Tryout Gratis: Pengenalan SKD/ }).click();
 await page.getByRole('button', { name: 'Mulai tryout' }).click();
 await page.getByRole('timer').waitFor();
 catat('Tryout dimulai, timer server tampil');
@@ -152,7 +152,7 @@ await pa.getByRole('button', { name: 'Setujui dan buka paket' }).first().click()
 await pa.getByText('Pembayaran disetujui').waitFor();
 await pa.screenshot({ path: `${SHOT}/07-admin.png` });
 catat('Admin melihat bukti dan menyetujui pembayaran');
-await pa.goto(`${APP}/admin/paket/paket-01`);
+await pa.goto(`${APP}/admin/paket/pengenalan`);
 await pa.getByText('Impor soal dari JSON').waitFor();
 await pa.getByRole('button', { name: 'Ubah soal 1', exact: true }).click();
 await pa.getByLabel('Kunci jawaban').waitFor();
