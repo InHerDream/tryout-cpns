@@ -26,7 +26,7 @@ async function kodeDari(email) {
     const m = r.messages?.[0];
     if (m) {
       const isi = await fetch(`${MAIL}/api/v1/message/${m.ID}`).then((x) => x.json());
-      const k = (isi.Text || isi.HTML).match(/\b(\d{6})\b/);
+      const k = (isi.Text || isi.HTML).match(/\b(\d{6,8})\b/);
       if (k) return k[1];
     }
     await new Promise((s) => setTimeout(s, 500));
@@ -39,7 +39,7 @@ async function masuk(page, email) {
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Kirim kode masuk' }).click();
   await page.getByText(`Kode sudah dikirim ke ${email}`).waitFor();
-  await page.getByLabel('Kode 6 angka').fill(await kodeDari(email));
+  await page.getByLabel('Kode dari email').fill(await kodeDari(email));
   await page.getByRole('button', { name: 'Masuk', exact: true }).click();
   await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
 }

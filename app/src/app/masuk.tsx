@@ -7,7 +7,7 @@ import { JARAK } from '@/lib/tema';
 
 const POLA_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Masuk dengan kode 6 angka dari email, atau dengan password bagi yang sudah membuatnya di menu Akun.
+// Masuk dengan kode dari email, atau dengan password bagi yang sudah membuatnya di menu Akun.
 export default function Masuk() {
   const [email, setEmail] = useState('');
   const [kode, setKode] = useState('');
@@ -42,7 +42,7 @@ export default function Masuk() {
   const ke = (t: typeof tahap) => { setTahap(t); setGalat(''); setKode(''); setSandi(''); };
 
   async function verifikasi() {
-    if (!/^\d{6}$/.test(kode.trim())) { setGalat('Kode terdiri dari 6 angka.'); return; }
+    if (!/^\d{6,8}$/.test(kode.trim())) { setGalat('Tulis kode angka dari email, 6 sampai 8 angka.'); return; }
     setSibuk(true); setGalat('');
     const { error } = await supabase.auth.verifyOtp({ email, token: kode.trim(), type: 'email' });
     setSibuk(false);
@@ -61,7 +61,7 @@ export default function Masuk() {
           <Isian label="Email" value={email} onChangeText={setEmail} placeholder="email@example.com"
             autoCapitalize="none" autoComplete="email" keyboardType="email-address" inputMode="email"
             onSubmitEditing={kirimKode} returnKeyType="send" galat={galat || undefined}
-            petunjuk="Kami kirim kode 6 angka ke email ini." />
+            petunjuk="Kami kirim kode angka ke email ini." />
           <Tombol label="Kirim kode masuk" onPress={kirimKode} memuat={sibuk} />
           <Tombol label="Masuk dengan password" jenis="kedua" onPress={() => ke('sandi')} />
         </View>
@@ -80,8 +80,8 @@ export default function Masuk() {
       {tahap === 'kode' && (
         <View style={{ gap: JARAK.m }}>
           <Pesan jenis="info">Kode sudah dikirim ke {email}. Periksa juga folder spam.</Pesan>
-          <Isian label="Kode 6 angka" value={kode} onChangeText={setKode} placeholder="123456" keyboardType="number-pad"
-            inputMode="numeric" autoComplete="one-time-code" maxLength={6} onSubmitEditing={verifikasi} galat={galat || undefined} />
+          <Isian label="Kode dari email" value={kode} onChangeText={setKode} placeholder="123456" keyboardType="number-pad"
+            inputMode="numeric" autoComplete="one-time-code" maxLength={8} onSubmitEditing={verifikasi} galat={galat || undefined} />
           <Tombol label="Masuk" onPress={verifikasi} memuat={sibuk} />
           <Tombol label="Ganti email atau kirim ulang kode" jenis="teks" onPress={() => ke('email')} />
         </View>
