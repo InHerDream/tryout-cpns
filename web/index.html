@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasti ASN: Tryout SKD CPNS dengan pembahasan dan diagnosis</title>
+<meta name="description" content="Latihan tryout SKD CPNS (TWK, TIU, TKP) dengan soal HOTS, pembahasan tiap pilihan jawaban, dan diagnosis kelemahan. Coba paket gratis dan cek passing grade-mu.">
+<link rel="canonical" href="https://pastiasn.id/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pastiasn.id/">
+<meta property="og:title" content="Pasti ASN: Tryout SKD CPNS">
+<meta property="og:description" content="Tryout SKD dengan pembahasan tiap pilihan jawaban dan diagnosis kelemahan. Paket pertama gratis.">
+<meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
+<meta name="theme-color" content="#2a4b6a">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/aset/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kertas:#f5f4ef; --tinta:#2a4b6a; --baja:#4f7e96; --redup:#5a6472; --garis:#c9d1da; --bidang:#e3e8ee;
+  --emas:#e2ae56; --di-emas:#1c3552; --ok:#1d7a4a; --buruk:#b4482f; --putih:#fffdf8;
+  --judul:"Nunito",system-ui,sans-serif; --teks:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1.0625rem/1.6 var(--teks)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--judul);line-height:1.15;margin:0}
+h1{font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.01em}
+h2{font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem)}
+h3{font-weight:700;font-size:1.2rem}
+p{margin:0}
+.bungkus{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.redup{color:var(--redup)}
+
+/* tombol */
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.3rem;border-radius:6px;font:600 1rem var(--teks);text-decoration:none;border:2px solid var(--tinta);cursor:pointer}
+.tombol.utama{background:var(--emas);border-color:var(--emas);color:var(--di-emas)}
+.tombol.utama:hover{background:#d89f42;border-color:#d89f42}
+.tombol.kedua{background:transparent;color:var(--tinta)}
+.tombol.kedua:hover{background:var(--bidang)}
+
+/* kepala */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--kertas) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--garis)}
+.kepala{display:flex;align-items:center;gap:1.5rem;min-height:68px}
+.merek{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.3rem var(--judul)}
+.merek img{width:40px;height:40px}
+nav{display:flex;gap:1.4rem;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:.97rem}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.kepala .tombol{min-height:42px;padding:.45rem 1rem}
+@media (max-width:760px){nav{display:none}.kepala .tombol{margin-left:auto}}
+
+/* pembuka */
+.pembuka{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:start;padding:4.5rem 0 4rem}
+.pembuka .isi{display:grid;gap:1.4rem;padding-top:1rem}
+.pembuka .isi>p{font-size:1.15rem;max-width:34em}
+.aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.fakta{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;list-style:none;padding:0;margin:0;font-size:.97rem}
+.fakta li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:.4rem}
+@media (max-width:900px){.pembuka{grid-template-columns:1fr;gap:2.5rem;padding-top:2.5rem}}
+
+/* lembar cek passing grade */
+.lembar{background:var(--putih);border:2px solid var(--tinta);border-radius:8px;scroll-margin-top:90px}
+.lembar-kepala{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 1.25rem;border-bottom:2px solid var(--tinta)}
+.lembar-kepala h2{font-size:1.25rem}
+.lembar-isi{padding:1.25rem;display:grid;gap:1.3rem}
+.subtes{display:grid;gap:.45rem}
+.subtes-atas{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.subtes-atas label{font:800 1.05rem var(--judul)}
+.subtes-atas .ket{font-size:.85rem;color:var(--redup)}
+.angka{width:5.2rem;min-height:40px;padding:.3rem .5rem;border:1.5px solid var(--garis);border-radius:6px;font:600 1.05rem var(--teks);color:var(--tinta);background:#fff;text-align:right}
+.batang{position:relative;height:14px;border-radius:7px;background:var(--bidang)}
+.batang .isi-batang{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--buruk);transition:width .25s ease}
+.batang .isi-batang.lolos{background:var(--ok)}
+.batang .tanda{position:absolute;top:-5px;width:3px;height:24px;margin-left:-1.5px;background:var(--tinta)}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0;height:28px;cursor:pointer}
+.status{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600}
+.status .kurang{color:var(--buruk)} .status .ya{color:var(--ok)}
+.hasil{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-top:2px solid var(--tinta);background:var(--kertas);border-radius:0 0 6px 6px}
+.total{font:800 2.4rem/1 var(--judul)} .total small{font-size:1rem;color:var(--redup);font-weight:700}
+.vonis{font:800 1.05rem var(--judul);padding:.4rem .8rem;border-radius:6px;color:#fff;background:var(--buruk)}
+.vonis.lolos{background:var(--ok)}
+.saran{padding:0 1.25rem 1.1rem;background:var(--kertas);border-radius:0 0 6px 6px;font-size:.95rem;margin-top:-.25rem}
+
+/* bagian */
+section.bagian{padding:4.5rem 0;border-top:1px solid var(--garis)}
+.kepala-bagian{display:grid;gap:.6rem;max-width:40em;margin-bottom:2.25rem}
+
+/* tabel skor */
+.tabel-wadah{overflow-x:auto;border:1.5px solid var(--garis);border-radius:8px;background:var(--putih)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--garis)}
+th{font:700 .92rem var(--judul);color:var(--redup)}
+tbody th{font:800 1.05rem var(--judul);color:var(--tinta)}
+tbody th span{display:block;font:400 .85rem var(--teks);color:var(--redup)}
+tfoot td,tfoot th{border-bottom:0;font-weight:600}
+td.ambang{font-weight:700}
+.catatan{font-size:.88rem;color:var(--redup);margin-top:.75rem}
+.aturan{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
+.aturan div{display:grid;gap:.4rem;border-left:3px solid var(--baja);padding-left:1rem}
+@media (max-width:760px){.aturan{grid-template-columns:1fr;gap:1.4rem}}
+
+/* contoh pembahasan */
+.dua{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+@media (max-width:900px){.dua{grid-template-columns:1fr}}
+.daftar-fitur{display:grid;gap:1.5rem;list-style:none;padding:0;margin:0}
+.daftar-fitur li{display:grid;gap:.3rem}
+.contoh{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.4rem;display:grid;gap:1rem;font-size:.98rem}
+.contoh .soal{font-weight:600}
+.opsi{display:grid;gap:.55rem;list-style:none;padding:0;margin:0}
+.opsi li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start}
+.huruf{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font:800 .95rem var(--judul);border:1.5px solid var(--garis)}
+.opsi .pilih .huruf{background:var(--buruk);border-color:var(--buruk);color:#fff}
+.opsi .benar .huruf{background:var(--ok);border-color:var(--ok);color:#fff}
+.opsi small{display:block;color:var(--redup);font-size:.86rem;margin-top:.15rem}
+.opsi .pilih small{color:var(--buruk)}
+.diagnosis{background:var(--emas);color:var(--di-emas);border-radius:6px;padding:.8rem 1rem;font-size:.95rem}
+.diagnosis b{font-family:var(--judul)}
+
+/* langkah */
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;list-style:none;padding:0;margin:0;counter-reset:l}
+.langkah li{counter-increment:l;display:grid;gap:.45rem;align-content:start}
+.langkah li::before{content:counter(l);width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:var(--kertas);font:800 1.1rem var(--judul)}
+@media (max-width:760px){.langkah{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:.6rem;max-width:46em}
+details{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px}
+summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font:700 1.05rem var(--judul);display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 1.2rem 1.1rem}
+
+/* ajakan akhir & kaki */
+.ajakan{background:var(--tinta);color:var(--kertas);border-radius:8px;padding:2.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.ajakan p{opacity:.9;margin-top:.4rem}
+.ajakan .tombol.kedua{border-color:var(--kertas);color:var(--kertas)}
+.ajakan .tombol.kedua:hover{background:rgba(255,255,255,.08)}
+footer{padding:2.5rem 0 3rem;font-size:.92rem;color:var(--redup);display:grid;gap:.8rem}
+footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="bungkus kepala">
+    <a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="40" height="40">Pasti ASN</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#cek-pg">Cek passing grade</a>
+      <a href="#penilaian">Cara skor dihitung</a>
+      <a href="#pembahasan">Pembahasan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="tombol kedua" href="/app/">Masuk</a>
+  </div>
+</header>
+
+<main>
+<div class="bungkus pembuka">
+  <div class="isi">
+    <h1>Tryout SKD yang menjelaskan kenapa jawabanmu salah</h1>
+    <p class="redup">Kerjakan soal TWK, TIU, dan TKP berlevel HOTS dengan waktu berjalan seperti ujian CAT. Setelah selesai, kamu dapat skor per subtes, pembahasan untuk setiap pilihan jawaban, dan diagnosis jebakan yang paling sering menjatuhkanmu.</p>
+    <div class="aksi">
+      <a class="tombol utama" href="/app/">Mulai tryout gratis</a>
+      <a class="tombol kedua" href="#cek-pg">Cek passing grade</a>
+    </div>
+    <ul class="fakta">
+      <li>Paket pertama gratis</li>
+      <li>Bisa di HP dan laptop</li>
+      <li>Masuk cukup dengan email</li>
+    </ul>
+  </div>
+
+  <form class="lembar" id="cek-pg" aria-labelledby="judul-cek" onsubmit="return false">
+    <div class="lembar-kepala">
+      <h2 id="judul-cek">Cek passing grade</h2>
+      <span class="redup" style="font-size:.88rem">Masukkan skor tryout terakhirmu</span>
+    </div>
+    <div class="lembar-isi" id="daftar-subtes"></div>
+    <div class="hasil" aria-live="polite">
+      <div class="total"><span id="total">0</span> <small>/ 550</small></div>
+      <div class="vonis" id="vonis">Belum lolos</div>
+    </div>
+    <p class="saran redup" id="saran"></p>
+  </form>
+</div>
+
+<section class="bagian" id="penilaian">
+  <div class="bungkus">
+    <div class="kepala-bagian">
+      <h2>Cara skor SKD dihitung</h2>
+      <p class="redup">SKD CPNS terdiri dari 110 soal dalam 100 menit. Kamu harus lolos ambang batas di ketiga subtes, bukan hanya mengejar total yang tinggi.</p>
+    </div>
+    <div class="tabel-wadah">
+      <table>
+        <thead><tr><th scope="col">Subtes</th><th scope="col">Jumlah soal</th><th scope="col">Nilai per soal</th><th scope="col">Skor maksimal</th><th scope="col">Ambang batas</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">TWK<span>Tes Wawasan Kebangsaan</span></th><td>30</td><td>Benar 5, salah 0</td><td>150</td><td class="ambang">65</td></tr>
+          <tr><th scope="row">TIU<span>Tes Intelegensia Umum</span></th><td>35</td><td>Benar 5, salah 0</td><td>175</td><td class="ambang">80</td></tr>
+          <tr><th scope="row">TKP<span>Tes Karakteristik Pribadi</span></th><td>45</td><td>1 sampai 5 per pilihan</td><td>225</td><td class="ambang">166</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>110</td><td>100 menit</td><td>550</td><td>Lolos ketiganya</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="catatan">Ambang batas mengacu pada KepmenPANRB Nomor 321 Tahun 2024 untuk formasi umum. Ketentuan seleksi berikutnya mengikuti keputusan resmi pemerintah.</p>
+    <div class="aturan">
+      <div><h3>Tidak ada nilai minus</h3><p class="redup">Jawaban salah atau kosong bernilai 0, jadi isi semua soal sebelum waktu habis.</p></div>
+      <div><h3>Satu subtes gagal, SKD gagal</h3><p class="redup">Total tinggi tidak menolong kalau satu subtes masih di bawah ambang batas.</p></div>
+      <div><h3>Paket pendek tetap adil</h3><p class="redup">Paket dengan soal lebih sedikit memakai ambang yang disesuaikan secara proporsional, jadi hasilnya tetap bisa dibaca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bagian" id="pembahasan">
+  <div class="bungkus dua">
+    <div>
+      <div class="kepala-bagian">
+        <h2>Yang kamu dapat setelah tryout</h2>
+      </div>
+      <ul class="daftar-fitur">
+        <li><h3>Skor dan status per subtes</h3><p class="redup">Langsung terlihat subtes yang sudah lolos dan berapa poin lagi yang kurang.</p></li>
+        <li><h3>Pembahasan tiap pilihan</h3><p class="redup">Bukan hanya kunci jawaban. Setiap pilihan yang salah dijelaskan kenapa terlihat benar dan di mana jebakannya.</p></li>
+        <li><h3>Jalur cepat untuk TIU</h3><p class="redup">Cara hitung lengkap dan cara singkat supaya kamu hemat waktu di soal numerik.</p></li>
+        <li><h3>Diagnosis dan rencana latihan</h3><p class="redup">Pola kesalahanmu dikelompokkan, lalu disusun jadwal latihan untuk subtes yang paling lemah.</p></li>
+        <li><h3>Riwayat tryout</h3><p class="redup">Bandingkan hasil dari tryout ke tryout untuk melihat perkembanganmu.</p></li>
+      </ul>
+    </div>
+    <figure class="contoh" style="margin:0" aria-label="Contoh pembahasan soal TIU">
+      <p class="redup" style="font-size:.88rem;font-weight:600">Contoh pembahasan, TIU numerik</p>
+      <p class="soal">Diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Ongkir Rp25.000 gratis jika total setelah diskon minimal Rp400.000. Harga barang Rp500.000. Berapa yang dibayar?</p>
+      <ul class="opsi">
+        <li><span class="huruf">A</span><span>Rp350.000</span></li>
+        <li class="pilih"><span class="huruf">B</span><span>Rp360.000<small>Jawabanmu. Syarat gratis ongkir dicek dengan harga awal, padahal yang dipakai harga setelah diskon.</small></span></li>
+        <li><span class="huruf">C</span><span>Rp375.000</span></li>
+        <li class="benar"><span class="huruf">D</span><span>Rp385.000<small>500.000 × 0,8 × 0,9 = 360.000. Kurang dari 400.000, jadi ongkir tetap dibayar.</small></span></li>
+        <li><span class="huruf">E</span><span>Rp400.000</span></li>
+      </ul>
+      <p class="diagnosis"><b>Jebakan: informasi pengganggu.</b> Baca ulang syarat di soal cerita sebelum menghitung langkah terakhir.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="bagian" id="cara">
+  <div class="bungkus">
+    <div class="kepala-bagian"><h2>Mulai dalam tiga langkah</h2></div>
+    <ol class="langkah">
+      <li><h3>Masuk dengan email</h3><p class="redup">Ketik email, lalu masukkan kode yang kami kirim. Tidak perlu kartu kredit.</p></li>
+      <li><h3>Kerjakan paket gratis</h3><p class="redup">Pilih paket, siapkan tempat tenang, dan kerjakan sampai waktu habis.</p></li>
+      <li><h3>Baca hasil dan pembahasan</h3><p class="redup">Lihat subtes yang kurang, pelajari jebakannya, lalu ulangi dengan paket berikutnya.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bagian" id="faq">
+  <div class="bungkus">
+    <div class="kepala-bagian"><h2>Pertanyaan yang sering muncul</h2></div>
+    <div class="faq">
+      <details><summary>Apakah benar ada tryout gratis?</summary><p class="redup">Ya. Paket pertama bisa dikerjakan gratis lengkap dengan pembahasan dan diagnosis. Paket lain bisa dibeli kapan saja.</p></details>
+      <details><summary>Bagaimana cara membayar paket berbayar?</summary><p class="redup">Di web, kamu bisa membayar lewat Midtrans (QRIS, e-wallet, virtual account) atau transfer bank manual. Paket yang sudah dibeli langsung terbuka di akunmu.</p></details>
+      <details><summary>Bisa dikerjakan lewat HP?</summary><p class="redup">Bisa. Buka pastiasn.id di browser HP. Aplikasi Android dan iOS juga sedang disiapkan, dan akunmu sama di semua perangkat.</p></details>
+      <details><summary>Bagaimana penilaian TKP?</summary><p class="redup">Setiap pilihan TKP bernilai 1 sampai 5. Pilihan terbaik biasanya yang paling proaktif, tetap sesuai aturan, dan berorientasi pada pelayanan.</p></details>
+      <details><summary>Apa yang terjadi kalau waktu habis?</summary><p class="redup">Jawaban tersimpan dan tryout selesai otomatis. Soal yang belum dijawab bernilai 0.</p></details>
+      <details><summary>Apakah ini situs resmi pemerintah?</summary><p class="redup">Bukan. Pasti ASN adalah aplikasi latihan independen dan tidak berafiliasi dengan BKN atau instansi pemerintah. Soal adalah latihan buatan, bukan soal asli ujian. Pendaftaran CASN resmi hanya melalui <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bagian">
+  <div class="bungkus">
+    <div class="ajakan">
+      <div><h2>Ukur kesiapanmu hari ini</h2><p>Kerjakan paket gratis dan lihat subtes mana yang perlu dikejar.</p></div>
+      <div class="aksi"><a class="tombol utama" href="/app/">Mulai tryout gratis</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bungkus">
+  <div class="baris"><a class="merek" href="/" style="font-size:1.05rem"><img src="/aset/lambang.png" alt="" width="32" height="32" style="width:32px;height:32px">Pasti ASN</a><a href="/app/">Masuk ke aplikasi</a><a href="#faq">FAQ</a></div>
+  <p>Aplikasi latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Soal adalah latihan buatan, bukan soal asli ujian, dan hasil tryout tidak menjamin kelulusan.</p>
+  <p>© <span id="tahun">2026</span> Pasti ASN</p>
+</footer>
+
+<script>
+(function(){
+  // Ambang batas dan skor maksimal sama dengan packages/inti/src/skor.js (AMBANG_RESMI).
+  var SUBTES=[
+    {k:"TWK",maks:150,ambang:65,min:0,langkah:5,awal:85},
+    {k:"TIU",maks:175,ambang:80,min:0,langkah:5,awal:75},
+    {k:"TKP",maks:225,ambang:166,min:45,langkah:1,awal:172}
+  ];
+  var wadah=document.getElementById("daftar-subtes");
+  SUBTES.forEach(function(s){
+    var d=document.createElement("div");d.className="subtes";
+    d.innerHTML='<div class="subtes-atas"><label for="angka-'+s.k+'">'+s.k+' <span class="ket">maks '+s.maks+', ambang '+s.ambang+'</span></label>'+
+      '<input class="angka" id="angka-'+s.k+'" type="number" inputmode="numeric" min="'+s.min+'" max="'+s.maks+'" step="'+s.langkah+'" value="'+s.awal+'"></div>'+
+      '<input type="range" id="geser-'+s.k+'" aria-label="Geser skor '+s.k+'" min="'+s.min+'" max="'+s.maks+'" step="'+s.langkah+'" value="'+s.awal+'">'+
+      '<div class="batang" aria-hidden="true"><div class="isi-batang"></div><div class="tanda" style="left:'+(s.ambang/s.maks*100)+'%"></div></div>'+
+      '<div class="status"><span class="redup">0</span><span class="st"></span><span class="redup">'+s.maks+'</span></div>';
+    wadah.appendChild(d);
+    s.angka=d.querySelector(".angka");s.geser=d.querySelector('input[type=range]');s.isi=d.querySelector(".isi-batang");s.st=d.querySelector(".st");
+    s.geser.addEventListener("input",function(){s.angka.value=s.geser.value;hitung();});
+    s.angka.addEventListener("input",function(){var v=Number(s.angka.value);if(!isNaN(v)){s.geser.value=Math.min(s.maks,Math.max(s.min,v));}hitung();});
+    s.angka.addEventListener("change",function(){var v=Math.round(Number(s.angka.value)||0);v=Math.min(s.maks,Math.max(s.min,v));s.angka.value=v;s.geser.value=v;hitung();});
+  });
+  function hitung(){
+    var total=0,kurang=[];
+    SUBTES.forEach(function(s){
+      var v=Math.min(s.maks,Math.max(0,Number(s.angka.value)||0));total+=v;
+      var lolos=v>=s.ambang;
+      s.isi.style.width=(v/s.maks*100)+"%";s.isi.classList.toggle("lolos",lolos);
+      s.st.className="st "+(lolos?"ya":"kurang");s.st.textContent=lolos?"Lolos":"Kurang "+(s.ambang-v);
+      if(!lolos)kurang.push(s.k);
+    });
+    document.getElementById("total").textContent=total;
+    var vonis=document.getElementById("vonis"),saran=document.getElementById("saran");
+    vonis.textContent=kurang.length?"Belum lolos":"Lolos ambang batas";vonis.classList.toggle("lolos",!kurang.length);
+    saran.textContent=kurang.length
+      ? "Fokus latihan di "+kurang.join(" dan ")+". Satu subtes di bawah ambang batas sudah membuat SKD tidak lolos."
+      : "Ketiga subtes sudah di atas ambang batas. Peringkat ditentukan oleh total skor, jadi terus naikkan subtes terlemahmu.";
+  }
+  hitung();
+  document.getElementById("tahun").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
