@@ -93,8 +93,27 @@ function hurufSeimbang(n, terpakai, r) {
   return r.acak(out);
 }
 
+// Teks soal hasil generator dari paket-paket sebelumnya, agar soal angka/gambar tidak kembar antarpaket.
+const cachePaket = new Map();
+async function teksSebelum(p) {
+  const s = new Set();
+  for (let k = 1; k < p; k++) {
+    if (!existsSync(new URL(`./tulis/p${String(k).padStart(2, '0')}.mjs`, import.meta.url))) continue;
+    for (const q of (await rakitPaket(k)).soal) s.add(q.teks + (q.deskripsi ?? ''));
+  }
+  return s;
+}
+
 export async function rakitPaket(p) {
+  if (cachePaket.has(p)) return cachePaket.get(p);
+  const pk = await rakitPaketBaru(p);
+  cachePaket.set(p, pk);
+  return pk;
+}
+
+async function rakitPaketBaru(p) {
   const id = String(p).padStart(2, '0');
+  const dipakai = await teksSebelum(p);
   const tulis = { ...(await import(`./tulis/p${id}.mjs`)).default };
   const urutAspek = (daftar, ASP) => { const k = Object.keys(ASP); return [...daftar].sort((x, y) => k.indexOf(nm(x.a ?? x.aspek)) - k.indexOf(nm(y.a ?? y.aspek))); };
   tulis.twk = urutAspek(tulis.twk ?? [], ASPEK_TWK);
@@ -128,8 +147,14 @@ export async function rakitPaket(p) {
     const kode = `TIU-${String(i + 1).padStart(2, '0')}`;
     if (b.penuh) return dariPenuh(b.penuh, kode);
     if (b.verbal) return soalVerbal(b.verbal, kode, keyTiu[iK++], r);
-    const q = b.gen();
-    return soalTiuGen(q, kode, keyTiu[iK++], r, q.aspek);
+    const huruf = keyTiu[iK++];
+    let jadi;
+    for (let coba = 0; coba < 20; coba++) {
+      const q = b.gen();
+      jadi = soalTiuGen(q, kode, huruf, r, q.aspek);
+      if (!dipakai.has(jadi.teks + (jadi.deskripsi ?? ''))) break;
+    }
+    return jadi;
   });
 
   // ---- TKP ----
