@@ -192,11 +192,25 @@ await pg.screenshot({ path: `${SHOT}/08-gelap-desktop.png` });
 await cekLebar(pg, 'gelap');
 catat('Tema gelap dan desktop tampil');
 
-// Akun: keluar
+// Akun: buat password, keluar, masuk lagi dengan password
 await page.goto(`${APP}/akun`);
+await page.getByLabel('Password baru', { exact: true }).fill('rahasia-uji-123');
+await page.getByLabel('Ulangi password baru').fill('rahasia-uji-123');
+await page.getByRole('button', { name: 'Simpan password' }).click();
+await page.getByText(/Password tersimpan/).waitFor();
+catat('Peserta membuat password di menu Akun');
 await page.getByRole('button', { name: 'Keluar' }).click();
 await page.getByRole('button', { name: 'Kirim kode masuk' }).waitFor();
 catat('Keluar kembali ke layar masuk');
+await page.getByRole('button', { name: 'Masuk dengan password' }).click();
+await page.getByLabel('Email', { exact: true }).fill(peserta);
+await page.getByLabel('Password', { exact: true }).fill('salah-sekali');
+await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+await page.getByText(/Email atau password salah/).waitFor();
+await page.getByLabel('Password', { exact: true }).fill('rahasia-uji-123');
+await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
+catat('Masuk kembali dengan password tanpa kode email; password salah ditolak');
 
 await browser.close();
 console.log(galat.length ? `\nGALAT:\n${galat.join('\n')}` : '\nTanpa galat konsol, tanpa luapan horizontal.');
