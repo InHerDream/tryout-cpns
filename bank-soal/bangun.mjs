@@ -172,8 +172,22 @@ export function periksa(paket) {
       if (q.opsi.find((o) => o.huruf === q.kunci).jebakan) e.push(`${q.kode}: kunci berlabel jebakan`);
     }
   }
+  // Jawaban terbaik tidak boleh mudah ditebak dari panjang teksnya.
+  for (const s of ['TWK', 'TKP']) {
+    const qs = paket.soal.filter((q) => q.subtes === s);
+    let panjang = 0, pendek = 0;
+    for (const q of qs) {
+      const L = q.opsi.map((o) => o.teks.length);
+      const b = s === 'TKP' ? q.opsi.findIndex((o) => o.skor === 5) : q.opsi.findIndex((o) => o.huruf === q.kunci);
+      if (L.filter((x) => x >= L[b]).length === 1) panjang++;
+      if (L.filter((x) => x <= L[b]).length === 1) pendek++;
+    }
+    if (panjang > qs.length * BATAS_PANJANG) e.push(`${s}: jawaban terbaik paling panjang di ${panjang}/${qs.length} soal`);
+    if (pendek > qs.length * BATAS_PANJANG) e.push(`${s}: jawaban terbaik paling pendek di ${pendek}/${qs.length} soal`);
+  }
   return e;
 }
+export const BATAS_PANJANG = 0.4;
 
 // ---------- SQL ----------
 const lit = (v) => `'${JSON.stringify(v).replaceAll("'", "''")}'::jsonb`;
