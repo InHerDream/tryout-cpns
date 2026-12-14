@@ -11,7 +11,9 @@
 <meta property="og:title" content="Pasti ASN: Tryout SKD CPNS">
 <meta property="og:description" content="Tryout SKD dengan pembahasan tiap pilihan jawaban dan diagnosis kelemahan. Paket pertama gratis.">
 <meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
-<meta name="theme-color" content="#2a4b6a">
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a29" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/aset/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,7 +105,7 @@ tfoot td,tfoot th{border-bottom:0;font-weight:600}
 td.ambang{font-weight:700}
 .catatan{font-size:.88rem;color:var(--redup);margin-top:.75rem}
 .aturan{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
-.aturan div{display:grid;gap:.4rem;border-left:3px solid var(--baja);padding-left:1rem}
+.aturan div{display:grid;gap:.4rem;align-content:start;border-top:2px solid var(--tinta);padding-top:1rem}
 @media (max-width:760px){.aturan{grid-template-columns:1fr;gap:1.4rem}}
 
 /* contoh pembahasan */
@@ -123,11 +125,12 @@ td.ambang{font-weight:700}
 .diagnosis{background:var(--emas);color:var(--di-emas);border-radius:6px;padding:.8rem 1rem;font-size:.95rem}
 .diagnosis b{font-family:var(--judul)}
 
-/* langkah */
-.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;list-style:none;padding:0;margin:0;counter-reset:l}
-.langkah li{counter-increment:l;display:grid;gap:.45rem;align-content:start}
-.langkah li::before{content:counter(l);width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:var(--kertas);font:800 1.1rem var(--judul)}
-@media (max-width:760px){.langkah{grid-template-columns:1fr}}
+/* layar aplikasi: tangkapan asli dibingkai garis tinta seperti lembar jawaban */
+.layar{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;list-style:none;padding:0;margin:0;align-items:start}
+.layar li{display:grid;gap:.5rem}
+.layar img{width:100%;height:auto;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);margin-bottom:.6rem}
+.layar li:nth-child(2){margin-top:3rem}
+@media (max-width:760px){.layar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem}.layar li{scroll-snap-align:start}.layar li:nth-child(2){margin-top:0}}
 
 /* faq */
 .faq{display:grid;gap:.6rem;max-width:46em}
@@ -145,6 +148,14 @@ details p{padding:0 1.2rem 1.1rem}
 .ajakan .tombol.kedua:hover{background:rgba(255,255,255,.08)}
 footer{padding:2.5rem 0 3rem;font-size:.92rem;color:var(--redup);display:grid;gap:.8rem}
 footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+/* tema gelap mengikuti sistem, sama seperti aplikasi */
+@media (prefers-color-scheme:dark){
+  :root{--kertas:#0f1a29;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--putih:#132238;--ok:#5fcf8f;--buruk:#ff8a73}
+  .vonis,.opsi .pilih .huruf,.opsi .benar .huruf{color:#0f1a29}
+  .ajakan{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
+  .ajakan .tombol.kedua{border-color:var(--tinta);color:var(--tinta)}
+  .angka{background:var(--putih)}
+}
 </style>
 </head>
 <body>
@@ -208,7 +219,7 @@ footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
         <tfoot><tr><th scope="row">Total</th><td>110</td><td>100 menit</td><td>550</td><td>Lolos ketiganya</td></tr></tfoot>
       </table>
     </div>
-    <p class="catatan">Ambang batas mengacu pada KepmenPANRB Nomor 321 Tahun 2024 untuk formasi umum. Ketentuan seleksi berikutnya mengikuti keputusan resmi pemerintah.</p>
+    <p class="catatan">Jumlah soal, durasi, dan ambang batas mengacu pada KepmenPANRB Nomor 674 Tahun 2026 untuk formasi umum. Selalu cek ulang ketentuan terbaru di situs resmi BKN.</p>
     <div class="aturan">
       <div><h3>Tidak ada nilai minus</h3><p class="redup">Jawaban salah atau kosong bernilai 0, jadi isi semua soal sebelum waktu habis.</p></div>
       <div><h3>Satu subtes gagal, SKD gagal</h3><p class="redup">Total tinggi tidak menolong kalau satu subtes masih di bawah ambang batas.</p></div>
@@ -246,13 +257,28 @@ footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
   </div>
 </section>
 
-<section class="bagian" id="cara">
+<section class="bagian" id="aplikasi">
   <div class="bungkus">
-    <div class="kepala-bagian"><h2>Mulai dalam tiga langkah</h2></div>
-    <ol class="langkah">
-      <li><h3>Masuk dengan email</h3><p class="redup">Ketik email, lalu masukkan kode yang kami kirim. Tidak perlu kartu kredit.</p></li>
-      <li><h3>Kerjakan paket gratis</h3><p class="redup">Pilih paket, siapkan tempat tenang, dan kerjakan sampai waktu habis.</p></li>
-      <li><h3>Baca hasil dan pembahasan</h3><p class="redup">Lihat subtes yang kurang, pelajari jebakannya, lalu ulangi dengan paket berikutnya.</p></li>
+    <div class="kepala-bagian">
+      <h2>Seperti ini di HP</h2>
+      <p class="redup">Tangkapan layar asli dari aplikasi Pasti ASN, memakai soal Paket 01.</p>
+    </div>
+    <ol class="layar">
+      <li>
+        <img src="/aset/layar-ujian.jpg" width="720" height="1480" loading="lazy" alt="Layar ujian: soal TWK nomor sekian dari 110, sisa waktu, dan pilihan jawaban A sampai E">
+        <h3>Saat mengerjakan</h3>
+        <p class="redup">Sisa waktu selalu terlihat. Tandai soal ragu-ragu dan lompat ke nomor mana pun lewat daftar soal.</p>
+      </li>
+      <li>
+        <img src="/aset/layar-hasil.jpg" width="720" height="1480" loading="lazy" alt="Layar hasil: total skor dan batang skor TWK, TIU, TKP dengan garis ambang batas">
+        <h3>Begitu dikirim</h3>
+        <p class="redup">Skor tiap subtes langsung dibandingkan dengan ambang batas, lengkap dengan selisih poinnya.</p>
+      </li>
+      <li>
+        <img src="/aset/layar-pembahasan.jpg" width="720" height="1480" loading="lazy" alt="Layar pembahasan soal TIU dengan jalur lengkap dan jalur cepat">
+        <h3>Saat belajar ulang</h3>
+        <p class="redup">Pilih sendiri mau membuka pembahasan soal atau diagnosis kesalahan lebih dulu.</p>
+      </li>
     </ol>
   </div>
 </section>

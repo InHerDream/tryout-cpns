@@ -1,6 +1,7 @@
 import { Link, useRouter } from 'expo-router';
 import { Platform, Pressable, View, type ViewStyle } from 'react-native';
-import { Judul, Kartu, Layar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
+import { SUBTES } from '@siapasn/inti';
+import { BatangAmbang, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { api, rupiah } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
@@ -11,8 +12,10 @@ export default function Beranda() {
   const router = useRouter();
   const { profil } = useSesi();
   const { data, galat, memuat, ulangi } = useMuat(async () => {
-    const [paket, akses] = await Promise.all([api.daftarPaket(), api.aksesSaya()]);
-    return { paket, akses };
+    const [paket, akses, riwayat] = await Promise.all([api.daftarPaket(), api.aksesSaya(), api.riwayat()]);
+    const berjalan = riwayat.find((r) => r.status === 'berjalan' && new Date(r.batas) > new Date());
+    const terakhir = riwayat.find((r) => r.status === 'selesai' && r.hasil);
+    return { paket, akses, berjalan, terakhir };
   });
 
   return (
@@ -27,6 +30,36 @@ export default function Beranda() {
         <Tombol label="Akun" jenis="kedua" onPress={() => router.push('/akun')} />
         {profil?.peran === 'admin' && <Tombol label="Panel admin" jenis="kedua" onPress={() => router.push('/admin')} />}
       </View>
+
+      {data?.berjalan && (
+        <Pesan jenis="info">
+          {`Tryout ${data.berjalan.paket?.judul ?? ''} masih berjalan. Waktunya terus berkurang.`}
+        </Pesan>
+      )}
+      {data?.berjalan && (
+        <Tombol label="Lanjutkan tryout" onPress={() => router.push({ pathname: '/ujian/[pid]', params: { pid: data.berjalan!.id } })} />
+      )}
+
+      {data?.terakhir?.hasil && (() => {
+        const t = data.terakhir; const h = t.hasil!;
+        return (
+          <Lembar
+            judul="Skor terakhir"
+            keterangan={t.paket?.judul ?? undefined}
+            kaki={
+              <View style={{ flexDirection: 'row', gap: JARAK.s, flexWrap: 'wrap' }}>
+                <Tombol label="Buka hasil dan pembahasan" jenis="kedua" onPress={() => router.push({ pathname: '/hasil/[pid]', params: { pid: t.id } })} style={{ flexGrow: 1 }} />
+              </View>
+            }
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: JARAK.s, flexWrap: 'wrap' }}>
+              <Judul style={{ fontSize: 40, lineHeight: 46 }}>{h.total}<Teks redup> / {h.maksTotal}</Teks></Judul>
+              <Lencana teks={h.lolosSemua ? 'Lolos ambang batas' : 'Belum lolos'} nada={h.lolosSemua ? 'ok' : 'buruk'} />
+            </View>
+            {SUBTES.map((s) => <BatangAmbang key={s} ringkas label={s} {...h[s]} />)}
+          </Lembar>
+        );
+      })()}
 
       <Judul tingkat={2}>Paket tryout</Judul>
       {memuat && !data && <Memuat teks="Memuat daftar paket…" />}
@@ -47,7 +80,10 @@ export default function Beranda() {
                   <Lencana teks={p.harga === 0 ? 'Gratis' : dimiliki ? 'Dimiliki' : rupiah(p.harga)} nada={p.harga === 0 ? 'emas' : dimiliki ? 'ok' : 'netral'} />
                 </View>
                 {!!p.deskripsi && <Teks redup>{p.deskripsi}</Teks>}
-                <Teks kecil redup>Waktu {Math.round(p.durasi_detik / 60)} menit</Teks>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: JARAK.s }}>
+                  <Teks kecil redup>{Math.round(p.durasi_detik / 60)} menit · TWK, TIU, TKP</Teks>
+                  <Teks kecil tebal>{dimiliki ? 'Kerjakan' : 'Lihat paket'}</Teks>
+                </View>
               </Kartu>
             </Pressable>
           </Link>

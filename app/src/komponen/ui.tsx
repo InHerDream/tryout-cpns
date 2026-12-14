@@ -87,7 +87,7 @@ export function Tombol({ label, onPress, jenis = 'utama', nonaktif, memuat, styl
 export function Kartu({ children, style, aksen }: { children: ReactNode; style?: ViewStyle; aksen?: boolean }) {
   const { w } = useTema();
   return (
-    <View style={[gaya.kartu, { backgroundColor: w.lembut, borderColor: aksen ? w.emas : w.garis }, aksen && { borderWidth: 2 }, style]}>
+    <View style={[gaya.kartu, { backgroundColor: w.lembar, borderColor: aksen ? w.emas : w.garis }, aksen && { borderWidth: 2 }, style]}>
       {children}
     </View>
   );
@@ -95,11 +95,52 @@ export function Kartu({ children, style, aksen }: { children: ReactNode; style?:
 
 export function Pesan({ jenis = 'galat', children, ulangi }: { jenis?: 'galat' | 'info' | 'ok'; children: ReactNode; ulangi?: () => void }) {
   const { w } = useTema();
-  const warna = jenis === 'galat' ? w.buruk : jenis === 'ok' ? w.ok : w.redup;
+  const warna = jenis === 'galat' ? w.buruk : jenis === 'ok' ? w.ok : w.garis;
+  const judul = jenis === 'galat' ? 'Ada kendala' : jenis === 'ok' ? 'Berhasil' : null;
   return (
-    <View role={jenis === 'galat' ? 'alert' : 'status'} style={[gaya.pesan, { borderColor: warna }]}>
-      <Teks warna={jenis === 'info' ? w.tinta : warna}>{children}</Teks>
+    <View role={jenis === 'galat' ? 'alert' : 'status'} style={[gaya.pesan, { borderColor: warna, backgroundColor: jenis === 'info' ? w.lembut : w.lembar }]}>
+      {judul && <Text style={{ fontFamily: HURUF.judulSedang, fontSize: 15, color: warna, marginBottom: 2 }}>{judul}</Text>}
+      <Teks>{children}</Teks>
       {ulangi && <Tombol label="Coba lagi" jenis="kedua" onPress={ulangi} style={{ alignSelf: 'flex-start', marginTop: JARAK.s }} />}
+    </View>
+  );
+}
+
+// Lembar: panel bergaris tinta tebal seperti lembar jawaban ujian. Motif utama Pasti ASN,
+// dipakai hanya untuk ringkasan skor (beranda, hasil) supaya tetap jadi titik fokus.
+export function Lembar({ judul, keterangan, children, kaki }: { judul: string; keterangan?: string; children: ReactNode; kaki?: ReactNode }) {
+  const { w } = useTema();
+  return (
+    <View style={[gaya.lembar, { borderColor: w.tinta, backgroundColor: w.lembar }]}>
+      <View style={[gaya.lembarKepala, { borderColor: w.tinta }]}>
+        <Judul tingkat={2} style={{ fontSize: 18, lineHeight: 24, flexShrink: 1 }}>{judul}</Judul>
+        {keterangan && <Teks kecil redup style={{ flexShrink: 1, textAlign: 'right' }}>{keterangan}</Teks>}
+      </View>
+      <View style={{ padding: JARAK.l, gap: JARAK.l }}>{children}</View>
+      {kaki && <View style={[gaya.lembarKaki, { borderColor: w.tinta, backgroundColor: w.latar }]}>{kaki}</View>}
+    </View>
+  );
+}
+
+// Batang skor dengan garis ambang batas. Hijau bila lolos, koral bila kurang.
+export function BatangAmbang({ label, skor, maks, ambang, lolos, kurang, ringkas }:
+  { label: string; skor: number; maks: number; ambang: number; lolos: boolean; kurang: number; ringkas?: boolean }) {
+  const { w } = useTema();
+  const tinggi = ringkas ? 10 : 14;
+  return (
+    <View style={{ gap: 6 }} accessible accessibilityLabel={`${label}: skor ${skor} dari ${maks}, ambang ${ambang}, ${lolos ? 'lolos' : `kurang ${kurang}`}`}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: JARAK.s }}>
+        <Text style={{ fontFamily: HURUF.judul, fontSize: ringkas ? 15 : 17, color: w.tinta }}>
+          {label} <Text style={{ fontFamily: HURUF.teksTebal, fontSize: ringkas ? 14 : 15 }}>{skor}</Text>
+          <Text style={{ fontFamily: HURUF.teks, fontSize: 13, color: w.redup }}> / {maks}</Text>
+        </Text>
+        <Text style={{ fontFamily: HURUF.teksTebal, fontSize: 13, color: lolos ? w.ok : w.buruk }}>{lolos ? 'Lolos' : `Kurang ${kurang}`}</Text>
+      </View>
+      <View style={{ height: tinggi, borderRadius: tinggi / 2, backgroundColor: w.bidang }}>
+        <View style={{ width: `${Math.min(100, (skor / maks) * 100)}%`, height: tinggi, borderRadius: tinggi / 2, backgroundColor: lolos ? w.ok : w.buruk }} />
+        <View style={{ position: 'absolute', left: `${(ambang / maks) * 100}%`, top: -4, width: 3, height: tinggi + 8, marginLeft: -1.5, borderRadius: 1, backgroundColor: w.tinta }} />
+      </View>
+      {!ringkas && <Teks kecil redup>Ambang batas {ambang}</Teks>}
     </View>
   );
 }
@@ -151,8 +192,11 @@ export function Garis() {
 const gaya = StyleSheet.create({
   gulir: { padding: JARAK.l, paddingBottom: JARAK.xxl, alignItems: 'center' },
   kolom: { width: '100%', maxWidth: LEBAR_MAKS, gap: JARAK.l },
-  tombol: { minHeight: 48, borderRadius: 10, borderWidth: 1, paddingHorizontal: JARAK.l, alignItems: 'center', justifyContent: 'center' },
-  kartu: { borderRadius: 12, borderWidth: 1, padding: JARAK.l, gap: JARAK.s },
-  pesan: { borderLeftWidth: 4, borderWidth: 1, borderRadius: 8, padding: JARAK.m },
-  isian: { minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: JARAK.m, fontSize: 16, fontFamily: HURUF.teks },
+  tombol: { minHeight: 48, borderRadius: 6, borderWidth: 1, paddingHorizontal: JARAK.l, alignItems: 'center', justifyContent: 'center' },
+  kartu: { borderRadius: 8, borderWidth: 1, padding: JARAK.l, gap: JARAK.s },
+  pesan: { borderWidth: 1.5, borderRadius: 8, padding: JARAK.m },
+  lembar: { borderWidth: 2, borderRadius: 8, overflow: 'hidden' },
+  lembarKepala: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: JARAK.m, paddingHorizontal: JARAK.l, paddingVertical: JARAK.m, borderBottomWidth: 2 },
+  lembarKaki: { borderTopWidth: 2, paddingHorizontal: JARAK.l, paddingVertical: JARAK.m, gap: JARAK.s },
+  isian: { minHeight: 48, borderWidth: 1.5, borderRadius: 6, paddingHorizontal: JARAK.m, fontSize: 16, fontFamily: HURUF.teks },
 });
