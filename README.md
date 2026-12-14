@@ -1,6 +1,6 @@
 # Aplikasi tryout SKD CPNS
 
-Aplikasi tryout SKD (TWK, TIU, TKP) untuk web, Android, dan iOS. Nama dan logo saat ini **SiapASN** dan
+Aplikasi tryout SKD (TWK, TIU, TKP) untuk web, Android, dan iOS. Nama dan logo saat ini **Pasti ASN** dan
 bisa diganti di satu tempat: folder [`merek/`](merek/README.md).
 
 | Folder | Isi |

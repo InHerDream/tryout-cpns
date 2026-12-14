@@ -1,5 +1,5 @@
 {
-  "name": "siapasn",
+  "name": "pasti-asn",
   "private": true,
   "workspaces": [
     "packages/*",
