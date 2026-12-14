@@ -125,7 +125,7 @@ const twk = [
     a: "Integritas",
     t: "Menjelang hari raya, sebuah perusahaan rekanan yang sedang mengajukan izin di unit Anda mengirim parsel berisi barang mewah ke rumah Anda. Pengirimnya menyatakan itu \"sekadar tradisi silaturahmi\".\nTindakan paling tepat adalah ....",
     o: [
-      "Menolak parsel tersebut, atau bila tidak dapat ditolak, melaporkannya sebagai gratifikasi melalui unit pengendali gratifikasi atau KPK dalam batas waktu yang ditentukan (verifikasi di sumber resmi).",
+      "Menolak parsel tersebut, atau bila tidak dapat ditolak, melaporkannya sebagai gratifikasi melalui unit pengendali gratifikasi atau KPK dalam batas waktu yang ditentukan.",
       "Menerimanya karena hadiah hari raya adalah tradisi dan tidak memengaruhi keputusan.",
       "Membagikan isinya kepada tetangga agar tidak dinikmati sendiri.",
       "Menerimanya, lalu mengirim balasan parsel dengan nilai setara.",
@@ -285,7 +285,7 @@ const twk = [
     a: "Bela negara",
     t: "Pemerintah membuka pendaftaran Komponen Cadangan bagi warga negara yang memenuhi syarat. Seorang teman berpendapat bahwa bela negara hanya kewajiban TNI, sehingga warga sipil tidak perlu terlibat.\nPernyataan yang paling tepat untuk menanggapinya adalah ....",
     o: [
-      "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara (UUD 1945 Pasal 27 ayat (3)), dan keikutsertaan dalam Komponen Cadangan bersifat sukarela bagi yang memenuhi syarat (verifikasi di sumber resmi).",
+      "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara (UUD 1945 Pasal 27 ayat (3)), dan keikutsertaan dalam Komponen Cadangan bersifat sukarela bagi yang memenuhi syarat.",
       "Teman Anda benar karena pertahanan negara adalah tugas TNI semata.",
       "Semua warga negara wajib mendaftar Komponen Cadangan.",
       "Bela negara hanya berlaku saat negara dalam keadaan perang.",
@@ -365,7 +365,7 @@ const twk = [
     a: "Empat konsensus kebangsaan",
     t: "Dalam diskusi publik, seorang peserta menyatakan bahwa karena UUD 1945 telah diamendemen empat kali, maka Pembukaan UUD 1945 termasuk dasar negara Pancasila di dalamnya juga dapat diubah melalui amendemen berikutnya.\nTanggapan yang paling tepat adalah ....",
     o: [
-      "Amendemen 1999–2002 tidak mengubah Pembukaan, dan terdapat kesepakatan dasar MPR untuk tidak mengubah Pembukaan UUD 1945 karena memuat dasar negara dan tujuan nasional (verifikasi di sumber resmi).",
+      "Amendemen 1999–2002 tidak mengubah Pembukaan, dan terdapat kesepakatan dasar MPR untuk tidak mengubah Pembukaan UUD 1945 karena memuat dasar negara dan tujuan nasional.",
       "Peserta benar karena seluruh bagian UUD 1945 dapat diamendemen.",
       "Pembukaan UUD 1945 hanya dapat diubah melalui referendum.",
       "Amendemen UUD 1945 telah mengubah Pembukaan pada alinea keempat.",
@@ -425,7 +425,7 @@ const twk = [
     a: "Empat konsensus kebangsaan",
     t: "Seorang warga penganut kepercayaan terhadap Tuhan Yang Maha Esa kesulitan mengurus dokumen kependudukan karena petugas meminta ia memilih salah satu agama yang \"umum\".\nSebagai atasan petugas tersebut, tindakan Anda yang sesuai dengan Pancasila dan UUD 1945 adalah ....",
     o: [
-      "Meluruskan petugas dan melayani warga sesuai ketentuan yang berlaku, yaitu kolom kepercayaan dapat dicantumkan sesuai putusan Mahkamah Konstitusi dan aturan pelaksanaannya (verifikasi di sumber resmi).",
+      "Meluruskan petugas dan melayani warga sesuai ketentuan yang berlaku, yaitu kolom kepercayaan dapat dicantumkan sesuai putusan Mahkamah Konstitusi dan aturan pelaksanaannya.",
       "Membenarkan petugas karena kolom agama harus diisi agama yang umum.",
       "Meminta warga mengosongkan kolom agama tanpa penjelasan.",
       "Meminta warga mengurus dokumen di daerah lain yang lebih longgar.",
@@ -465,7 +465,7 @@ const twk = [
     a: "Empat konsensus kebangsaan",
     t: "Seorang pejabat daerah menolak menyediakan anggaran pendidikan yang memadai dengan alasan \"pendidikan adalah urusan keluarga masing-masing\". Berdasarkan UUD 1945, pernyataan yang paling tepat adalah ....",
     o: [
-      "Setiap warga negara berhak mendapat pendidikan, wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya, serta negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD (Pasal 31) (verifikasi di sumber resmi).",
+      "Setiap warga negara berhak mendapat pendidikan, wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya, serta negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD (Pasal 31).",
       "Pejabat tersebut benar karena pendidikan adalah tanggung jawab orang tua.",
       "Negara hanya wajib membiayai pendidikan tinggi, sedangkan pendidikan dasar menjadi urusan daerah dan keluarga.",
       "Kewajiban anggaran pendidikan 20% hanya berlaku untuk APBN, tidak untuk APBD.",
