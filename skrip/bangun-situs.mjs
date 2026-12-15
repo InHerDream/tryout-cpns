@@ -42,7 +42,8 @@ for (const e of readdirSync(folderRute, { withFileTypes: true })) {
   }
 }
 const aturan = ['# Dibuat otomatis oleh skrip/bangun-situs.mjs', '/app /app/ 301'];
-for (const r of [...rute].sort()) aturan.push(`/app/${r} /app/index.html 200`, `/app/${r}/* /app/index.html 200`);
+// Tujuannya /app/ (bukan /app/index.html): Cloudflare mengalihkan /index.html ke / sehingga alamat asli hilang.
+for (const r of [...rute].sort()) aturan.push(`/app/${r} /app/ 200`, `/app/${r}/* /app/ 200`);
 writeFileSync(path.join(dist, '_redirects'), aturan.join('\n') + '\n');
 writeFileSync(path.join(dist, '_headers'), '/app/_expo/static/*\n  Cache-Control: public, max-age=31536000, immutable\n');
 // Alamat aplikasi lain yang tidak dikenal tetap membuka aplikasi (Cloudflare memakai 404.html terdekat).
