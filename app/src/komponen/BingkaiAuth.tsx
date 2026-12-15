@@ -54,7 +54,7 @@ export function BingkaiAuth({ judul, sub, children, lebarForm = 460 }: { judul: 
               <Image source={LOGO} style={{ width: 56, height: 56 }} accessibilityElementsHidden importantForAccessibility="no" alt="" />
             </View>
             <Text style={{ fontFamily: HURUF.judul, fontSize: 38, lineHeight: 46, color: diPanel }}>
-              Latihan SKD yang menjelaskan <Text style={{ color: MEREK.warna.aksen }}>kenapa jawabanmu salah.</Text>
+              Setiap latihan membuatmu <Text style={{ color: MEREK.warna.aksen }}>selangkah lebih pasti</Text> menuju ASN.
             </Text>
             <Text style={{ fontFamily: HURUF.teks, fontSize: 17, lineHeight: 26, color: diPanel, opacity: 0.85 }}>
               Tryout, pembahasan, dan rencana latihan dalam satu tempat.

@@ -42,7 +42,7 @@ export default function Daftar() {
     if (n.length < 2 || n.length > 60) g.nama = 'Tulis nama lengkap, 2 sampai 60 karakter.';
     if (!h) g.hp = 'Tulis nomor HP aktif, misalnya 081234567890.';
     if (!kelamin) g.kelamin = 'Pilih jenis kelamin.';
-    if (!POLA_EMAIL.test(e)) g.email = 'Tulis alamat email yang valid, misalnya nama@gmail.com.';
+    if (!POLA_EMAIL.test(e)) g.email = 'Tulis alamat email yang valid, misalnya nama@email.com.';
     if (sandi.length < 8) g.sandi = 'Password minimal 8 karakter.';
     else if (sandi !== sandi2) g.sandi2 = 'Kedua password tidak sama.';
     setGalat(g); setGalatUmum('');
@@ -119,7 +119,7 @@ export default function Daftar() {
       </View>
 
       <JudulBagian teks="Akun" />
-      <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@gmail.com" autoCapitalize="none"
+      <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@email.com" autoCapitalize="none"
         autoComplete="email" keyboardType="email-address" inputMode="email" textContentType="emailAddress" galat={galat.email}
         petunjuk="Dipakai untuk masuk dan memulihkan akun." />
       {baris(

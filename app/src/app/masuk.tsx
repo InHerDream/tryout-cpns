@@ -22,7 +22,7 @@ export default function Masuk() {
 
   async function masukSandi() {
     const e = email.trim().toLowerCase();
-    if (!POLA_EMAIL.test(e)) { setGalat('Tulis alamat email yang valid, misalnya nama@gmail.com.'); return; }
+    if (!POLA_EMAIL.test(e)) { setGalat('Tulis alamat email yang valid, misalnya nama@email.com.'); return; }
     if (!sandi) { setGalat('Tulis password kamu.'); return; }
     setSibuk(true); setGalat('');
     const { error } = await supabase.auth.signInWithPassword({ email: e, password: sandi });
@@ -37,7 +37,7 @@ export default function Masuk() {
 
   async function kirimKode() {
     const e = email.trim().toLowerCase();
-    if (!POLA_EMAIL.test(e)) { setGalat('Tulis alamat email yang valid, misalnya nama@gmail.com.'); return; }
+    if (!POLA_EMAIL.test(e)) { setGalat('Tulis alamat email yang valid, misalnya nama@email.com.'); return; }
     setSibuk(true); setGalat('');
     const { error } = await supabase.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false } });
     setSibuk(false);
@@ -66,7 +66,7 @@ export default function Masuk() {
         sub={<Teks redup>{tahap === 'lupa' ? 'Kami kirim kode angka ke email akunmu. Setelah masuk, buat password baru di menu Akun.' : `Kode sudah dikirim ke ${email}. Periksa juga folder spam.`}</Teks>}>
         {tahap === 'lupa' ? (
           <View style={{ gap: JARAK.m }}>
-            <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@gmail.com" autoCapitalize="none"
+            <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@email.com" autoCapitalize="none"
               autoComplete="email" keyboardType="email-address" inputMode="email" onSubmitEditing={kirimKode} galat={galat || undefined} />
             <Tombol label="Kirim kode masuk" onPress={kirimKode} memuat={sibuk} />
           </View>
@@ -88,7 +88,7 @@ export default function Masuk() {
       <View style={{ gap: JARAK.m }}>
         <TombolGoogle label="Masuk dengan Google" />
         <Atau />
-        <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@gmail.com" autoCapitalize="none"
+        <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@email.com" autoCapitalize="none"
           autoComplete="email" keyboardType="email-address" inputMode="email" textContentType="emailAddress" returnKeyType="next" />
         <IsianSandi label="Password" value={sandi} onChangeText={setSandi} placeholder="Password kamu"
           autoComplete="current-password" textContentType="password" onSubmitEditing={masukSandi} returnKeyType="go" />
