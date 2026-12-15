@@ -52,6 +52,27 @@ function bacaCsv(teks) {
 const daftar = (v) => (Array.isArray(v) ? v : String(v ?? '').split(';')).map((x) => String(x).trim()).filter(Boolean);
 const angka = (v) => (v === '' || v == null ? null : Number(String(v).replace(/[^\d]/g, '')) || null);
 
+// Menyamakan jenjang SSCASN dengan pilihan di aplikasi: S-3, S-2, S-1, D-IV, D-III, Profesi, SLTA.
+function normalJenjang(j) {
+  if (/^(S-[123]|D-(I|II|III|IV))$/.test(j)) return j;
+  if (j === 'AKADEMI') return 'D-III';
+  if (/^(PROFESI|NERS|DOKTER|SPESIALIS(-I+)?|SUBSPESIALIS)$/.test(j)) return 'Profesi';
+  if (/^(SLTA|SMA|SMK|SMU|SLTA\/SMA|SUPM|SPP|MADRASAH)$/.test(j)) return 'SLTA';
+  return null;
+}
+
+// Lokasi SSCASN berbentuk "Instansi | Satuan | ... | Unit". Unit terakhir jadi unit_kerja,
+// dan satuan yang paling mirip tempat (kota, rumah sakit, kantor wilayah, kampus) jadi lokasi.
+const MIRIP_TEMPAT = /\b(KOTA|KAB\.?|KABUPATEN|PROVINSI|RUMAH SAKIT|RSUP|RS|POLDA|POLRES|KANWIL|KANTOR|UNIVERSITAS|INSTITUT|POLITEKNIK|BALAI|KPPG|LAPAS|RUTAN|IMIGRASI|MADRASAH|SEKOLAH|TAMAN NASIONAL|KEJATI|KEJARI|PENGADILAN|PERWAKILAN)\b/i;
+function pecahLokasi(teks, instansi) {
+  const bagian = String(teks ?? '').split('|').map((x) => x.trim()).filter(Boolean);
+  if (bagian[0] && instansi && bagian[0].toLowerCase() === String(instansi).toLowerCase()) bagian.shift();
+  if (!bagian.length) return { unit_kerja: null, lokasi: null };
+  if (bagian.length === 1) return { unit_kerja: bagian[0], lokasi: null };
+  const tempat = bagian.slice(0, -1).find((b) => MIRIP_TEMPAT.test(b)) ?? bagian[0];
+  return { unit_kerja: bagian[bagian.length - 1], lokasi: tempat };
+}
+
 // Memecah "S-1 KEDOKTERAN | S-1 PENDIDIKAN DOKTER / D-IV ..." menjadi jenjang dan jurusan,
 // tanpa memotong tanda | atau / yang ada di dalam kurung.
 function pecahPendidikan(teks) {
@@ -66,9 +87,9 @@ function pecahPendidikan(teks) {
   const jenjang = new Set(), jurusan = new Set();
   for (const b of bagian.map((x) => x.trim().toUpperCase().replace(/\s+/g, ' ')).filter(Boolean)) {
     const sela = b.indexOf(' ');
-    const j = sela === -1 ? b : b.slice(0, sela);
-    if (/^(S-?[123]|D-?(I|II|III|IV)|SMA|SMK|SLTA|SMA\/SMK|SMU|SLTP)$/.test(j)) {
-      jenjang.add(j === 'SMA' || j === 'SMK' || j === 'SMU' ? 'SLTA' : j);
+    const j = normalJenjang(sela === -1 ? b : b.slice(0, sela));
+    if (j) {
+      jenjang.add(j);
       if (sela !== -1) jurusan.add(b.slice(sela + 1));
     } else jurusan.add(b);
   }
@@ -79,24 +100,24 @@ function dariSscasn(rows) {
   const tahunOpsi = opsi.find((o) => o.startsWith('--tahun='))?.split('=')[1];
   return rows.map((r, i) => {
     const tahun = Number(tahunOpsi || String(r.nama_event ?? '').match(/20\d\d/)?.[0] || new Date().getFullYear());
-    const { jenjang, jurusan } = pecahPendidikan(r.nama_pendidikan);
+    const { jenjang, jurusan } = pecahPendidikan(r.nama_pendidikan ?? r.group_pendidikan);
     const kode = r.id ?? `${r.event_id}|${r.rekrutmen_id}|${r.nama_jabatan}|${r.lokasi_formasi}|${r.jenis_formasi}|${i}`;
+    if (!r.nama_jabatan) return null;
     return {
       tahun,
       jenis_pengadaan: r.jenis_pengadaan || 'CPNS',
-      jenis_formasi: r.jenis_formasi_nama || r.jenis_formasi || 'UMUM',
+      jenis_formasi: r.jenis_formasi || 'UMUM',
       instansi: r.instansi,
-      unit_kerja: null,
-      lokasi: r.lokasi_formasi || null,
+      ...pecahLokasi(r.lokasi_formasi, r.instansi),
       jabatan: r.nama_jabatan,
       jenjang,
       jurusan,
       kuota: r.jumlah,
-      butuh_str: r.is_butuh_str === true || r.is_butuh_str === 1 || String(r.is_butuh_str).toLowerCase() === 'true',
+      butuh_str: ['1', 'true'].includes(String(r.is_butuh_str).toLowerCase()),
       sumber: 'https://sscasn.bkn.go.id/daftar-formasi',
       kode_sumber: `sscasn:${kode}`,
     };
-  });
+  }).filter(Boolean);
 }
 
 const mentah = readFileSync(berkas, 'utf8');
