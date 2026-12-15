@@ -252,8 +252,15 @@ footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
 .instansi{display:grid;gap:1.25rem}
 .instansi h3{font-size:1rem;display:flex;align-items:center;gap:.6rem}
 .instansi h3 span{font:600 .85rem var(--teks);color:var(--redup)}
-.ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
-.ubin li{background:var(--putih);border:1.5px solid var(--garis);border-radius:6px;padding:.6rem .75rem;display:grid;gap:.1rem;align-content:start}
+.ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+.ubin li{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:.65rem .75rem;display:grid;grid-template-columns:40px 1fr;gap:.65rem;align-items:center;transition:border-color .15s,transform .15s}
+.ubin li:hover{border-color:var(--baja);transform:translateY(-1px)}
+.ubin li>div{display:grid;gap:.1rem;min-width:0}
+.ubin li>div small{display:block}
+.ubin li>div b{overflow-wrap:anywhere}
+.ubin .logo{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 .72rem var(--judul);color:var(--tinta);box-shadow:0 0 0 1px var(--garis)}
+.ubin .logo img{width:34px;height:34px;object-fit:contain}
+html[data-tema=gelap] .ubin .logo{color:#2a4b6a}
 .ubin b{font:800 .98rem var(--judul)}
 .ubin small{font-size:.8rem;line-height:1.3;color:var(--redup)}
 .ubin li.besar{border-color:var(--tinta)}
@@ -306,8 +313,8 @@ html[data-tema=gelap] .angka{background:var(--putih)}
 <div class="bungkus pembuka">
   <div class="isi">
     <span class="label">Tryout SKD CPNS 2026</span>
-    <h1>Tryout SKD yang menjelaskan <span class="stabilo">kenapa jawabanmu salah</span></h1>
-    <p class="redup">Kerjakan soal TWK, TIU, dan TKP berlevel HOTS dengan waktu berjalan seperti ujian CAT. Setelah selesai, kamu dapat skor per subtes, pembahasan untuk setiap pilihan jawaban, dan diagnosis jebakan yang paling sering menjatuhkanmu.</p>
+    <h1>Setiap latihan membuatmu <span class="stabilo">selangkah lebih pasti</span> menuju ASN</h1>
+    <p class="redup">Kerjakan soal TWK, TIU, dan TKP berlevel HOTS dengan waktu berjalan seperti ujian CAT. Setelah selesai, kamu dapat skor per subtes, pembahasan untuk setiap pilihan jawaban, dan arahan subtes mana yang perlu dikejar. Sedikit demi sedikit, skormu naik.</p>
     <div class="aksi">
       <a class="tombol utama" href="/app/">Mulai tryout gratis</a>
       <a class="tombol kedua" href="#cek-skor">Cek passing grade</a>
@@ -315,7 +322,7 @@ html[data-tema=gelap] .angka{background:var(--putih)}
     <ul class="fakta">
       <li>Paket pertama gratis</li>
       <li>Bisa di HP dan laptop</li>
-      <li>Masuk cukup dengan email</li>
+      <li>Masuk dengan Google atau email</li>
     </ul>
   </div>
   <div class="panggung">
@@ -389,35 +396,35 @@ html[data-tema=gelap] .angka{background:var(--putih)}
       <div>
         <h3 style="margin-bottom:.6rem">Kementerian <span>15 instansi</span></h3>
         <ul class="ubin">
-          <li class="besar"><b>Kemenhut <em>70.000 formasi</em></b><small>Kehutanan</small></li>
-          <li class="besar"><b>Kemenkes <em>12.612 formasi</em></b><small>Kesehatan</small></li>
-          <li class="besar"><b>Kemenimipas <em>10.629 formasi</em></b><small>Imigrasi dan Pemasyarakatan</small></li>
-          <li class="besar"><b>Kemenag <em>5.840 formasi</em></b><small>Agama</small></li>
-          <li><b>Kemendiktisaintek</b><small>Pendidikan Tinggi, Sains, dan Teknologi</small></li>
-          <li><b>Kemendikdasmen</b><small>Pendidikan Dasar dan Menengah</small></li>
-          <li><b>Kemenkeu</b><small>Keuangan</small></li>
-          <li><b>Kementan</b><small>Pertanian</small></li>
-          <li><b>KKP</b><small>Kelautan dan Perikanan</small></li>
-          <li><b>Kemenkum</b><small>Hukum</small></li>
-          <li><b>KemenHAM</b><small>Hak Asasi Manusia</small></li>
-          <li><b>Kemenkop</b><small>Koperasi</small></li>
-          <li><b>Kemenpora</b><small>Pemuda dan Olahraga</small></li>
-          <li><b>Kemendukbangga</b><small>Kependudukan dan Pembangunan Keluarga</small></li>
-          <li><b>Kemlu</b><small>Luar Negeri</small></li>
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Logo_Kementerian_Kehutanan.svg/120px-Logo_Kementerian_Kehutanan.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemenhut <em>70.000 formasi</em></b><small>Kehutanan</small></div></li>
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.svg/120px-Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemenkes <em>12.612 formasi</em></b><small>Kesehatan</small></div></li>
+          <li class="besar"><span class="logo" aria-hidden="true">IMP</span><div><b>Kemenimipas <em>10.629 formasi</em></b><small>Imigrasi dan Pemasyarakatan</small></div></li>
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg/120px-Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemenag <em>5.840 formasi</em></b><small>Agama</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/120px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemendiktisaintek</b><small>Pendidikan Tinggi, Sains, dan Teknologi</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/120px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemendikdasmen</b><small>Pendidikan Dasar dan Menengah</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg/120px-Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemenkeu</b><small>Keuangan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Logo_Kementerian_Pertanian_Republik_Indonesia.svg/120px-Logo_Kementerian_Pertanian_Republik_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kementan</b><small>Pertanian</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_%28Indonesian_version_2021%29.svg/120px-Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_%28Indonesian_version_2021%29.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='KKP'"></span><div><b>KKP</b><small>Kelautan dan Perikanan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg/120px-Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemenkum</b><small>Hukum</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Logo_Kementerian_Hak_Asasi_Manusia_Republik_Indonesia_%282024%29.png/120px-Logo_Kementerian_Hak_Asasi_Manusia_Republik_Indonesia_%282024%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>KemenHAM</b><small>Hak Asasi Manusia</small></div></li>
+          <li><span class="logo" aria-hidden="true">KOP</span><div><b>Kemenkop</b><small>Koperasi</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Logo_Kementerian_Pemuda_dan_Olahraga_RI_%282025%29.png/120px-Logo_Kementerian_Pemuda_dan_Olahraga_RI_%282025%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemenpora</b><small>Pemuda dan Olahraga</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Logo_Kementerian_Kependudukan_dan_Pembangunan_Keluarga_-_BKKBN_%282024%29_%28cropped%29.svg/120px-Logo_Kementerian_Kependudukan_dan_Pembangunan_Keluarga_-_BKKBN_%282024%29_%28cropped%29.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemendukbangga</b><small>Kependudukan dan Pembangunan Keluarga</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_%282023_rev%29.svg/120px-Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_%282023_rev%29.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Kem'"></span><div><b>Kemlu</b><small>Luar Negeri</small></div></li>
         </ul>
       </div>
       <div>
         <h3 style="margin-bottom:.6rem">Lembaga <span>9 instansi</span></h3>
         <ul class="ubin">
-          <li class="besar"><b>BPS <em>7.285 formasi</em></b><small>Badan Pusat Statistik</small></li>
-          <li><b>BGN</b><small>Badan Gizi Nasional</small></li>
-          <li><b>BPKP</b><small>Badan Pengawasan Keuangan dan Pembangunan</small></li>
-          <li><b>BPK</b><small>Badan Pemeriksa Keuangan</small></li>
-          <li><b>Kejaksaan Agung</b><small>Kejaksaan Republik Indonesia</small></li>
-          <li><b>Mahkamah Agung</b><small>Mahkamah Agung RI</small></li>
-          <li><b>Polri</b><small>Kepolisian Negara RI</small></li>
-          <li><b>BIN</b><small>Badan Intelijen Negara</small></li>
-          <li><b>BSSN</b><small>Badan Siber dan Sandi Negara</small></li>
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg/120px-Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='BPS'"></span><div><b>BPS <em>7.285 formasi</em></b><small>Badan Pusat Statistik</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Badan_Gizi_Nasional_Republik_Indonesia_%282024%29.svg/120px-Badan_Gizi_Nasional_Republik_Indonesia_%282024%29.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='BGN'"></span><div><b>BGN</b><small>Badan Gizi Nasional</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Logo_BPKP_%282020%29.png/120px-Logo_BPKP_%282020%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='BPK'"></span><div><b>BPKP</b><small>Badan Pengawasan Keuangan dan Pembangunan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/BPK_insignia.svg/120px-BPK_insignia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='BPK'"></span><div><b>BPK</b><small>Badan Pemeriksa Keuangan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg/120px-Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='KA'"></span><div><b>Kejaksaan Agung</b><small>Kejaksaan Republik Indonesia</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Insignia_of_the_Supreme_Court_of_the_Republic_of_Indonesia.svg/120px-Insignia_of_the_Supreme_Court_of_the_Republic_of_Indonesia.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='MA'"></span><div><b>Mahkamah Agung</b><small>Mahkamah Agung RI</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Insignia_of_the_Indonesian_National_Police.svg/120px-Insignia_of_the_Indonesian_National_Police.svg.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='Pol'"></span><div><b>Polri</b><small>Kepolisian Negara RI</small></div></li>
+          <li><span class="logo" aria-hidden="true">BIN</span><div><b>BIN</b><small>Badan Intelijen Negara</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_%282020_Indonesian_version%29.png/120px-Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_%282020_Indonesian_version%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='BSS'"></span><div><b>BSSN</b><small>Badan Siber dan Sandi Negara</small></div></li>
         </ul>
       </div>
     </div>
@@ -612,7 +619,7 @@ html[data-tema=gelap] .angka{background:var(--putih)}
     <div class="kepala-bagian">
       <span class="label">Tampilan aplikasi</span>
       <h2>Seperti ini di HP</h2>
-      <p class="redup">Tangkapan layar asli dari aplikasi Pasti ASN, memakai soal Paket 01.</p>
+      <p class="redup">Tangkapan layar asli dari aplikasi Pasti ASN, memakai soal Paket 1.</p>
     </div>
     <ol class="layar">
       <li>
@@ -645,20 +652,20 @@ html[data-tema=gelap] .angka{background:var(--putih)}
       <article>
         <h3>Tryout pengenalan</h3>
         <p class="nominal">Gratis</p>
-        <ul><li>26 soal, 30 menit</li><li>8 TWK, 10 TIU, 8 TKP</li><li>Pembahasan dan diagnosis lengkap</li></ul>
+        <ul><li>110 soal, 100 menit</li><li>30 TWK, 35 TIU, 45 TKP</li><li>Pembahasan dan diagnosis lengkap</li></ul>
         <a class="tombol kedua" href="/app/">Coba sekarang</a>
       </article>
       <article>
         <h3>Satu paket</h3>
         <p class="nominal">Rp19.750 <small>/ paket</small></p>
-        <ul><li>110 soal, 100 menit</li><li>Sesuai kisi-kisi SKD 2026</li><li>Pilih bebas dari Paket 01 sampai 15</li></ul>
+        <ul><li>110 soal, 100 menit</li><li>Sesuai kisi-kisi SKD 2026</li><li>Pilih bebas dari Paket 1 sampai 15</li></ul>
         <a class="tombol kedua" href="/app/">Lihat paket</a>
       </article>
       <article class="unggul">
         <span class="pita">Paling hemat</span>
         <h3>Bundel 5 paket</h3>
         <p class="nominal">Rp87.250 <small>/ 5 paket</small></p>
-        <ul><li>Hemat Rp11.500 dibanding beli satuan</li><li>Paket 01-05, 06-10, atau 11-15</li><li>Kelima paket langsung terbuka</li></ul>
+        <ul><li>Hemat Rp11.500 dibanding beli satuan</li><li>Paket 1–5, 6–10, atau 11–15</li><li>Kelima paket langsung terbuka</li></ul>
         <a class="tombol utama" href="/app/">Pilih bundel</a>
       </article>
     </div>
@@ -671,7 +678,7 @@ html[data-tema=gelap] .angka{background:var(--putih)}
     <div class="kepala-bagian">
       <span class="label">FAQ</span>
       <h2>Pertanyaan yang sering muncul</h2>
-      <p class="redup">Belum terjawab? Masuk ke aplikasi dan buka menu Akun untuk kontak kami.</p>
+      <p class="redup">Belum terjawab? Kirim pertanyaanmu ke <a href="mailto:halo@pastiasn.id">halo@pastiasn.id</a>, kami senang membantu.</p>
     </div>
     <div class="faq">
       <details><summary>Apakah benar ada tryout gratis?</summary><p class="redup">Ya. Paket pertama bisa dikerjakan gratis lengkap dengan pembahasan dan diagnosis. Paket lain bisa dibeli kapan saja.</p></details>
@@ -679,7 +686,10 @@ html[data-tema=gelap] .angka{background:var(--putih)}
       <details><summary>Bisa dikerjakan lewat HP?</summary><p class="redup">Bisa. Buka pastiasn.id di browser HP. Aplikasi Android dan iOS juga sedang disiapkan, dan akunmu sama di semua perangkat.</p></details>
       <details><summary>Bagaimana penilaian TKP?</summary><p class="redup">Setiap pilihan TKP bernilai 1 sampai 5. Pilihan terbaik biasanya yang paling proaktif, tetap sesuai aturan, dan berorientasi pada pelayanan.</p></details>
       <details><summary>Apa yang terjadi kalau waktu habis?</summary><p class="redup">Jawaban tersimpan dan tryout selesai otomatis. Soal yang belum dijawab bernilai 0.</p></details>
-      <details><summary>Apakah ini situs resmi pemerintah?</summary><p class="redup">Bukan. Pasti ASN adalah aplikasi latihan independen dan tidak berafiliasi dengan BKN atau instansi pemerintah. Soal adalah latihan buatan, bukan soal asli ujian. Pendaftaran CASN resmi hanya melalui <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.</p></details>
+      <details><summary>Apakah soalnya mirip dengan ujian SKD?</summary><p class="redup">Soal kami susun mengikuti kisi-kisi SKD 2026, lengkap dengan jumlah soal, durasi 100 menit, dan cara penilaian yang sama seperti CAT BKN. Jadi saat hari ujian tiba, ritme dan tipe soalnya sudah terasa akrab.</p></details>
+      <details><summary>Saya baru mulai belajar. Sebaiknya mulai dari mana?</summary><p class="redup">Kerjakan dulu tryout gratis tanpa persiapan khusus untuk tahu posisimu sekarang. Dari hasilnya, kamu akan melihat subtes mana yang paling perlu dikejar. Setelah itu, cukup latihan rutin dua kali sepekan dan baca pembahasannya dengan tenang. Pelan-pelan, skormu akan naik.</p></details>
+      <details><summary>Paket yang sudah dibeli berlaku sampai kapan?</summary><p class="redup">Tidak ada batas waktu. Paket yang sudah kamu beli bisa dikerjakan ulang dan dibaca pembahasannya kapan saja, di web maupun di aplikasi, selama kamu masuk dengan akun yang sama.</p></details>
+      <details><summary>Apakah ini situs resmi pemerintah?</summary><p class="redup">Bukan. Pasti ASN adalah platform latihan mandiri dan tidak berafiliasi dengan BKN maupun instansi pemerintah. Semua soal disusun tim kami sesuai kisi-kisi SKD 2026. Pendaftaran CASN resmi hanya melalui <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.</p></details>
     </div>
   </div>
 </section>
@@ -696,7 +706,8 @@ html[data-tema=gelap] .angka{background:var(--putih)}
 
 <footer class="bungkus">
   <div class="baris"><a class="merek" href="/" style="font-size:1.05rem"><img src="/aset/lambang.png" alt="" width="32" height="32" style="width:32px;height:32px">Pasti ASN</a><a href="/app/">Masuk ke aplikasi</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="/privasi">Kebijakan Privasi</a><a href="/syarat">Syarat dan Ketentuan</a></div>
-  <p>Aplikasi latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Soal adalah latihan buatan, bukan soal asli ujian, dan hasil tryout tidak menjamin kelulusan.</p>
+  <p>Pasti ASN adalah platform latihan mandiri dan tidak berafiliasi dengan BKN maupun instansi pemerintah. Soal disusun sesuai kisi-kisi SKD 2026, dan skor tryout menjadi gambaran kesiapanmu untuk terus berlatih.</p>
+  <p>Kontak: <a href="mailto:halo@pastiasn.id">halo@pastiasn.id</a></p>
   <p>© <span id="tahun">2026</span> Pasti ASN</p>
 </footer>
 

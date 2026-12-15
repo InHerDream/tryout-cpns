@@ -4,8 +4,8 @@ update public.paket set harga = 19750, terbit = true,
   where id ~ '^paket-(0[1-9]|1[0-5])$';
 
 insert into public.paket (id, judul, deskripsi, durasi_detik, harga, terbit, urutan, produk_toko, isi) values
-  ('bundel-01-05', 'Bundel Paket 01-05', 'Lima paket tryout lengkap (Paket 01 sampai 05), masing-masing 110 soal dengan pembahasan dan diagnosis.', 6000, 87250, true, 101, 'pastiasn.bundel01_05', array['paket-01','paket-02','paket-03','paket-04','paket-05']),
-  ('bundel-06-10', 'Bundel Paket 06-10', 'Lima paket tryout lengkap (Paket 06 sampai 10), masing-masing 110 soal dengan pembahasan dan diagnosis.', 6000, 87250, true, 102, 'pastiasn.bundel06_10', array['paket-06','paket-07','paket-08','paket-09','paket-10']),
-  ('bundel-11-15', 'Bundel Paket 11-15', 'Lima paket tryout lengkap (Paket 11 sampai 15), masing-masing 110 soal dengan pembahasan dan diagnosis.', 6000, 87250, true, 103, 'pastiasn.bundel11_15', array['paket-11','paket-12','paket-13','paket-14','paket-15'])
+  ('bundel-01-05', 'Bundel Paket 1–5', 'Lima paket tryout lengkap (Paket 1 sampai 5), masing-masing 110 soal dengan pembahasan dan diagnosis.', 6000, 87250, true, 101, 'pastiasn.bundel01_05', array['paket-01','paket-02','paket-03','paket-04','paket-05']),
+  ('bundel-06-10', 'Bundel Paket 6–10', 'Lima paket tryout lengkap (Paket 6 sampai 10), masing-masing 110 soal dengan pembahasan dan diagnosis.', 6000, 87250, true, 102, 'pastiasn.bundel06_10', array['paket-06','paket-07','paket-08','paket-09','paket-10']),
+  ('bundel-11-15', 'Bundel Paket 11–15', 'Lima paket tryout lengkap (Paket 11 sampai 15), masing-masing 110 soal dengan pembahasan dan diagnosis.', 6000, 87250, true, 103, 'pastiasn.bundel11_15', array['paket-11','paket-12','paket-13','paket-14','paket-15'])
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, harga = excluded.harga,
   terbit = true, urutan = excluded.urutan, produk_toko = excluded.produk_toko, isi = excluded.isi, diubah = now();

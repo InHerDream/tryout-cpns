@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
-import { View, useWindowDimensions } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Text, View, useWindowDimensions } from 'react-native';
 import { SUBTES } from '@siapasn/inti';
 import { Ikon } from '@/komponen/Ikon';
 import { GridPaket, KartuPaket, gayaSel } from '@/komponen/KartuPaket';
@@ -7,8 +8,8 @@ import { BatangAmbang, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks
 import { adalahBundel, api } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
-import { SKD_MULAI, SKD_SELESAI, sisaHari } from '@/lib/target';
-import { JARAK, useTema } from '@/lib/tema';
+import { SKD_MULAI_WIB, SKD_SELESAI, sisaHari, sisaWaktu } from '@/lib/target';
+import { HURUF, JARAK, useTema } from '@/lib/tema';
 import { tipsHariIni } from '@/lib/tips';
 import { useMuat } from '@/lib/useMuat';
 
@@ -111,24 +112,36 @@ export default function Beranda() {
 // Hitung mundur ke hari pertama SKD CPNS 2026 (2 Februari 2027), sama untuk semua peserta.
 function HitungMundur({ lebar }: { lebar: boolean }) {
   const { w } = useTema();
-  const sisa = sisaHari(SKD_MULAI);
-  const berjalan = sisa <= 0 && sisaHari(SKD_SELESAI) >= 0;
-  const pekan = Math.floor(sisa / 7);
+  const [kini, setKini] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setKini(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const s = sisaWaktu(SKD_MULAI_WIB, kini);
+  const berjalan = s.total <= 0 && sisaHari(SKD_SELESAI) >= 0;
+  const pekan = Math.floor(s.hari / 7);
+  const dua = (n: number) => String(n).padStart(2, '0');
+  const unit: [string, string][] = [[String(s.hari), 'Hari'], [dua(s.jam), 'Jam'], [dua(s.menit), 'Menit'], [dua(s.detik), 'Detik']];
   return (
     <Kartu aksen style={lebar ? { flex: 1 } : undefined}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: JARAK.s }}>
         <Ikon nama="kalender" warna={w.tinta} ukuran={20} />
         <Teks tebal>Menuju SKD CPNS 2026</Teks>
       </View>
-      {sisa > 0 ? (
+      {s.total > 0 ? (
         <>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: JARAK.s }}>
-            <Judul style={{ fontSize: 48, lineHeight: 54 }}>{sisa}</Judul>
-            <Teks redup>hari lagi</Teks>
+          <View accessible accessibilityLabel={`${s.hari} hari ${s.jam} jam ${s.menit} menit lagi`}
+            style={{ flexDirection: 'row', gap: JARAK.s }}>
+            {unit.map(([angka, label]) => (
+              <View key={label} style={{ flex: 1, alignItems: 'center', paddingVertical: JARAK.s, borderRadius: 8, backgroundColor: w.tinta }}>
+                <Text style={{ fontFamily: HURUF.judul, fontSize: 30, lineHeight: 36, color: w.latar, fontVariant: ['tabular-nums'] }}>{angka}</Text>
+                <Text style={{ fontFamily: HURUF.teksTebal, fontSize: 12, color: w.latar, opacity: 0.85 }}>{label}</Text>
+              </View>
+            ))}
           </View>
           <Teks>
             SKD dimulai <Teks tebal>Selasa, 2 Februari 2027</Teks>.
-            {pekan >= 1 ? ` Sekitar ${pekan} pekan lagi, cukup untuk ${Math.max(1, pekan * 2)} tryout bila latihan dua kali sepekan.` : ' Tinggal beberapa hari, fokus ke subtes terlemahmu.'}
+            {pekan >= 1 ? ` Masih ada sekitar ${pekan} pekan, cukup untuk ${Math.max(1, pekan * 2)} tryout bila latihan dua kali sepekan. Kamu pasti bisa!` : ' Tinggal beberapa hari, fokus ke subtes terlemahmu. Semangat!'}
           </Teks>
         </>
       ) : (

@@ -45,7 +45,7 @@ export default function DaftarPaketAdmin() {
       <Kartu>
         <Judul tingkat={2}>Paket baru</Judul>
         <Isian label="Kode paket" value={id} onChangeText={setId} placeholder="paket-02" autoCapitalize="none" petunjuk="Dipakai di alamat, tidak bisa diubah." />
-        <Isian label="Judul" value={judul} onChangeText={setJudul} placeholder="Tryout SKD Paket 02" />
+        <Isian label="Judul" value={judul} onChangeText={setJudul} placeholder="Tryout SKD Paket 2" />
         {galatBaru && <Pesan>{galatBaru}</Pesan>}
         <Tombol label="Buat paket (draf)" onPress={buat} memuat={sibuk} />
       </Kartu>
