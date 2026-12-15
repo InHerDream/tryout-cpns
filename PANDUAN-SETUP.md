@@ -35,6 +35,29 @@ Tetapkan `bundleId` final sebelum build pertama ke toko, karena tidak bisa digan
    ```
 7. **Rekening transfer.** Masuk sebagai admin, buka **Panel admin > Ubah rekening**, isi bank, nomor, dan nama.
 
+## 2b. Masuk dengan Google **[akun Anda]**
+
+1. Google Cloud Console > APIs & Services > OAuth consent screen: isi nama aplikasi "Pasti ASN", email dukungan, logo, dan domain `pastiasn.id`. Terbitkan (Publish app) agar semua orang bisa masuk.
+2. Credentials > Create credentials > OAuth client ID > **Web application**.
+   - Authorized JavaScript origins: `https://pastiasn.id`
+   - Authorized redirect URIs: `https://<ref-proyek>.supabase.co/auth/v1/callback` (salin dari Supabase > Authentication > Sign In / Providers > Google).
+3. Supabase > Authentication > Sign In / Providers > **Google**: aktifkan, tempel Client ID dan Client Secret, simpan.
+4. Supabase > Authentication > URL Configuration > Redirect URLs, tambahkan:
+   `https://pastiasn.id/app/`, `https://*--pastiasn.netlify.app/app/`, dan `pastiasn://masuk-google` (untuk aplikasi Android dan iOS).
+
+Tombol "Masuk dengan Google" dan "Daftar dengan Google" sudah ada di layar masuk dan daftar. Sebelum langkah di atas selesai, tombol itu menampilkan pesan bahwa provider belum aktif.
+
+## 2c. Data formasi (halaman Cari formasi) **[akun Anda]**
+
+Data formasi disimpan di tabel `formasi` dan diisi dengan skrip:
+
+```bash
+SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service-role> \
+  node supabase/skrip/impor-formasi.mjs formasi-2026.csv --ganti-tahun
+```
+
+Kolom CSV: `tahun, jenis_pengadaan, jenis_formasi, instansi, unit_kerja, lokasi, jabatan, jenjang, jurusan, kuota, butuh_str, sumber, kode_sumber`. Beberapa jenjang atau jurusan dipisah titik koma, misalnya `S-1;D-IV`. Sumber data harus resmi (SSCASN BKN atau pengumuman instansi). Halaman bisa dibuka tanpa login di `https://pastiasn.id/app/formasi`, dan pencarian di halaman depan mengarah ke sana.
+
 ## 3. Midtrans **[akun Anda]** (opsional, untuk bayar online)
 
 1. Daftar di midtrans.com, mulai dari mode Sandbox. Ambil **Server Key** di Settings > Access Keys.

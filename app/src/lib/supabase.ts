@@ -24,6 +24,8 @@ export const supabase = createClient(SUPABASE_URL || 'http://belum-diatur.invali
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
+    // PKCE dipakai login Google: kode dari URL ditukar sesi di lib/google.ts.
+    flowType: 'pkce',
   },
 });
 
