@@ -168,7 +168,7 @@ async function rakitPaketBaru(p) {
     deskripsi: pengenalan
       ? 'Paket gratis dengan format SKD asli: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.'
       : '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.',
-    catatan: 'Soal latihan buatan, bukan soal asli ujian.',
+    catatan: 'Soal disusun sesuai kisi-kisi SKD 2026.',
     durasi_detik: 6000, harga: 0, urutan: pengenalan ? 0 : p,
     soal,
   };

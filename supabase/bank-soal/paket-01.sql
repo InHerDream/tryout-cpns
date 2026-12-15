@@ -1,6 +1,6 @@
 -- Tryout SKD Paket 1: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-01', 'Tryout SKD Paket 1', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 1)
+values ('paket-01', 'Tryout SKD Paket 1', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 1)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 

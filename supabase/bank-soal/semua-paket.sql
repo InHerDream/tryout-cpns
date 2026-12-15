@@ -2,7 +2,7 @@
 begin;
 -- Tryout SKD Paket 1: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-01', 'Tryout SKD Paket 1', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 1)
+values ('paket-01', 'Tryout SKD Paket 1', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 1)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -23,7 +23,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 2: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-02', 'Tryout SKD Paket 2', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 2)
+values ('paket-02', 'Tryout SKD Paket 2', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 2)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -44,7 +44,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 3: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-03', 'Tryout SKD Paket 3', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 3)
+values ('paket-03', 'Tryout SKD Paket 3', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 3)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -65,7 +65,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 4: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-04', 'Tryout SKD Paket 4', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 4)
+values ('paket-04', 'Tryout SKD Paket 4', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 4)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -86,7 +86,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 5: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-05', 'Tryout SKD Paket 5', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 5)
+values ('paket-05', 'Tryout SKD Paket 5', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 5)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -107,7 +107,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 6: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-06', 'Tryout SKD Paket 6', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 6)
+values ('paket-06', 'Tryout SKD Paket 6', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 6)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -128,7 +128,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 7: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-07', 'Tryout SKD Paket 7', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 7)
+values ('paket-07', 'Tryout SKD Paket 7', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 7)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -149,7 +149,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 8: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-08', 'Tryout SKD Paket 8', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 8)
+values ('paket-08', 'Tryout SKD Paket 8', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 8)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -170,7 +170,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 9: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-09', 'Tryout SKD Paket 9', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 9)
+values ('paket-09', 'Tryout SKD Paket 9', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 9)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -191,7 +191,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 10: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-10', 'Tryout SKD Paket 10', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 10)
+values ('paket-10', 'Tryout SKD Paket 10', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 10)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -212,7 +212,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 11: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-11', 'Tryout SKD Paket 11', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 11)
+values ('paket-11', 'Tryout SKD Paket 11', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 11)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -233,7 +233,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 12: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-12', 'Tryout SKD Paket 12', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 12)
+values ('paket-12', 'Tryout SKD Paket 12', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 12)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -254,7 +254,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 13: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-13', 'Tryout SKD Paket 13', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 13)
+values ('paket-13', 'Tryout SKD Paket 13', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 13)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -275,7 +275,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 14: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-14', 'Tryout SKD Paket 14', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 14)
+values ('paket-14', 'Tryout SKD Paket 14', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 14)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
@@ -296,7 +296,7 @@ from s join baris b on b.kode = s.kode,
 
 -- Tryout SKD Paket 15: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-15', 'Tryout SKD Paket 15', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 15)
+values ('paket-15', 'Tryout SKD Paket 15', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal disusun sesuai kisi-kisi SKD 2026.', 6000, 0, true, 15)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
