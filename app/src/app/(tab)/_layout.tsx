@@ -12,10 +12,6 @@ const TAB: { nama: string; judul: string; ikon: NamaIkon }[] = [
   { nama: 'akun', judul: 'Akun', ikon: 'akun' },
 ];
 
-// Di web, Netlify menempelkan label "Powered by Netlify" di pojok kanan bawah halaman.
-// Menu bawah diberi ruang kosong setinggi label itu supaya ikon dan tulisannya tidak tertutup.
-const RUANG_LABEL_WEB = 64;
-
 // Empat tab utama. Layar ujian, hasil, dan pembelian tetap di tumpukan luar agar tab tidak mengganggu.
 export default function TataLetakTab() {
   const { w } = useTema();
@@ -32,9 +28,7 @@ export default function TataLetakTab() {
         tabBarLabelStyle: { fontFamily: HURUF.teksTebal, fontSize: 12 },
         tabBarStyle: {
           backgroundColor: w.lembar, borderTopColor: w.garis, borderTopWidth: 1,
-          ...(Platform.OS === 'web'
-            ? { height: 70 + RUANG_LABEL_WEB, paddingTop: 6, paddingBottom: 12 + RUANG_LABEL_WEB }
-            : { height: 70 + tepi.bottom, paddingTop: 6, paddingBottom: Math.max(tepi.bottom, 10) }),
+          height: 70 + tepi.bottom, paddingTop: 6, paddingBottom: Platform.OS === 'web' ? 12 : Math.max(tepi.bottom, 10),
         },
         sceneStyle: { backgroundColor: w.latar },
       }}
