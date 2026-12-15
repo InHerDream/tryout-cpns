@@ -1,15 +1,13 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { SUBTES } from '@siapasn/inti';
 import { Ikon } from '@/komponen/Ikon';
-import { Kalender } from '@/komponen/Kalender';
 import { GridPaket, KartuPaket, gayaSel } from '@/komponen/KartuPaket';
 import { BatangAmbang, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { adalahBundel, api } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
-import { sisaHari, useTanggalSkd } from '@/lib/target';
+import { SKD_MULAI, SKD_SELESAI, sisaHari } from '@/lib/target';
 import { JARAK, useTema } from '@/lib/tema';
 import { tipsHariIni } from '@/lib/tips';
 import { useMuat } from '@/lib/useMuat';
@@ -110,47 +108,33 @@ export default function Beranda() {
   );
 }
 
-// Hitung mundur ke tanggal SKD pilihan peserta. Disimpan di perangkat ini saja.
+// Hitung mundur ke hari pertama SKD CPNS 2026 (2 Februari 2027), sama untuk semua peserta.
 function HitungMundur({ lebar }: { lebar: boolean }) {
   const { w } = useTema();
-  const { tanggal, siap, simpan } = useTanggalSkd();
-  const [ubah, setUbah] = useState(false);
-  const [pilihan, setPilihan] = useState<Date | null>(null);
-  const [galat, setGalat] = useState('');
-  if (!siap) return <View style={lebar ? { flex: 1 } : undefined} />;
-  const isi = !tanggal || ubah;
-  function kirim() {
-    if (!pilihan) { setGalat('Pilih tanggal SKD di kalender dulu.'); return; }
-    setGalat(''); setUbah(false); void simpan(pilihan);
-  }
-  const sisa = tanggal ? sisaHari(tanggal) : 0;
+  const sisa = sisaHari(SKD_MULAI);
+  const berjalan = sisa <= 0 && sisaHari(SKD_SELESAI) >= 0;
+  const pekan = Math.floor(sisa / 7);
   return (
-    <Kartu style={lebar ? { flex: 1 } : undefined}>
+    <Kartu aksen style={lebar ? { flex: 1 } : undefined}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: JARAK.s }}>
         <Ikon nama="kalender" warna={w.tinta} ukuran={20} />
-        <Teks tebal>Hitung mundur SKD</Teks>
+        <Teks tebal>Menuju SKD CPNS 2026</Teks>
       </View>
-      {isi ? (
+      {sisa > 0 ? (
         <>
-          <Teks redup>Kapan jadwal SKD-mu? Isi perkiraan tanggalnya untuk melihat sisa hari belajar.</Teks>
-          <Teks tebal>{pilihan ? `Tanggal SKD: ${pilihan.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}` : 'Tanggal SKD: ketuk tanggal di kalender'}</Teks>
-          <Kalender nilai={pilihan} onPilih={(d) => { setPilihan(d); setGalat(''); }} />
-          {galat ? <Teks kecil warna={w.buruk}>{galat}</Teks> : null}
-          <View style={{ flexDirection: 'row', gap: JARAK.s }}>
-            <Tombol label="Simpan" jenis={pilihan ? 'utama' : 'kedua'} onPress={kirim} style={{ flexGrow: 1 }} />
-            {tanggal && <Tombol label="Batal" jenis="teks" onPress={() => { setUbah(false); setGalat(''); }} />}
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: JARAK.s }}>
+            <Judul style={{ fontSize: 48, lineHeight: 54 }}>{sisa}</Judul>
+            <Teks redup>hari lagi</Teks>
           </View>
+          <Teks>
+            SKD dimulai <Teks tebal>Selasa, 2 Februari 2027</Teks>.
+            {pekan >= 1 ? ` Sekitar ${pekan} pekan lagi, cukup untuk ${Math.max(1, pekan * 2)} tryout bila latihan dua kali sepekan.` : ' Tinggal beberapa hari, fokus ke subtes terlemahmu.'}
+          </Teks>
         </>
       ) : (
-        <>
-          <Judul style={{ fontSize: 40, lineHeight: 46 }}>{sisa > 0 ? sisa : sisa === 0 ? 'Hari ini' : 'Selesai'}{sisa > 0 && <Teks redup> hari lagi</Teks>}</Judul>
-          <Teks redup>
-            {sisa >= 0 ? `SKD ${tanggal!.toLocaleDateString('id-ID', { dateStyle: 'long' })}.` : 'Tanggal SKD sudah lewat. Semoga hasilnya baik.'}
-            {sisa > 0 && ` Sekitar ${Math.max(1, Math.floor(sisa / 7))} pekan, cukup untuk ${Math.max(1, Math.floor(sisa / 3))} tryout bila satu tryout tiap tiga hari.`}
-          </Teks>
-          <Tombol label="Ubah tanggal" jenis="teks" onPress={() => { setPilihan(tanggal); setUbah(true); }} style={{ alignSelf: 'flex-start' }} />
-        </>
+        <Teks>{berjalan ? 'SKD sedang berlangsung (2 sampai 21 Februari 2027). Cek jadwal dan lokasi ujianmu di SSCASN. Semoga lancar!' : 'SKD CPNS 2026 sudah selesai. Semoga hasilnya baik.'}</Teks>
       )}
+      <Teks kecil redup>Jadwal SKD 2 sampai 21 Februari 2027. Tanggal ujianmu sendiri diumumkan di SSCASN.</Teks>
     </Kartu>
   );
 }
