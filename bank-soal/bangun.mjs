@@ -164,7 +164,7 @@ async function rakitPaketBaru(p) {
   const pengenalan = p === PAKET_PENGENALAN;
   return {
     id: pengenalan ? 'pengenalan' : `paket-${id}`,
-    judul: pengenalan ? 'Tryout Gratis: Pengenalan SKD' : `Tryout SKD HOTS Paket ${id}`,
+    judul: pengenalan ? 'Tryout Gratis: Pengenalan SKD' : `Tryout SKD Paket ${p}`,
     deskripsi: pengenalan
       ? 'Paket gratis dengan format SKD asli: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.'
       : '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.',

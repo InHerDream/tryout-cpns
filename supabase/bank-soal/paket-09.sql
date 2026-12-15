@@ -1,6 +1,6 @@
--- Tryout SKD HOTS Paket 09: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
+-- Tryout SKD Paket 9: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
-values ('paket-09', 'Tryout SKD HOTS Paket 09', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 9)
+values ('paket-09', 'Tryout SKD Paket 9', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 9)
 on conflict (id) do update set judul = excluded.judul, deskripsi = excluded.deskripsi, catatan = excluded.catatan,
   durasi_detik = excluded.durasi_detik, terbit = true, urutan = excluded.urutan, diubah = now();
 
