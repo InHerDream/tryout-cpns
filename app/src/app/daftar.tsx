@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { Text, View, useWindowDimensions } from 'react-native';
+import { Linking, Text, View, useWindowDimensions } from 'react-native';
 import { Atau, BingkaiAuth, IsianSandi, JudulBagian, TombolGoogle } from '@/komponen/BingkaiAuth';
 import { Isian, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { pesanGalat, supabase } from '@/lib/supabase';
@@ -130,6 +130,13 @@ export default function Daftar() {
       )}
       {!!galatUmum && <Pesan>{galatUmum}</Pesan>}
       <Tombol label="Buat akun" onPress={kirim} memuat={sibuk} />
+      <Teks kecil redup>
+        Dengan membuat akun, kamu menyetujui{' '}
+        <Text accessibilityRole="link" style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL('https://pastiasn.id/syarat')}>Syarat dan Ketentuan</Text>
+        {' '}serta{' '}
+        <Text accessibilityRole="link" style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL('https://pastiasn.id/privasi')}>Kebijakan Privasi</Text>
+        {' '}Pasti ASN.
+      </Teks>
     </BingkaiAuth>
   );
 }
