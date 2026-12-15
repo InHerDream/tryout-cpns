@@ -147,7 +147,7 @@ Situs dibangun dengan `npm run build:situs` ke folder `dist/`:
 Hosting memakai **Cloudflare Pages** paket gratis: boleh untuk situs komersial, tanpa label iklan, dan trafik
 tidak dibatasi. Tidak ada variabel yang perlu diisi: alamat dan kunci publik Supabase diambil dari profil
 `production` di `app/eas.json`. Skrip build juga menulis `dist/_redirects` (setiap halaman aplikasi diarahkan ke
-`/app/index.html`), `dist/_headers`, dan `dist/app/404.html`. `netlify.toml` masih disimpan sebagai cadangan.
+`/app/`), `dist/_headers`, dan `dist/app/404.html`. `netlify.toml` masih disimpan sebagai cadangan.
 
 ### Pindah dari Netlify ke Cloudflare Pages **[akun Anda]**
 
