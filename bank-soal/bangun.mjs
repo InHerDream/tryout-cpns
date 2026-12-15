@@ -161,15 +161,21 @@ async function rakitPaketBaru(p) {
   const tkpJadi = (tulis.tkp ?? []).map((q, i) => (q.penuh ? dariPenuh(q, `TKP-${String(i + 1).padStart(2, '0')}`) : soalTkp(q, `TKP-${String(i + 1).padStart(2, '0')}`, r)));
 
   const soal = [...twkJadi, ...tiuJadi, ...tkpJadi].map((q, i) => ({ ...q, urutan: i + 1 }));
+  const pengenalan = p === PAKET_PENGENALAN;
   return {
-    id: `paket-${id}`,
-    judul: `Tryout SKD HOTS Paket ${id}`,
-    deskripsi: '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.',
+    id: pengenalan ? 'pengenalan' : `paket-${id}`,
+    judul: pengenalan ? 'Tryout Gratis: Pengenalan SKD' : `Tryout SKD HOTS Paket ${id}`,
+    deskripsi: pengenalan
+      ? 'Paket gratis dengan format SKD asli: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.'
+      : '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.',
     catatan: 'Soal latihan buatan, bukan soal asli ujian.',
-    durasi_detik: 6000, harga: 0, urutan: p,
+    durasi_detik: 6000, harga: 0, urutan: pengenalan ? 0 : p,
     soal,
   };
 }
+
+// Paket ke-16 dirakit sebagai paket gratis 'pengenalan' (soalnya di tulis/p16.mjs).
+export const PAKET_PENGENALAN = 16;
 
 // ---------- Pemeriksaan ----------
 export function periksa(paket) {
@@ -253,7 +259,7 @@ from s join baris b on b.kode = s.kode,
 
 // ---------- Utama ----------
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const sampai = Number(process.argv[2] ?? 15);
+  const sampai = Number(process.argv[2] ?? 16);
   const keluar = new URL('../supabase/bank-soal/', import.meta.url);
   mkdirSync(keluar, { recursive: true });
   const semua = [];
