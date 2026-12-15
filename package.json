@@ -9,7 +9,8 @@
     "test": "npm run test -w @siapasn/inti && node --test prototipe/tests/*.test.js && node --test bank-soal/tes/*.test.mjs",
     "test:db": "node --test supabase/tests/*.test.mjs",
     "env:uji": "node supabase/skrip/buat-env-uji.mjs",
-    "bank-soal": "node bank-soal/bangun.mjs"
+    "bank-soal": "node bank-soal/bangun.mjs",
+    "build:situs": "node skrip/bangun-situs.mjs"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.0",

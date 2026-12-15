@@ -280,9 +280,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(new URL(`../bank-soal/hasil/${pk.id}.json`, import.meta.url), JSON.stringify(pk, null, 1));
     semua.push(pk);
   }
-  const gabung = '-- Pasti ASN: bank soal tryout. Tempel di Supabase > SQL Editor, lalu Run.\nbegin;\n' + semua.map(sqlPaket).join('\n') + 'commit;\n';
-  writeFileSync(new URL('../supabase/seed.sql', import.meta.url), semua.map(sqlPaket).join('\n'));
+  // Paket berbayar (paket-01 .. paket-15) digabung; paket gratis Pengenalan menjadi seed.sql.
+  const berbayar = semua.filter((pk) => pk.id !== 'pengenalan');
+  const gabung = '-- Pasti ASN: bank soal tryout. Tempel di Supabase > SQL Editor, lalu Run.\nbegin;\n' + berbayar.map(sqlPaket).join('\n') + 'commit;\n';
   writeFileSync(new URL('semua-paket.sql', keluar), gabung);
+  writeFileSync(new URL('../supabase/data/paket-01-15.sql', import.meta.url), '-- 15 paket SKD dari bank soal (id paket-01 .. paket-15).\n' + gabung);
+  const pengenalan = semua.find((pk) => pk.id === 'pengenalan');
+  if (pengenalan) writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sqlPaket(pengenalan));
   console.log(`${semua.length} paket, ${semua.reduce((n, p) => n + p.soal.length, 0)} soal, ${salah} masalah`);
   if (salah) process.exitCode = 1;
 }

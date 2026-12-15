@@ -22,7 +22,7 @@ Tetapkan `bundleId` final sebelum build pertama ke toko, karena tidak bisa digan
    npx supabase link --project-ref <ref-proyek>
    npx supabase db push
    ```
-3. Isi paket gratis pertama: buka **SQL Editor**, tempel isi `supabase/seed.sql`, jalankan.
+3. Isi paket gratis Pengenalan SKD (110 soal): buka **SQL Editor**, tempel isi `supabase/seed.sql`, jalankan. Bila editor menolak karena terlalu besar, jalankan `supabase/bank-soal/per-bagian/pengenalan-bagian-1.sql` lalu `pengenalan-bagian-2.sql`.
 4. **Template email kode masuk.** Di **Authentication > Emails**, ubah template *Magic Link* dan *Confirm signup*
    agar memuat `{{ .Token }}` (contoh di `supabase/templates/kode-masuk.html`). Tanpa ini, email hanya berisi
    tautan dan peserta tidak mendapat kode 6 angka.
@@ -34,6 +34,36 @@ Tetapkan `bundleId` final sebelum build pertama ke toko, karena tidak bisa digan
    where id = (select id from auth.users where email = 'email-admin@domain-anda');
    ```
 7. **Rekening transfer.** Masuk sebagai admin, buka **Panel admin > Ubah rekening**, isi bank, nomor, dan nama.
+
+## 2b. Masuk dengan Google **[akun Anda]**
+
+1. Google Cloud Console > APIs & Services > OAuth consent screen: isi nama aplikasi "Pasti ASN", email dukungan, logo, dan domain `pastiasn.id`. Terbitkan (Publish app) agar semua orang bisa masuk.
+2. Credentials > Create credentials > OAuth client ID > **Web application**.
+   - Authorized JavaScript origins: `https://pastiasn.id`
+   - Authorized redirect URIs: `https://<ref-proyek>.supabase.co/auth/v1/callback` (salin dari Supabase > Authentication > Sign In / Providers > Google).
+3. Supabase > Authentication > Sign In / Providers > **Google**: aktifkan, tempel Client ID dan Client Secret, simpan.
+4. Supabase > Authentication > URL Configuration > Redirect URLs, tambahkan:
+   `https://pastiasn.id/app/`, `https://*--pastiasn.netlify.app/app/`, dan `pastiasn://masuk-google` (untuk aplikasi Android dan iOS).
+
+Tombol "Masuk dengan Google" dan "Daftar dengan Google" sudah ada di layar masuk dan daftar. Sebelum langkah di atas selesai, tombol itu menampilkan pesan bahwa provider belum aktif.
+
+## 2c. Data formasi (halaman Cari formasi) **[akun Anda]**
+
+Data formasi disimpan di tabel `formasi` dan diisi dengan skrip:
+
+```bash
+SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service-role> \
+  node supabase/skrip/impor-formasi.mjs formasi-2026.csv --ganti-tahun
+```
+
+Kolom CSV: `tahun, jenis_pengadaan, jenis_formasi, instansi, unit_kerja, lokasi, jabatan, jenjang, jurusan, kuota, butuh_str, sumber, kode_sumber`. Beberapa jenjang atau jurusan dipisah titik koma, misalnya `S-1;D-IV`. Sumber data harus resmi (SSCASN BKN atau pengumuman instansi). Halaman bisa dibuka tanpa login di `https://pastiasn.id/app/formasi`, dan pencarian di halaman depan mengarah ke sana.
+
+**Langsung dari SSCASN.** Server BKN menolak akses otomatis, jadi datanya diambil lewat peramban Anda:
+
+1. Buka `https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285` (Seleksi CASN Nasional 2026). Daftar ID seleksi lain ada di `https://api-rekrutmen.bkn.go.id/portal/api/event`.
+2. Simpan halaman itu (Ctrl+S atau Cmd+S) sebagai `spf-nasional-2026.json`.
+3. Cek dulu tanpa menulis apa pun: `node supabase/skrip/impor-formasi.mjs spf-nasional-2026.json --uji`
+4. Impor: jalankan perintah di atas dengan berkas itu dan `--ganti-tahun`. Kolom SSCASN (nama_jabatan, instansi, lokasi_formasi, nama_pendidikan, jumlah, is_butuh_str) diubah otomatis; data gaji tidak ikut disimpan.
 
 ## 3. Midtrans **[akun Anda]** (opsional, untuk bayar online)
 
@@ -107,11 +137,19 @@ npm run start -w @siapasn/app # pindai QR dengan Expo Go di ponsel
 Expo Go cukup untuk mencoba tryout. Untuk mencoba pembelian di aplikasi, pakai development build:
 `npx eas-cli@latest build --profile development --platform android` (atau ios).
 
-## 5. Web
+## 5. Web (pastiasn.id)
 
-`npm run build:web -w @siapasn/app` menghasilkan `app/dist`, situs statis satu halaman. Unggah ke hosting statis
-(Vercel, Netlify, Cloudflare Pages) dengan aturan "semua rute ke index.html". Isi variabel `EXPO_PUBLIC_SUPABASE_URL`
-dan `EXPO_PUBLIC_SUPABASE_ANON_KEY` di pengaturan build hosting. Di web, paket dibeli lewat Midtrans atau transfer manual.
+Situs dibangun dengan `npm run build:situs` ke folder `dist/`:
+
+- `dist/` berisi halaman depan statis dari folder `web/` (tampil di https://pastiasn.id).
+- `dist/app/` berisi versi web aplikasi, termasuk panel admin (tampil di https://pastiasn.id/app).
+
+Hosting memakai Netlify paket gratis (boleh untuk situs yang menjual paket). Semua pengaturan build ada di
+`netlify.toml`, jadi tidak ada variabel yang perlu diisi: alamat dan kunci publik Supabase diambil dari profil
+`production` di `app/eas.json`. Domain diarahkan dari DNS Exabytes dengan record A `@` ke `75.2.60.5` dan
+CNAME `www` ke alamat `*.netlify.app` situs. Setelah domain aktif, isi Site URL Supabase dengan
+`https://pastiasn.id/app` dan secret `APP_URL=https://pastiasn.id/app` untuk Midtrans.
+Di web, paket dibeli lewat Midtrans atau transfer manual.
 
 ## 6. Build Android dan iOS dengan EAS **[akun Anda]**
 

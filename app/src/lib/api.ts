@@ -6,6 +6,14 @@ export interface Paket {
   harga: number; terbit: boolean; urutan: number;
   /** ID produk non-consumable di App Store Connect dan Google Play Console. Kosong = tidak dijual di aplikasi. */
   produk_toko: string | null;
+  /** Untuk bundel: ID paket yang ikut terbuka saat bundel dibeli. Kosong = paket biasa. */
+  isi: string[];
+}
+export const adalahBundel = (p: Pick<Paket, 'isi'>) => (p.isi?.length ?? 0) > 0;
+/** Selisih harga bundel dibanding membeli isinya satu per satu. */
+export function hematBundel(b: Paket, semua: Paket[]) {
+  const satuan = b.isi.reduce((n, id) => n + (semua.find((p) => p.id === id)?.harga ?? 0), 0);
+  return Math.max(0, satuan - b.harga);
 }
 export interface Percobaan {
   id: string; paket_id: string; status: 'berjalan' | 'selesai'; mulai: string; batas: string;
@@ -45,7 +53,23 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   return data as T;
 }
 
+export interface Formasi {
+  id: number; tahun: number; jenis_pengadaan: string; jenis_formasi: string; instansi: string;
+  unit_kerja: string | null; lokasi: string | null; jabatan: string; jenjang: string[]; jurusan: string[];
+  kuota: number; butuh_str: boolean; sumber: string | null; total: number;
+}
+export interface RingkasanFormasi {
+  formasi: number; kuota: number; instansi: { nama: string; kuota: number }[];
+  jenjang: Record<string, number>; jenis: string[]; diperbarui: string | null;
+}
+export interface SaringFormasi { q: string; instansi: string | null; jenjang: string | null; jenis: string | null; urut: 'kuota' | 'jabatan' }
+
 export const api = {
+  cariFormasi: (f: SaringFormasi, tahun: number, mulai = 0, batas = 24) => rpc<Formasi[]>('cari_formasi', {
+    q: f.q, p_tahun: tahun, p_instansi: f.instansi, p_jenjang: f.jenjang, p_jenis: f.jenis, p_urut: f.urut, p_batas: batas, p_mulai: mulai,
+  }),
+  ringkasanFormasi: (tahun: number) => rpc<RingkasanFormasi>('ringkasan_formasi', { p_tahun: tahun }),
+
   daftarPaket: async () => {
     const { data, error } = await supabase.from('paket').select('*').eq('terbit', true).order('urutan');
     if (error) throw error;

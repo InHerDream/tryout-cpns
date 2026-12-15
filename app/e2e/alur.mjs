@@ -12,10 +12,10 @@ const SHOT = process.env.SHOT_DIR ?? '/tmp/e2e-shot';
 mkdirSync(SHOT, { recursive: true });
 const acak = Math.random().toString(36).slice(2, 7);
 const sql = (q) => execSync(`docker exec supabase_db_tryout-cpns psql -U postgres -q -c "${q}"`);
-// Paket berbayar untuk alur pembelian di web, memakai 6 soal pertama paket-01.
+// Paket berbayar untuk alur pembelian di web, memakai 6 soal pertama paket pengenalan.
 sql(`insert into paket (id, judul, harga, terbit, urutan) values ('paket-uji-bayar', 'Paket Uji Berbayar', 49000, true, 2) on conflict (id) do nothing`);
-sql(`insert into soal (paket_id, kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan) select 'paket-uji-bayar', kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan from soal where paket_id = 'paket-01' and urutan <= 6 on conflict do nothing`);
-sql(`insert into opsi (soal_id, huruf, teks, gambar, skor, jebakan, alasan) select b.id, o.huruf, o.teks, o.gambar, o.skor, o.jebakan, o.alasan from opsi o join soal a on a.id = o.soal_id and a.paket_id = 'paket-01' join soal b on b.paket_id = 'paket-uji-bayar' and b.kode = a.kode on conflict do nothing`);
+sql(`insert into soal (paket_id, kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan) select 'paket-uji-bayar', kode, urutan, subtes, aspek, subaspek, dilema, teks, deskripsi, gambar, target_detik, kunci, pembahasan from soal where paket_id = 'pengenalan' and urutan <= 6 on conflict do nothing`);
+sql(`insert into opsi (soal_id, huruf, teks, gambar, skor, jebakan, alasan) select b.id, o.huruf, o.teks, o.gambar, o.skor, o.jebakan, o.alasan from opsi o join soal a on a.id = o.soal_id and a.paket_id = 'pengenalan' join soal b on b.paket_id = 'paket-uji-bayar' and b.kode = a.kode on conflict do nothing`);
 const galat = [];
 const langkah = [];
 const catat = (t) => { langkah.push(t); console.log('✓', t); };
@@ -34,13 +34,18 @@ async function kodeDari(email) {
   throw new Error('Kode OTP tidak ditemukan di Mailpit');
 }
 
+// Akun baru dibuat lewat layar Daftar (email + password), lalu langsung masuk.
+const SANDI_AWAL = 'sandi-awal-123';
 async function masuk(page, email) {
   await page.goto(APP);
-  await page.getByLabel('Email').fill(email);
-  await page.getByRole('button', { name: 'Kirim kode masuk' }).click();
-  await page.getByText(`Kode sudah dikirim ke ${email}`).waitFor();
-  await page.getByLabel('Kode dari email').fill(await kodeDari(email));
-  await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+  await page.getByRole('link', { name: 'Daftar di sini' }).click();
+  await page.getByLabel('Nama lengkap').fill('Peserta Uji');
+  await page.getByLabel('Nomor HP (WA aktif)').fill('081234567890');
+  await page.getByRole('button', { name: 'Perempuan' }).click();
+  await page.getByLabel('Email', { exact: true }).fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(SANDI_AWAL);
+  await page.getByLabel('Konfirmasi password').fill(SANDI_AWAL);
+  await page.getByRole('button', { name: 'Buat akun' }).click();
   await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
 }
 
@@ -61,7 +66,7 @@ catat('Login OTP lewat email berhasil');
 await cekLebar(page, 'beranda');
 await page.screenshot({ path: `${SHOT}/01-beranda.png` });
 
-await page.getByRole('link', { name: /Tryout SKD HOTS Paket 01/ }).click();
+await page.getByRole('link', { name: /Tryout Gratis: Pengenalan SKD/ }).click();
 await page.getByRole('button', { name: 'Mulai tryout' }).click();
 await page.getByRole('timer').waitFor();
 catat('Tryout dimulai, timer server tampil');
@@ -70,22 +75,22 @@ if ((await radio.count()) !== 5) galat.push('opsi soal bukan 5');
 await radio.nth(1).click();
 await page.getByRole('checkbox', { name: /ragu/i }).click();
 await page.screenshot({ path: `${SHOT}/02-ujian.png` });
-for (let i = 0; i < 25; i++) {
+for (let i = 0; i < 109; i++) {
   await page.getByRole('radio').nth(i % 5).click();
   await page.getByRole('button', { name: 'Berikutnya' }).click();
 }
-catat('Menjawab 26 soal dan berpindah soal');
+catat('Menjawab 110 soal dan berpindah soal');
 await page.getByRole('button', { name: 'Buka daftar nomor soal' }).click();
-await page.getByRole('button', { name: /Soal 17,/ }).click();
+await page.getByRole('button', { name: /Soal 56,/ }).click();
 const svg = await page.locator('svg').count();
-if (svg < 5) galat.push(`soal figural 17 hanya ${svg} svg`);
+if (svg < 5) galat.push(`soal figural 56 hanya ${svg} svg`);
 await page.getByRole('button', { name: 'Baca deskripsi gambar' }).click();
 await page.screenshot({ path: `${SHOT}/03-figural.png` });
 catat(`Daftar nomor soal berfungsi, soal figural bergambar (${svg} svg)`);
 await cekLebar(page, 'ujian');
 await page.reload();
 await page.getByRole('timer').waitFor();
-const terisi = await page.getByText(/26\/26 dijawab|25\/26 dijawab/).count();
+const terisi = await page.getByText(/110\/110 dijawab|109\/110 dijawab/).count();
 if (!terisi) galat.push('jawaban tidak pulih setelah muat ulang');
 catat('Muat ulang: jawaban dan timer pulih dari server');
 await page.getByRole('button', { name: 'Selesai' }).first().click();
@@ -152,7 +157,7 @@ await pa.getByRole('button', { name: 'Setujui dan buka paket' }).first().click()
 await pa.getByText('Pembayaran disetujui').waitFor();
 await pa.screenshot({ path: `${SHOT}/07-admin.png` });
 catat('Admin melihat bukti dan menyetujui pembayaran');
-await pa.goto(`${APP}/admin/paket/paket-01`);
+await pa.goto(`${APP}/admin/paket/pengenalan`);
 await pa.getByText('Impor soal dari JSON').waitFor();
 await pa.getByRole('button', { name: 'Ubah soal 1', exact: true }).click();
 await pa.getByLabel('Kunci jawaban').waitFor();
@@ -186,6 +191,7 @@ else catat('Peserta tidak bisa membuka panel admin');
 
 // Tema gelap dan desktop
 const ctxG = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+await ctxG.addInitScript(() => localStorage.setItem('pasti-asn:tema', 'gelap'));
 const pg = await ctxG.newPage();
 await masuk(pg, `gelap-${acak}@contoh.test`);
 await pg.screenshot({ path: `${SHOT}/08-gelap-desktop.png` });
@@ -200,9 +206,8 @@ await page.getByRole('button', { name: 'Simpan password' }).click();
 await page.getByText(/Password tersimpan/).waitFor();
 catat('Peserta membuat password di menu Akun');
 await page.getByRole('button', { name: 'Keluar' }).click();
-await page.getByRole('button', { name: 'Kirim kode masuk' }).waitFor();
+await page.getByRole('heading', { name: 'Masuk ke akunmu' }).waitFor();
 catat('Keluar kembali ke layar masuk');
-await page.getByRole('button', { name: 'Masuk dengan password' }).click();
 await page.getByLabel('Email', { exact: true }).fill(peserta);
 await page.getByLabel('Password', { exact: true }).fill('salah-sekali');
 await page.getByRole('button', { name: 'Masuk', exact: true }).click();
@@ -211,6 +216,18 @@ await page.getByLabel('Password', { exact: true }).fill('rahasia-uji-123');
 await page.getByRole('button', { name: 'Masuk', exact: true }).click();
 await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
 catat('Masuk kembali dengan password tanpa kode email; password salah ditolak');
+
+// Lupa password: masuk dengan kode email
+await page.goto(`${APP}/akun`);
+await page.getByRole('button', { name: 'Keluar' }).click();
+await page.getByRole('button', { name: 'Lupa password?' }).click();
+await page.getByLabel('Email').fill(peserta);
+await page.getByRole('button', { name: 'Kirim kode masuk' }).click();
+await page.getByText(`Kode sudah dikirim ke ${peserta}`).waitFor();
+await page.getByLabel('Kode dari email').fill(await kodeDari(peserta));
+await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
+catat('Lupa password: masuk dengan kode email berhasil');
 
 await browser.close();
 console.log(galat.length ? `\nGALAT:\n${galat.join('\n')}` : '\nTanpa galat konsol, tanpa luapan horizontal.');

@@ -6,7 +6,6 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { JudulMerek } from '@/komponen/Kepala';
 import { Layar, Memuat, Pesan } from '@/komponen/ui';
 import { PenyediaSesi, useSesi } from '@/lib/sesi';
 import { SUPABASE_SIAP } from '@/lib/supabase';
@@ -44,17 +43,18 @@ function Navigasi() {
           headerBackTitle: 'Kembali',
         }}
       >
+        <Stack.Screen name="formasi" options={{ title: 'Cari formasi' }} />
         <Stack.Protected guard={!masuk}>
-          <Stack.Screen name="masuk" options={{ headerTitle: () => <JudulMerek /> }} />
+          <Stack.Screen name="masuk" options={{ headerShown: false, title: 'Masuk' }} />
+          <Stack.Screen name="daftar" options={{ headerShown: false, title: 'Daftar' }} />
         </Stack.Protected>
         <Stack.Protected guard={masuk}>
-          <Stack.Screen name="index" options={{ headerTitle: () => <JudulMerek /> }} />
+          <Stack.Screen name="(tab)" options={{ headerShown: false, title: 'Beranda' }} />
           <Stack.Screen name="paket/[id]" options={{ title: 'Paket' }} />
           <Stack.Screen name="beli/[id]" options={{ title: 'Beli paket' }} />
           <Stack.Screen name="ujian/[pid]" options={{ title: 'Tryout', headerBackVisible: false, headerLeft: () => null, gestureEnabled: false }} />
           <Stack.Screen name="hasil/[pid]" options={{ title: 'Hasil tryout' }} />
           <Stack.Screen name="riwayat" options={{ title: 'Riwayat' }} />
-          <Stack.Screen name="akun" options={{ title: 'Akun' }} />
           <Stack.Protected guard={profil?.peran === 'admin'}>
             <Stack.Screen name="admin" options={{ headerShown: false }} />
           </Stack.Protected>
