@@ -1,35 +1,9 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useState } from 'react';
+// Jadwal SKD CPNS 2026 (Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026): 2 sampai 21 Februari 2027.
+export const SKD_MULAI = new Date(2027, 1, 2);
+export const SKD_SELESAI = new Date(2027, 1, 21);
 
-// Tanggal SKD pilihan peserta, disimpan di perangkat saja (tidak dikirim ke server).
-const KUNCI = 'pasti-asn:tanggal-skd';
-
-/** Mengubah "17-08-2027" atau "17/08/2027" menjadi tanggal; null bila tidak valid. */
-export function bacaTanggal(teks: string): Date | null {
-  const m = teks.trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
-  if (!m) return null;
-  const [h, b, t] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const d = new Date(t, b - 1, h);
-  return d.getFullYear() === t && d.getMonth() === b - 1 && d.getDate() === h ? d : null;
-}
-
+/** Selisih hari kalender dari hari ini ke `tanggal` (0 = hari ini). */
 export function sisaHari(tanggal: Date, kini = new Date()) {
   const awal = new Date(kini.getFullYear(), kini.getMonth(), kini.getDate());
   return Math.round((tanggal.getTime() - awal.getTime()) / 86400000);
-}
-
-export function useTanggalSkd() {
-  const [tanggal, setTanggal] = useState<Date | null>(null);
-  const [siap, setSiap] = useState(false);
-  useEffect(() => {
-    AsyncStorage.getItem(KUNCI)
-      .then((v) => { if (v) { const d = new Date(v); if (!Number.isNaN(d.getTime())) setTanggal(d); } })
-      .catch(() => {})
-      .finally(() => setSiap(true));
-  }, []);
-  const simpan = useCallback(async (d: Date | null) => {
-    setTanggal(d);
-    try { if (d) await AsyncStorage.setItem(KUNCI, d.toISOString()); else await AsyncStorage.removeItem(KUNCI); } catch { /* tetap dipakai di sesi ini */ }
-  }, []);
-  return { tanggal, siap, simpan };
 }
