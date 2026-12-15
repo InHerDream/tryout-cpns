@@ -216,6 +216,57 @@ details p{padding:0 1.2rem 1.1rem}
 footer{padding:2.5rem 0 3rem;font-size:.92rem;color:var(--redup);display:grid;gap:.8rem}
 footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
 
+/* seleksi CPNS 2026 */
+.status-daftar{display:inline-flex;align-items:center;gap:.55rem;font:700 .95rem var(--teks);padding:.45rem .85rem;border-radius:6px;background:var(--emas);color:var(--di-emas);justify-self:start}
+.status-daftar::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--di-emas)}
+.status-daftar.tutup{background:var(--bidang);color:var(--tinta)}
+.status-daftar.tutup::before{background:var(--redup)}
+.seleksi-atas{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin-bottom:1rem}
+.panel{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.4rem;display:grid;gap:1rem;align-content:start}
+.panel.tegas{border:2px solid var(--tinta)}
+.panel-judul{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.panel-judul small{color:var(--redup);font-size:.85rem}
+.pecah{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.pecah div{display:grid;gap:.1rem;padding-top:.6rem;border-top:2px solid var(--tinta)}
+.pecah b{font:800 clamp(1.3rem,2.6vw,1.75rem)/1.1 var(--judul)}
+.pecah span{font-size:.88rem;color:var(--redup);line-height:1.35}
+.peringkat{display:grid;gap:.75rem;list-style:none;padding:0;margin:0}
+.peringkat li{display:grid;gap:.3rem}
+.peringkat .atas{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
+.peringkat .atas b{font-family:var(--judul)}
+.peringkat .rel{height:10px;border-radius:5px;background:var(--bidang);overflow:hidden}
+.peringkat .rel i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--tinta)}
+.lini{list-style:none;padding:0;margin:0;display:grid}
+.lini li{display:grid;grid-template-columns:1.25rem 1fr;gap:.75rem;position:relative;padding-bottom:.85rem}
+.lini li:last-child{padding-bottom:0}
+.lini li::before{content:"";width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--garis);background:var(--putih);margin-top:.3rem;justify-self:center;z-index:1}
+.lini li::after{content:"";position:absolute;left:calc(.625rem - 1px);top:1.1rem;bottom:-.3rem;width:2px;background:var(--garis)}
+.lini li:last-child::after{display:none}
+.lini li.selesai::before{background:var(--ok);border-color:var(--ok)}
+.lini li.kini::before{background:var(--emas);border-color:var(--emas);box-shadow:0 0 0 4px color-mix(in srgb,var(--emas) 30%,transparent)}
+.lini .tahap{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.lini .tahap b{font:700 1rem var(--judul)}
+.lini .tahap span{font-size:.9rem;color:var(--redup)}
+.lini li.kini .tahap b::after{content:"Sekarang";font:700 .72rem var(--teks);letter-spacing:.04em;text-transform:uppercase;margin-left:.5rem;padding:.1rem .4rem;border-radius:4px;background:var(--emas);color:var(--di-emas);vertical-align:middle}
+.lini li.selesai .tahap span{text-decoration:line-through}
+.instansi{display:grid;gap:1.25rem}
+.instansi h3{font-size:1rem;display:flex;align-items:center;gap:.6rem}
+.instansi h3 span{font:600 .85rem var(--teks);color:var(--redup)}
+.ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+.ubin li{background:var(--putih);border:1.5px solid var(--garis);border-radius:6px;padding:.6rem .75rem;display:grid;gap:.1rem;align-content:start}
+.ubin b{font:800 .98rem var(--judul)}
+.ubin small{font-size:.8rem;line-height:1.3;color:var(--redup)}
+.ubin li.besar{border-color:var(--tinta)}
+.ubin b em{font:700 .75rem var(--teks);font-style:normal;white-space:nowrap;margin-left:.2rem;padding:.05rem .35rem;border-radius:4px;background:var(--emas);color:var(--di-emas);vertical-align:middle}
+.rujukan{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.rujukan a,.rujukan div{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.2rem;display:grid;gap:.4rem;align-content:start;text-decoration:none}
+.rujukan a:hover{border-color:var(--tinta)}
+.rujukan .label{font-size:.72rem}
+.rujukan h3{font-size:1.05rem}
+.rujukan p{font-size:.92rem}
+.rujukan .tuju{font:700 .88rem var(--teks);color:var(--baja);margin-top:.2rem}
+@media (max-width:900px){.seleksi-atas{grid-template-columns:1fr}.rujukan{grid-template-columns:1fr}}
+@media (max-width:520px){.pecah{grid-template-columns:1fr}.ubin{grid-template-columns:1fr 1fr}}
 /* tema gelap hanya bila dipilih peserta; bawaan terang */
 html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--putih:#132238;--lembut:#0c1522;--ok:#5fcf8f;--buruk:#ff8a73}
 html[data-tema=gelap] .vonis,html[data-tema=gelap] .opsi .pilih .huruf,html[data-tema=gelap] .opsi .benar .huruf,html[data-tema=gelap] .benar .skor{color:#0f1a29}
@@ -233,6 +284,7 @@ html[data-tema=gelap] .angka{background:var(--putih)}
   <div class="bungkus kepala">
     <a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="40" height="40">Pasti ASN</a>
     <nav aria-label="Navigasi utama">
+      <a href="#cpns-2026">CPNS 2026</a>
       <a href="#fitur">Fitur</a>
       <a href="#contoh">Contoh pembahasan</a>
       <a href="#cek-skor">Cek passing grade</a>
@@ -275,6 +327,109 @@ html[data-tema=gelap] .angka{background:var(--putih)}
     <div role="listitem"><b>5</b><span>pilihan, semuanya dibahas</span></div>
   </div>
 </div>
+
+<section class="bagian" id="cpns-2026" aria-labelledby="judul-2026">
+  <div class="bungkus">
+    <div class="kepala-bagian">
+      <span class="label">Seleksi CPNS 2026</span>
+      <h2 id="judul-2026"><span class="stabilo">154.052 formasi</span> dibuka di 24 instansi pusat</h2>
+      <p class="redup">Formasi tahun ini difokuskan pada program prioritas: kehutanan, kesehatan, pendidikan, statistik, penegakan hukum, dan ketahanan pangan. Semua pelamar tetap harus lolos SKD lebih dulu, dengan ambang batas yang sama di semua instansi.</p>
+      <p class="status-daftar" id="status-daftar">Pendaftaran di SSCASN dibuka sampai 21 Desember 2026</p>
+    </div>
+
+    <div class="seleksi-atas">
+      <div class="panel tegas">
+        <div class="panel-judul"><h3>Pembagian formasi</h3><small>Surat Kepala BKN 7758/2026</small></div>
+        <div class="pecah">
+          <div><b>118.208</b><span>program hasil terbaik cepat dan prioritas Presiden</span></div>
+          <div><b>35.844</b><span>sektor prioritas nasional lainnya</span></div>
+          <div><b>15 + 9</b><span>kementerian dan lembaga pembuka formasi</span></div>
+        </div>
+        <div class="panel-judul" style="margin-top:.5rem"><h3>Formasi terbanyak</h3><small>dari pengumuman tiap instansi</small></div>
+        <ol class="peringkat" aria-label="Lima instansi dengan formasi terbanyak">
+          <li><div class="atas"><span>Kementerian Kehutanan</span><b>70.000</b></div><div class="rel" aria-hidden="true"><i style="width:100%"></i></div></li>
+          <li><div class="atas"><span>Kementerian Kesehatan</span><b>12.612</b></div><div class="rel" aria-hidden="true"><i style="width:18.02%"></i></div></li>
+          <li><div class="atas"><span>Kementerian Imigrasi dan Pemasyarakatan</span><b>10.629</b></div><div class="rel" aria-hidden="true"><i style="width:15.18%"></i></div></li>
+          <li><div class="atas"><span>Badan Pusat Statistik</span><b>7.285</b></div><div class="rel" aria-hidden="true"><i style="width:10.41%"></i></div></li>
+          <li><div class="atas"><span>Kementerian Agama (dosen PTKN)</span><b>5.840</b></div><div class="rel" aria-hidden="true"><i style="width:8.34%"></i></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <div class="panel-judul"><h3>Lini masa seleksi</h3><small>jadwal resmi BKN</small></div>
+        <ol class="lini" id="lini">
+          <li data-mulai="2026-11-27" data-selesai="2026-12-21"><div class="tahap"><b>Pendaftaran</b><span>27 Nov – 21 Des 2026</span></div></li>
+          <li data-mulai="2026-11-27" data-selesai="2027-01-04"><div class="tahap"><b>Seleksi administrasi</b><span>sampai 4 Jan 2027</span></div></li>
+          <li data-mulai="2027-01-05" data-selesai="2027-01-16"><div class="tahap"><b>Hasil administrasi dan sanggah</b><span>5 – 16 Jan 2027</span></div></li>
+          <li data-mulai="2027-01-17" data-selesai="2027-02-21"><div class="tahap"><b>SKD (TWK, TIU, TKP)</b><span>2 – 21 Feb 2027</span></div></li>
+          <li data-mulai="2027-02-22" data-selesai="2027-03-07"><div class="tahap"><b>Pengumuman hasil SKD</b><span>1 – 7 Mar 2027</span></div></li>
+          <li data-mulai="2027-03-08" data-selesai="2027-04-12"><div class="tahap"><b>SKB</b><span>30 Mar – 12 Apr 2027</span></div></li>
+          <li data-mulai="2027-04-13" data-selesai="2027-05-02"><div class="tahap"><b>Pengumuman akhir</b><span>15 – 20 Apr 2027</span></div></li>
+        </ol>
+        <p class="diagnosis" id="sisa-skd"><b>SKD mulai 2 Februari 2027.</b> Waktu latihanmu tinggal beberapa minggu, jadi mulai dari subtes terlemah.</p>
+        <a class="tombol utama" href="/app/">Mulai latihan SKD gratis</a>
+      </div>
+    </div>
+
+    <div class="panel instansi">
+      <div class="panel-judul"><h3>24 instansi yang membuka formasi</h3><small>angka hanya untuk lima formasi terbanyak</small></div>
+      <div>
+        <h3 style="margin-bottom:.6rem">Kementerian <span>15 instansi</span></h3>
+        <ul class="ubin">
+          <li class="besar"><b>Kemenhut <em>70.000 formasi</em></b><small>Kehutanan</small></li>
+          <li class="besar"><b>Kemenkes <em>12.612 formasi</em></b><small>Kesehatan</small></li>
+          <li class="besar"><b>Kemenimipas <em>10.629 formasi</em></b><small>Imigrasi dan Pemasyarakatan</small></li>
+          <li class="besar"><b>Kemenag <em>5.840 formasi</em></b><small>Agama</small></li>
+          <li><b>Kemendiktisaintek</b><small>Pendidikan Tinggi, Sains, dan Teknologi</small></li>
+          <li><b>Kemendikdasmen</b><small>Pendidikan Dasar dan Menengah</small></li>
+          <li><b>Kemenkeu</b><small>Keuangan</small></li>
+          <li><b>Kementan</b><small>Pertanian</small></li>
+          <li><b>KKP</b><small>Kelautan dan Perikanan</small></li>
+          <li><b>Kemenkum</b><small>Hukum</small></li>
+          <li><b>KemenHAM</b><small>Hak Asasi Manusia</small></li>
+          <li><b>Kemenkop</b><small>Koperasi</small></li>
+          <li><b>Kemenpora</b><small>Pemuda dan Olahraga</small></li>
+          <li><b>Kemendukbangga</b><small>Kependudukan dan Pembangunan Keluarga</small></li>
+          <li><b>Kemlu</b><small>Luar Negeri</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.6rem">Lembaga <span>9 instansi</span></h3>
+        <ul class="ubin">
+          <li class="besar"><b>BPS <em>7.285 formasi</em></b><small>Badan Pusat Statistik</small></li>
+          <li><b>BGN</b><small>Badan Gizi Nasional</small></li>
+          <li><b>BPKP</b><small>Badan Pengawasan Keuangan dan Pembangunan</small></li>
+          <li><b>BPK</b><small>Badan Pemeriksa Keuangan</small></li>
+          <li><b>Kejaksaan Agung</b><small>Kejaksaan Republik Indonesia</small></li>
+          <li><b>Mahkamah Agung</b><small>Mahkamah Agung RI</small></li>
+          <li><b>Polri</b><small>Kepolisian Negara RI</small></li>
+          <li><b>BIN</b><small>Badan Intelijen Negara</small></li>
+          <li><b>BSSN</b><small>Badan Siber dan Sandi Negara</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rujukan">
+      <a href="https://sscasn.bkn.go.id" rel="noopener" target="_blank">
+        <span class="label">Pendaftaran dan formasi</span>
+        <h3>SSCASN BKN</h3>
+        <p class="redup">Satu-satunya tempat mendaftar. Cari formasi per jabatan, jurusan, dan lokasi penempatan di sini.</p>
+        <span class="tuju">sscasn.bkn.go.id ↗</span>
+      </a>
+      <a href="https://jdih.menpan.go.id/" rel="noopener" target="_blank">
+        <span class="label">Mekanisme dan ambang batas</span>
+        <h3>KepmenPANRB 674/2026</h3>
+        <p class="redup">Dasar 110 soal dalam 100 menit dan ambang batas TWK 65, TIU 80, TKP 166 untuk formasi umum.</p>
+        <span class="tuju">jdih.menpan.go.id ↗</span>
+      </a>
+      <div>
+        <span class="label">Jadwal seleksi</span>
+        <h3>Surat Kepala BKN 7758/2026</h3>
+        <p class="redup">Surat Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 berisi daftar 24 instansi dan jadwal di atas.</p>
+      </div>
+    </div>
+    <p class="catatan">Data per 15 Desember 2026, dihimpun dari SSCASN BKN, KemenPANRB, dan pengumuman tiap instansi sebagaimana diberitakan CNBC Indonesia dan detikcom. Jadwal bisa berubah, jadi selalu cek ulang di SSCASN. Pasti ASN bukan bagian dari BKN atau instansi pemerintah.</p>
+  </div>
+</section>
 
 <section class="bagian" id="fitur">
   <div class="bungkus">
@@ -331,7 +486,7 @@ html[data-tema=gelap] .angka{background:var(--putih)}
       <h2>Tiga langkah, tanpa ribet</h2>
     </div>
     <ol class="langkah">
-      <li><h3>Masuk dengan email</h3><p class="redup">Tidak perlu password. Kode masuk dikirim ke emailmu, dan akunnya sama di HP maupun laptop.</p></li>
+      <li><h3>Buat akun dengan email</h3><p class="redup">Daftar dengan nama, email, dan password. Akunnya sama di HP maupun laptop.</p></li>
       <li><h3>Kerjakan paket gratis</h3><p class="redup">Tryout pengenalan 26 soal dalam 30 menit untuk merasakan tingkat soal dan cara penilaiannya.</p></li>
       <li><h3>Kejar subtes terlemah</h3><p class="redup">Baca pembahasan, ikuti rencana latihan, lalu lanjut ke paket lengkap 110 soal.</p></li>
     </ol>
@@ -594,6 +749,26 @@ html[data-tema=gelap] .angka{background:var(--putih)}
   }
   hitung();
   document.getElementById("tahun").textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  // Status pendaftaran dan lini masa CPNS 2026 dihitung dari tanggal hari ini (WIB).
+  var HARI=864e5,kini=new Date();
+  function tgl(s,akhir){return new Date(s+(akhir?'T23:59:59':'T00:00:00')+'+07:00');}
+  var tutup=tgl('2026-12-21',true),st=document.getElementById('status-daftar');
+  if(kini>tutup){st.textContent='Pendaftaran CPNS 2026 sudah ditutup 21 Desember 2026';st.classList.add('tutup');}
+  else{var n=Math.ceil((tutup-kini)/HARI);st.textContent=n<=1?'Pendaftaran di SSCASN ditutup hari ini, 21 Desember 2026':'Pendaftaran di SSCASN ditutup 21 Desember 2026, tinggal '+n+' hari';}
+  var kiniDitandai=false;
+  [].forEach.call(document.querySelectorAll('#lini li'),function(li){
+    var a=tgl(li.dataset.mulai),b=tgl(li.dataset.selesai,true);
+    if(kini>b)li.classList.add('selesai');
+    else if(kini>=a&&!kiniDitandai){li.classList.add('kini');kiniDitandai=true;}
+  });
+  var skd=tgl('2027-02-02'),sisa=document.getElementById('sisa-skd');
+  if(kini<skd){var h=Math.ceil((skd-kini)/HARI),m=Math.floor(h/7);
+    sisa.innerHTML='<b>SKD mulai 2 Februari 2027, '+(h>13?'sekitar '+m+' minggu':h+' hari')+' lagi.</b> Cukup untuk '+Math.max(1,Math.floor(h/7)*2)+' tryout kalau kamu latihan dua kali seminggu. Mulai dari subtes terlemah.';}
+  else sisa.innerHTML='<b>Jadwal SKD 2–21 Februari 2027.</b> Cek jadwal dan lokasi ujianmu di SSCASN.';
 })();
 </script>
 </body>
