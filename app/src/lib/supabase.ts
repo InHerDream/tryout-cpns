@@ -35,6 +35,7 @@ export function pesanGalat(e: unknown): string {
   if (/Failed to fetch|Network request failed|fetch failed|Aborted|AbortError/i.test(m)) return 'Tidak ada koneksi ke server. Periksa internet Anda lalu coba lagi.';
   if (/JWT|session/i.test(m)) return 'Sesi Anda berakhir. Silakan masuk kembali.';
   if (/Token has expired or is invalid/i.test(m)) return 'Kode salah atau sudah kedaluwarsa. Minta kode baru.';
+  if (/provider is not enabled|Unsupported provider/i.test(m)) return 'Masuk dengan Google belum aktif. Untuk sementara, masuk atau daftar dengan email.';
   if (/rate limit|too many/i.test(m)) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
   if (/Error sending .*email/i.test(m)) return 'Email kode masuk gagal terkirim dari server kami. Coba lagi beberapa menit lagi, atau masuk dengan password jika sudah membuatnya.';
   return m || 'Terjadi kesalahan. Coba lagi.';
