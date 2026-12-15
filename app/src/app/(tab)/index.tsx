@@ -3,12 +3,13 @@ import { useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { SUBTES } from '@siapasn/inti';
 import { Ikon } from '@/komponen/Ikon';
+import { Kalender } from '@/komponen/Kalender';
 import { GridPaket, KartuPaket, gayaSel } from '@/komponen/KartuPaket';
-import { BatangAmbang, Isian, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
+import { BatangAmbang, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { adalahBundel, api } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
-import { bacaTanggal, sisaHari, useTanggalSkd } from '@/lib/target';
+import { sisaHari, useTanggalSkd } from '@/lib/target';
 import { JARAK, useTema } from '@/lib/tema';
 import { tipsHariIni } from '@/lib/tips';
 import { useMuat } from '@/lib/useMuat';
@@ -114,15 +115,13 @@ function HitungMundur({ lebar }: { lebar: boolean }) {
   const { w } = useTema();
   const { tanggal, siap, simpan } = useTanggalSkd();
   const [ubah, setUbah] = useState(false);
-  const [teks, setTeks] = useState('');
+  const [pilihan, setPilihan] = useState<Date | null>(null);
   const [galat, setGalat] = useState('');
   if (!siap) return <View style={lebar ? { flex: 1 } : undefined} />;
   const isi = !tanggal || ubah;
   function kirim() {
-    const d = bacaTanggal(teks);
-    if (!d) { setGalat('Tulis tanggal seperti 17-08-2027.'); return; }
-    if (sisaHari(d) < 0) { setGalat('Tanggal sudah lewat.'); return; }
-    setGalat(''); setUbah(false); void simpan(d);
+    if (!pilihan) { setGalat('Pilih tanggal SKD di kalender dulu.'); return; }
+    setGalat(''); setUbah(false); void simpan(pilihan);
   }
   const sisa = tanggal ? sisaHari(tanggal) : 0;
   return (
@@ -134,9 +133,11 @@ function HitungMundur({ lebar }: { lebar: boolean }) {
       {isi ? (
         <>
           <Teks redup>Kapan jadwal SKD-mu? Isi perkiraan tanggalnya untuk melihat sisa hari belajar.</Teks>
-          <Isian label="Tanggal SKD" value={teks} onChangeText={setTeks} placeholder="17-08-2027" inputMode="numeric" galat={galat} onSubmitEditing={kirim} />
+          <Teks tebal>{pilihan ? `Tanggal SKD: ${pilihan.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}` : 'Tanggal SKD: ketuk tanggal di kalender'}</Teks>
+          <Kalender nilai={pilihan} onPilih={(d) => { setPilihan(d); setGalat(''); }} />
+          {galat ? <Teks kecil warna={w.buruk}>{galat}</Teks> : null}
           <View style={{ flexDirection: 'row', gap: JARAK.s }}>
-            <Tombol label="Simpan" jenis="kedua" onPress={kirim} style={{ flexGrow: 1 }} />
+            <Tombol label="Simpan" jenis={pilihan ? 'utama' : 'kedua'} onPress={kirim} style={{ flexGrow: 1 }} />
             {tanggal && <Tombol label="Batal" jenis="teks" onPress={() => { setUbah(false); setGalat(''); }} />}
           </View>
         </>
@@ -147,7 +148,7 @@ function HitungMundur({ lebar }: { lebar: boolean }) {
             {sisa >= 0 ? `SKD ${tanggal!.toLocaleDateString('id-ID', { dateStyle: 'long' })}.` : 'Tanggal SKD sudah lewat. Semoga hasilnya baik.'}
             {sisa > 0 && ` Sekitar ${Math.max(1, Math.floor(sisa / 7))} pekan, cukup untuk ${Math.max(1, Math.floor(sisa / 3))} tryout bila satu tryout tiap tiga hari.`}
           </Teks>
-          <Tombol label="Ubah tanggal" jenis="teks" onPress={() => { setTeks(''); setUbah(true); }} style={{ alignSelf: 'flex-start' }} />
+          <Tombol label="Ubah tanggal" jenis="teks" onPress={() => { setPilihan(tanggal); setUbah(true); }} style={{ alignSelf: 'flex-start' }} />
         </>
       )}
     </Kartu>
