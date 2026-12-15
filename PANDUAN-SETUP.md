@@ -58,6 +58,13 @@ SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service-role> 
 
 Kolom CSV: `tahun, jenis_pengadaan, jenis_formasi, instansi, unit_kerja, lokasi, jabatan, jenjang, jurusan, kuota, butuh_str, sumber, kode_sumber`. Beberapa jenjang atau jurusan dipisah titik koma, misalnya `S-1;D-IV`. Sumber data harus resmi (SSCASN BKN atau pengumuman instansi). Halaman bisa dibuka tanpa login di `https://pastiasn.id/app/formasi`, dan pencarian di halaman depan mengarah ke sana.
 
+**Langsung dari SSCASN.** Server BKN menolak akses otomatis, jadi datanya diambil lewat peramban Anda:
+
+1. Buka `https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285` (Seleksi CASN Nasional 2026). Daftar ID seleksi lain ada di `https://api-rekrutmen.bkn.go.id/portal/api/event`.
+2. Simpan halaman itu (Ctrl+S atau Cmd+S) sebagai `spf-nasional-2026.json`.
+3. Cek dulu tanpa menulis apa pun: `node supabase/skrip/impor-formasi.mjs spf-nasional-2026.json --uji`
+4. Impor: jalankan perintah di atas dengan berkas itu dan `--ganti-tahun`. Kolom SSCASN (nama_jabatan, instansi, lokasi_formasi, nama_pendidikan, jumlah, is_butuh_str) diubah otomatis; data gaji tidak ikut disimpan.
+
 ## 3. Midtrans **[akun Anda]** (opsional, untuk bayar online)
 
 1. Daftar di midtrans.com, mulai dari mode Sandbox. Ambil **Server Key** di Settings > Access Keys.
