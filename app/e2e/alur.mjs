@@ -75,22 +75,22 @@ if ((await radio.count()) !== 5) galat.push('opsi soal bukan 5');
 await radio.nth(1).click();
 await page.getByRole('checkbox', { name: /ragu/i }).click();
 await page.screenshot({ path: `${SHOT}/02-ujian.png` });
-for (let i = 0; i < 25; i++) {
+for (let i = 0; i < 109; i++) {
   await page.getByRole('radio').nth(i % 5).click();
   await page.getByRole('button', { name: 'Berikutnya' }).click();
 }
-catat('Menjawab 26 soal dan berpindah soal');
+catat('Menjawab 110 soal dan berpindah soal');
 await page.getByRole('button', { name: 'Buka daftar nomor soal' }).click();
-await page.getByRole('button', { name: /Soal 17,/ }).click();
+await page.getByRole('button', { name: /Soal 56,/ }).click();
 const svg = await page.locator('svg').count();
-if (svg < 5) galat.push(`soal figural 17 hanya ${svg} svg`);
+if (svg < 5) galat.push(`soal figural 56 hanya ${svg} svg`);
 await page.getByRole('button', { name: 'Baca deskripsi gambar' }).click();
 await page.screenshot({ path: `${SHOT}/03-figural.png` });
 catat(`Daftar nomor soal berfungsi, soal figural bergambar (${svg} svg)`);
 await cekLebar(page, 'ujian');
 await page.reload();
 await page.getByRole('timer').waitFor();
-const terisi = await page.getByText(/26\/26 dijawab|25\/26 dijawab/).count();
+const terisi = await page.getByText(/110\/110 dijawab|109\/110 dijawab/).count();
 if (!terisi) galat.push('jawaban tidak pulih setelah muat ulang');
 catat('Muat ulang: jawaban dan timer pulih dari server');
 await page.getByRole('button', { name: 'Selesai' }).first().click();

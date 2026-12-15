@@ -47,7 +47,7 @@ test('peserta dan tamu tidak bisa membaca tabel soal dan opsi', async () => {
     assert.equal(o.data?.length ?? 0, 0);
   }
   const s = await adm.c.from('soal').select('kode').eq('paket_id', 'pengenalan');
-  assert.equal(s.data.length, 26);
+  assert.equal(s.data.length, 110);
 });
 
 test('peserta tidak bisa menjadikan dirinya admin', async () => {

@@ -1,6 +1,6 @@
 -- 15 paket SKD dari bank soal (id paket-01 .. paket-15).
 -- Pasti ASN: bank soal tryout. Tempel di Supabase > SQL Editor, lalu Run.
-
+begin;
 -- Tryout SKD HOTS Paket 01: 110 soal. Dibuat otomatis oleh bank-soal/bangun.mjs. Jangan diubah manual.
 insert into public.paket (id, judul, deskripsi, catatan, durasi_detik, harga, terbit, urutan)
 values ('paket-01', 'Tryout SKD HOTS Paket 01', '110 soal sesuai kisi-kisi SKD 2026: 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit, lengkap dengan pembahasan dan diagnosis.', 'Soal latihan buatan, bukan soal asli ujian.', 6000, 0, true, 1)
@@ -315,3 +315,4 @@ insert into public.opsi (soal_id, huruf, teks, gambar, skor, jebakan, alasan)
 select s.id, o.huruf, o.teks, o.gambar, o.skor, o.jebakan, o.alasan
 from s join baris b on b.kode = s.kode,
   jsonb_to_recordset(b.opsi) as o(huruf text, teks text, gambar jsonb, skor int, jebakan text, alasan text);
+commit;

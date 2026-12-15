@@ -22,7 +22,7 @@ Tetapkan `bundleId` final sebelum build pertama ke toko, karena tidak bisa digan
    npx supabase link --project-ref <ref-proyek>
    npx supabase db push
    ```
-3. Isi paket gratis pertama: buka **SQL Editor**, tempel isi `supabase/seed.sql`, jalankan.
+3. Isi paket gratis Pengenalan SKD (110 soal): buka **SQL Editor**, tempel isi `supabase/seed.sql`, jalankan. Bila editor menolak karena terlalu besar, jalankan `supabase/bank-soal/per-bagian/pengenalan-bagian-1.sql` lalu `pengenalan-bagian-2.sql`.
 4. **Template email kode masuk.** Di **Authentication > Emails**, ubah template *Magic Link* dan *Confirm signup*
    agar memuat `{{ .Token }}` (contoh di `supabase/templates/kode-masuk.html`). Tanpa ini, email hanya berisi
    tautan dan peserta tidak mendapat kode 6 angka.
