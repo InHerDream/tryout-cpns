@@ -43,7 +43,7 @@ Tetapkan `bundleId` final sebelum build pertama ke toko, karena tidak bisa digan
    - Authorized redirect URIs: `https://<ref-proyek>.supabase.co/auth/v1/callback` (salin dari Supabase > Authentication > Sign In / Providers > Google).
 3. Supabase > Authentication > Sign In / Providers > **Google**: aktifkan, tempel Client ID dan Client Secret, simpan.
 4. Supabase > Authentication > URL Configuration > Redirect URLs, tambahkan:
-   `https://pastiasn.id/app/`, `https://*--pastiasn.netlify.app/app/`, dan `pastiasn://masuk-google` (untuk aplikasi Android dan iOS).
+   `https://pastiasn.id/app/`, `https://*.pastiasn.pages.dev/app/`, dan `pastiasn://masuk-google` (untuk aplikasi Android dan iOS).
 
 Tombol "Masuk dengan Google" dan "Daftar dengan Google" sudah ada di layar masuk dan daftar. Sebelum langkah di atas selesai, tombol itu menampilkan pesan bahwa provider belum aktif.
 
@@ -144,11 +144,30 @@ Situs dibangun dengan `npm run build:situs` ke folder `dist/`:
 - `dist/` berisi halaman depan statis dari folder `web/` (tampil di https://pastiasn.id).
 - `dist/app/` berisi versi web aplikasi, termasuk panel admin (tampil di https://pastiasn.id/app).
 
-Hosting memakai Netlify paket gratis (boleh untuk situs yang menjual paket). Semua pengaturan build ada di
-`netlify.toml`, jadi tidak ada variabel yang perlu diisi: alamat dan kunci publik Supabase diambil dari profil
-`production` di `app/eas.json`. Domain diarahkan dari DNS Exabytes dengan record A `@` ke `75.2.60.5` dan
-CNAME `www` ke alamat `*.netlify.app` situs. Setelah domain aktif, isi Site URL Supabase dengan
-`https://pastiasn.id/app` dan secret `APP_URL=https://pastiasn.id/app` untuk Midtrans.
+Hosting memakai **Cloudflare Pages** paket gratis: boleh untuk situs komersial, tanpa label iklan, dan trafik
+tidak dibatasi. Tidak ada variabel yang perlu diisi: alamat dan kunci publik Supabase diambil dari profil
+`production` di `app/eas.json`. Skrip build juga menulis `dist/_redirects` (setiap halaman aplikasi diarahkan ke
+`/app/index.html`), `dist/_headers`, dan `dist/app/404.html`. `netlify.toml` masih disimpan sebagai cadangan.
+
+### Pindah dari Netlify ke Cloudflare Pages **[akun Anda]**
+
+1. Daftar gratis di dash.cloudflare.com.
+2. **Workers & Pages > Create > Pages > Connect to Git**. Izinkan akses ke repo `InHerDream/tryout-cpns`.
+3. Isi pengaturan build:
+   - Production branch: `claude/project-thread-5dtftp` (cabang yang sekarang dipakai Netlify)
+   - Framework preset: `None`
+   - Build command: `npm run build:situs`
+   - Build output directory: `dist`
+   - Environment variable: `NODE_VERSION` = `22`
+4. **Save and Deploy**. Setelah selesai, cek `https://<nama-proyek>.pages.dev` dan `https://<nama-proyek>.pages.dev/app`.
+5. Pindahkan domain. Domain apex (`pastiasn.id` tanpa www) hanya bisa dipasang bila DNS-nya dikelola Cloudflare:
+   - Di Cloudflare: **Add a domain**, ketik `pastiasn.id`, pilih paket **Free**. Cloudflare menyalin record DNS yang ada (cek record email/MX ikut tersalin).
+   - Cloudflare memberi dua nameserver (mis. `xxx.ns.cloudflare.com`). Di panel Exabytes, ganti nameserver domain ke dua alamat itu. Biasanya aktif dalam beberapa jam.
+   - Setelah domain berstatus Active: buka proyek Pages > **Custom domains** > tambahkan `pastiasn.id` lalu `www.pastiasn.id`. Cloudflare mengganti record lama ke Pages otomatis.
+6. Di Supabase > Authentication > URL Configuration, tambahkan `https://*.pastiasn.pages.dev/app/` ke Redirect URLs bila ingin mencoba login di alamat pratinjau. `https://pastiasn.id/app/` tetap sama.
+7. Setelah pastiasn.id terbuka dari Cloudflare, hapus situs di Netlify (Project configuration > Delete project) agar tidak ada dua salinan.
+
+Setelah domain aktif, Site URL Supabase tetap `https://pastiasn.id/app` dan secret `APP_URL=https://pastiasn.id/app` untuk Midtrans.
 Di web, paket dibeli lewat Midtrans atau transfer manual.
 
 ## 6. Build Android dan iOS dengan EAS **[akun Anda]**
