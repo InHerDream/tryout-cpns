@@ -166,18 +166,21 @@ export function Lencana({ teks, nada = 'netral' }: { teks: string; nada?: 'ok' |
   );
 }
 
-export function Isian({ label, petunjuk, galat, ...p }: TextInputProps & { label: string; petunjuk?: string; galat?: string }) {
+export function Isian({ label, petunjuk, galat, kanan, ...p }: TextInputProps & { label: string; petunjuk?: string; galat?: string; kanan?: ReactNode }) {
   const { w } = useTema();
   return (
     <View style={{ gap: JARAK.xs }}>
       <Text nativeID={`lbl-${label}`} style={{ fontFamily: HURUF.teksTebal, fontSize: 15, color: w.tinta }}>{label}</Text>
-      <TextInput
-        accessibilityLabel={label}
-        aria-labelledby={`lbl-${label}`}
-        placeholderTextColor={w.redup}
-        {...p}
-        style={[gaya.isian, { color: w.tinta, borderColor: galat ? w.buruk : w.garis, backgroundColor: w.latar }, p.multiline && { minHeight: 120, textAlignVertical: 'top' }, p.style]}
-      />
+      <View style={{ justifyContent: 'center' }}>
+        <TextInput
+          accessibilityLabel={label}
+          aria-labelledby={`lbl-${label}`}
+          placeholderTextColor={w.redup}
+          {...p}
+          style={[gaya.isian, { color: w.tinta, borderColor: galat ? w.buruk : w.garis, backgroundColor: w.latar }, p.multiline && { minHeight: 120, textAlignVertical: 'top' }, kanan ? { paddingRight: 76 } : null, p.style]}
+        />
+        {kanan && <View style={{ position: 'absolute', right: 4 }}>{kanan}</View>}
+      </View>
       {petunjuk && !galat && <Teks kecil redup>{petunjuk}</Teks>}
       {galat && <Teks kecil warna={w.buruk}>{galat}</Teks>}
     </View>

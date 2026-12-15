@@ -34,13 +34,18 @@ async function kodeDari(email) {
   throw new Error('Kode OTP tidak ditemukan di Mailpit');
 }
 
+// Akun baru dibuat lewat layar Daftar (email + password), lalu langsung masuk.
+const SANDI_AWAL = 'sandi-awal-123';
 async function masuk(page, email) {
   await page.goto(APP);
-  await page.getByLabel('Email').fill(email);
-  await page.getByRole('button', { name: 'Kirim kode masuk' }).click();
-  await page.getByText(`Kode sudah dikirim ke ${email}`).waitFor();
-  await page.getByLabel('Kode dari email').fill(await kodeDari(email));
-  await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+  await page.getByRole('link', { name: 'Daftar di sini' }).click();
+  await page.getByLabel('Nama lengkap').fill('Peserta Uji');
+  await page.getByLabel('Nomor HP (WA aktif)').fill('081234567890');
+  await page.getByRole('button', { name: 'Perempuan' }).click();
+  await page.getByLabel('Email', { exact: true }).fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(SANDI_AWAL);
+  await page.getByLabel('Konfirmasi password').fill(SANDI_AWAL);
+  await page.getByRole('button', { name: 'Buat akun' }).click();
   await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
 }
 
@@ -201,9 +206,8 @@ await page.getByRole('button', { name: 'Simpan password' }).click();
 await page.getByText(/Password tersimpan/).waitFor();
 catat('Peserta membuat password di menu Akun');
 await page.getByRole('button', { name: 'Keluar' }).click();
-await page.getByRole('button', { name: 'Kirim kode masuk' }).waitFor();
+await page.getByRole('heading', { name: 'Masuk ke akunmu' }).waitFor();
 catat('Keluar kembali ke layar masuk');
-await page.getByRole('button', { name: 'Masuk dengan password' }).click();
 await page.getByLabel('Email', { exact: true }).fill(peserta);
 await page.getByLabel('Password', { exact: true }).fill('salah-sekali');
 await page.getByRole('button', { name: 'Masuk', exact: true }).click();
@@ -212,6 +216,18 @@ await page.getByLabel('Password', { exact: true }).fill('rahasia-uji-123');
 await page.getByRole('button', { name: 'Masuk', exact: true }).click();
 await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
 catat('Masuk kembali dengan password tanpa kode email; password salah ditolak');
+
+// Lupa password: masuk dengan kode email
+await page.goto(`${APP}/akun`);
+await page.getByRole('button', { name: 'Keluar' }).click();
+await page.getByRole('button', { name: 'Lupa password?' }).click();
+await page.getByLabel('Email').fill(peserta);
+await page.getByRole('button', { name: 'Kirim kode masuk' }).click();
+await page.getByText(`Kode sudah dikirim ke ${peserta}`).waitFor();
+await page.getByLabel('Kode dari email').fill(await kodeDari(peserta));
+await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+await page.getByRole('heading', { name: 'Paket tryout' }).waitFor();
+catat('Lupa password: masuk dengan kode email berhasil');
 
 await browser.close();
 console.log(galat.length ? `\nGALAT:\n${galat.join('\n')}` : '\nTanpa galat konsol, tanpa luapan horizontal.');

@@ -6,7 +6,6 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { JudulMerek } from '@/komponen/Kepala';
 import { Layar, Memuat, Pesan } from '@/komponen/ui';
 import { PenyediaSesi, useSesi } from '@/lib/sesi';
 import { SUPABASE_SIAP } from '@/lib/supabase';
@@ -45,7 +44,8 @@ function Navigasi() {
         }}
       >
         <Stack.Protected guard={!masuk}>
-          <Stack.Screen name="masuk" options={{ headerTitle: () => <JudulMerek /> }} />
+          <Stack.Screen name="masuk" options={{ headerShown: false, title: 'Masuk' }} />
+          <Stack.Screen name="daftar" options={{ headerShown: false, title: 'Daftar' }} />
         </Stack.Protected>
         <Stack.Protected guard={masuk}>
           <Stack.Screen name="(tab)" options={{ headerShown: false, title: 'Beranda' }} />
