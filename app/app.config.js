@@ -15,7 +15,7 @@ module.exports = () => ({
     version: merek.versi,
     orientation: 'portrait',
     icon: '../merek/ikon.png',
-    userInterfaceStyle: 'automatic',
+    userInterfaceStyle: 'light',
     backgroundColor: merek.warna.latar,
     ios: {
       bundleIdentifier: merek.bundleId,

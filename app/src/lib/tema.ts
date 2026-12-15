@@ -1,4 +1,5 @@
-import { useColorScheme } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useSyncExternalStore } from 'react';
 import { MEREK } from './merek';
 
 // Token warna mengikuti DESIGN.md (palet dari logo). Emas satu-satunya aksen,
@@ -35,9 +36,27 @@ const gelap: typeof terang = {
 
 export type Warna = typeof terang;
 
+// Tema bawaan terang. Peserta bisa memilih gelap di menu Akun; pilihan disimpan di perangkat.
+// Kunci yang sama dipakai halaman depan pastiasn.id, jadi pilihan di web ikut terbawa.
+export type PilihanTema = 'terang' | 'gelap';
+const KUNCI_TEMA = 'pasti-asn:tema';
+let temaKini: PilihanTema = 'terang';
+const pendengar = new Set<() => void>();
+AsyncStorage.getItem(KUNCI_TEMA)
+  .then((v) => { if (v === 'gelap' || v === 'terang') { temaKini = v; pendengar.forEach((f) => f()); } })
+  .catch(() => {});
+
+export function aturTema(t: PilihanTema) {
+  temaKini = t;
+  pendengar.forEach((f) => f());
+  AsyncStorage.setItem(KUNCI_TEMA, t).catch(() => {});
+}
+
+function langgan(f: () => void) { pendengar.add(f); return () => { pendengar.delete(f); }; }
+
 export function useTema() {
-  const skema = useColorScheme();
-  return { w: skema === 'dark' ? gelap : terang, gelap: skema === 'dark' };
+  const t = useSyncExternalStore(langgan, () => temaKini, () => temaKini);
+  return { w: t === 'gelap' ? gelap : terang, gelap: t === 'gelap', tema: t };
 }
 
 export const HURUF = {

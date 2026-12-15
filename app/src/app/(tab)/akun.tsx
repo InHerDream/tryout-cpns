@@ -5,13 +5,14 @@ import { api } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
 import { pesanGalat, supabase } from '@/lib/supabase';
-import { JARAK } from '@/lib/tema';
+import { JARAK, aturTema, useTema } from '@/lib/tema';
 import { pulihkanPembelian } from '@/lib/toko';
 import { RILIS } from '@/lib/rilis';
 import Constants from 'expo-constants';
 
 export default function Akun() {
   const { sesi, profil, muatUlangProfil } = useSesi();
+  const { tema } = useTema();
   const [nama, setNama] = useState(profil?.nama ?? '');
   const [pesan, setPesan] = useState<{ jenis: 'ok' | 'galat'; teks: string } | null>(null);
   const [sibuk, setSibuk] = useState('');
@@ -60,6 +61,12 @@ export default function Akun() {
       {pesan && <Pesan jenis={pesan.jenis}>{pesan.teks}</Pesan>}
       <Isian label="Nama panggilan" value={nama} onChangeText={setNama} placeholder="Nama Anda" autoComplete="name" maxLength={60} />
       <Tombol label="Simpan nama" jenis="kedua" onPress={simpanNama} memuat={sibuk === 'nama'} />
+      <Garis />
+      <Judul tingkat={2}>Tampilan</Judul>
+      <View style={{ flexDirection: 'row', gap: JARAK.s }} accessibilityRole="radiogroup" accessibilityLabel="Tema tampilan">
+        <Tombol label="Terang" jenis="kedua" tekan={tema === 'terang'} onPress={() => aturTema('terang')} style={{ flexGrow: 1 }} />
+        <Tombol label="Gelap" jenis="kedua" tekan={tema === 'gelap'} onPress={() => aturTema('gelap')} style={{ flexGrow: 1 }} />
+      </View>
       <Garis />
       <Judul tingkat={2}>Password</Judul>
       <Teks redup>Buat password agar bisa masuk kembali tanpa membuka email. Kode email tetap bisa dipakai kapan saja.</Teks>

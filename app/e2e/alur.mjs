@@ -186,6 +186,7 @@ else catat('Peserta tidak bisa membuka panel admin');
 
 // Tema gelap dan desktop
 const ctxG = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+await ctxG.addInitScript(() => localStorage.setItem('pasti-asn:tema', 'gelap'));
 const pg = await ctxG.newPage();
 await masuk(pg, `gelap-${acak}@contoh.test`);
 await pg.screenshot({ path: `${SHOT}/08-gelap-desktop.png` });

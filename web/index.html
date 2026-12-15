@@ -11,9 +11,8 @@
 <meta property="og:title" content="Pasti ASN: Tryout SKD CPNS">
 <meta property="og:description" content="Tryout SKD dengan pembahasan tiap pilihan jawaban dan diagnosis kelemahan. Paket pertama gratis.">
 <meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
-<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a29" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f4ef">
+<script>try{if(localStorage.getItem("pasti-asn:tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap")}catch(e){}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/aset/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +58,14 @@ nav{display:flex;gap:1.4rem;margin-left:auto}
 nav a{text-decoration:none;font-weight:600;font-size:.97rem}
 nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .kepala .tombol{min-height:42px;padding:.45rem 1rem}
-@media (max-width:860px){nav{display:none}.kepala .tombol{margin-left:auto}}
+.tombol-tema{width:42px;height:42px;display:grid;place-items:center;border-radius:6px;border:1.5px solid var(--garis);background:transparent;color:var(--tinta);cursor:pointer;flex:none}
+.tombol-tema:hover{background:var(--bidang)}
+.tombol-tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tombol-tema .matahari{display:none}
+html[data-tema=gelap] .tombol-tema .matahari{display:inline}
+html[data-tema=gelap] .tombol-tema .bulan{display:none}
+.kepala .tombol-tema+.tombol{margin-left:0}
+@media (max-width:860px){nav{display:none}.tombol-tema{margin-left:auto}}
 
 /* pembuka */
 .pembuka{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4rem 0 3rem}
@@ -210,18 +216,16 @@ details p{padding:0 1.2rem 1.1rem}
 footer{padding:2.5rem 0 3rem;font-size:.92rem;color:var(--redup);display:grid;gap:.8rem}
 footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
 
-/* tema gelap mengikuti sistem, sama seperti aplikasi */
-@media (prefers-color-scheme:dark){
-  :root{--kertas:#0f1a29;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--putih:#132238;--lembut:#0c1522;--ok:#5fcf8f;--buruk:#ff8a73}
-  .vonis,.opsi .pilih .huruf,.opsi .benar .huruf,.benar .skor{color:#0f1a29}
-  .ponsel{border-color:#2c3d54}
-  .melayang{border-color:var(--garis)}
-  .kotak>article.utama{background:var(--bidang);border-color:var(--tinta);color:var(--tinta)}
-  .kotak>article.utama .redup{color:var(--redup)}
-  .tab-daftar button[aria-selected=true]{color:#0f1a29}
-  .ajakan{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
-  .angka{background:var(--putih)}
-}
+/* tema gelap hanya bila dipilih peserta; bawaan terang */
+html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--putih:#132238;--lembut:#0c1522;--ok:#5fcf8f;--buruk:#ff8a73}
+html[data-tema=gelap] .vonis,html[data-tema=gelap] .opsi .pilih .huruf,html[data-tema=gelap] .opsi .benar .huruf,html[data-tema=gelap] .benar .skor{color:#0f1a29}
+html[data-tema=gelap] .ponsel{border-color:#2c3d54}
+html[data-tema=gelap] .melayang{border-color:var(--garis)}
+html[data-tema=gelap] .kotak>article.utama{background:var(--bidang);border-color:var(--tinta);color:var(--tinta)}
+html[data-tema=gelap] .kotak>article.utama .redup{color:var(--redup)}
+html[data-tema=gelap] .tab-daftar button[aria-selected=true]{color:#0f1a29}
+html[data-tema=gelap] .ajakan{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
+html[data-tema=gelap] .angka{background:var(--putih)}
 </style>
 </head>
 <body>
@@ -235,6 +239,7 @@ footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
       <a href="#harga">Harga</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <button class="tombol-tema" id="tombol-tema" type="button" aria-label="Pakai tema gelap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><g class="matahari"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
     <a class="tombol kedua" href="/app/">Masuk</a>
   </div>
 </header>
@@ -542,6 +547,11 @@ footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
     });
   });
   pilih(document.getElementById('tab-tiu'));
+  // Tombol tema: bawaan terang, pilihan disimpan dan dipakai juga oleh aplikasi di /app.
+  var tt=document.getElementById('tombol-tema'),akar=document.documentElement,meta=document.querySelector('meta[name=theme-color]');
+  function tampil(){var g=akar.getAttribute('data-tema')==='gelap';tt.setAttribute('aria-pressed',g);tt.setAttribute('aria-label',g?'Pakai tema terang':'Pakai tema gelap');meta.content=g?'#0f1a29':'#f5f4ef';}
+  tt.addEventListener('click',function(){var g=akar.getAttribute('data-tema')!=='gelap';if(g)akar.setAttribute('data-tema','gelap');else akar.removeAttribute('data-tema');try{localStorage.setItem('pasti-asn:tema',g?'gelap':'terang')}catch(e){}tampil();});
+  tampil();
 })();
 </script>
 <script>
