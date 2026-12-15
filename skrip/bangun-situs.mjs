@@ -1,9 +1,10 @@
 // Membangun situs pastiasn.id ke folder dist/:
 //   dist/        halaman depan statis dari folder web/
 //   dist/app/    versi web aplikasi Expo (peserta dan panel admin), dipasang di /app
-// Dipakai oleh Netlify (lihat netlify.toml). Bisa juga dijalankan lokal: npm run build:situs
+// Dipakai oleh Netlify (netlify.toml) dan Cloudflare Pages (dist/_redirects, dist/_headers).
+// Bisa juga dijalankan lokal: npm run build:situs
 import { execSync } from 'node:child_process';
-import { cpSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -27,4 +28,23 @@ execSync(`npx expo export --platform web --output-dir ${JSON.stringify(path.join
   stdio: 'inherit',
 });
 cpSync(path.join(akar, 'web'), dist, { recursive: true });
+
+// Aturan alamat untuk Cloudflare Pages (Netlify juga membacanya). Di Cloudflare, aturan selalu
+// dijalankan walau berkasnya ada, jadi /app/* tidak bisa diarahkan semua ke index.html: berkas JS
+// ikut tertimpa. Karena itu setiap halaman aplikasi didaftarkan satu per satu dari folder src/app.
+const folderRute = path.join(akar, 'app', 'src', 'app');
+const rute = new Set();
+for (const e of readdirSync(folderRute, { withFileTypes: true })) {
+  const isi = /^\(.*\)$/.test(e.name) ? readdirSync(path.join(folderRute, e.name), { withFileTypes: true }) : [e];
+  for (const f of isi) {
+    const nama = f.name.replace(/\.tsx?$/, '');
+    if (!nama.startsWith('_') && !nama.startsWith('+') && nama !== 'index' && !nama.startsWith('[')) rute.add(nama);
+  }
+}
+const aturan = ['# Dibuat otomatis oleh skrip/bangun-situs.mjs', '/app /app/ 301'];
+for (const r of [...rute].sort()) aturan.push(`/app/${r} /app/index.html 200`, `/app/${r}/* /app/index.html 200`);
+writeFileSync(path.join(dist, '_redirects'), aturan.join('\n') + '\n');
+writeFileSync(path.join(dist, '_headers'), '/app/_expo/static/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+// Alamat aplikasi lain yang tidak dikenal tetap membuka aplikasi (Cloudflare memakai 404.html terdekat).
+copyFileSync(path.join(dist, 'app', 'index.html'), path.join(dist, 'app', '404.html'));
 console.log('Situs siap di dist/ (halaman depan di /, aplikasi di /app)');
