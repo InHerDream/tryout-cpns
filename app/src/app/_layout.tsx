@@ -48,13 +48,12 @@ function Navigasi() {
           <Stack.Screen name="masuk" options={{ headerTitle: () => <JudulMerek /> }} />
         </Stack.Protected>
         <Stack.Protected guard={masuk}>
-          <Stack.Screen name="index" options={{ headerTitle: () => <JudulMerek /> }} />
+          <Stack.Screen name="(tab)" options={{ headerShown: false, title: 'Beranda' }} />
           <Stack.Screen name="paket/[id]" options={{ title: 'Paket' }} />
           <Stack.Screen name="beli/[id]" options={{ title: 'Beli paket' }} />
           <Stack.Screen name="ujian/[pid]" options={{ title: 'Tryout', headerBackVisible: false, headerLeft: () => null, gestureEnabled: false }} />
           <Stack.Screen name="hasil/[pid]" options={{ title: 'Hasil tryout' }} />
           <Stack.Screen name="riwayat" options={{ title: 'Riwayat' }} />
-          <Stack.Screen name="akun" options={{ title: 'Akun' }} />
           <Stack.Protected guard={profil?.peran === 'admin'}>
             <Stack.Screen name="admin" options={{ headerShown: false }} />
           </Stack.Protected>
