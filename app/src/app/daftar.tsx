@@ -1,7 +1,7 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
-import { BingkaiAuth, IsianSandi, JudulBagian } from '@/komponen/BingkaiAuth';
+import { Atau, BingkaiAuth, IsianSandi, JudulBagian, TombolGoogle } from '@/komponen/BingkaiAuth';
 import { Isian, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { pesanGalat, supabase } from '@/lib/supabase';
 import { HURUF, JARAK, useTema } from '@/lib/tema';
@@ -99,6 +99,8 @@ export default function Daftar() {
 
   return (
     <BingkaiAuth judul="Buat akun baru" sub={masuk} lebarForm={620}>
+      <TombolGoogle label="Daftar dengan Google" />
+      <Atau />
       <JudulBagian teks="Data diri" />
       {baris(
         <Isian label="Nama lengkap" value={nama} onChangeText={setNama} placeholder="Masukkan nama lengkap"

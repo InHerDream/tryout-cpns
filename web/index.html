@@ -267,6 +267,12 @@ footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
 .rujukan .tuju{font:700 .88rem var(--teks);color:var(--baja);margin-top:.2rem}
 @media (max-width:900px){.seleksi-atas{grid-template-columns:1fr}.rujukan{grid-template-columns:1fr}}
 @media (max-width:520px){.pecah{grid-template-columns:1fr}.ubin{grid-template-columns:1fr 1fr}}
+.cari-formasi{display:grid;gap:.5rem;margin-bottom:1rem;background:var(--tinta);color:var(--kertas);border-radius:8px;padding:1.25rem 1.4rem}
+.cari-formasi label{font:800 1.1rem var(--judul)}
+.cari-formasi div{display:flex;gap:.6rem;flex-wrap:wrap}
+.cari-formasi input{flex:1 1 260px;min-height:48px;padding:.6rem .9rem;border-radius:6px;border:2px solid transparent;font:400 1rem var(--teks);background:var(--putih);color:var(--tinta)}
+.cari-formasi input:focus{outline:3px solid var(--emas);outline-offset:1px}
+html[data-tema=gelap] .cari-formasi{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
 /* tema gelap hanya bila dipilih peserta; bawaan terang */
 html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--putih:#132238;--lembut:#0c1522;--ok:#5fcf8f;--buruk:#ff8a73}
 html[data-tema=gelap] .vonis,html[data-tema=gelap] .opsi .pilih .huruf,html[data-tema=gelap] .opsi .benar .huruf,html[data-tema=gelap] .benar .skor{color:#0f1a29}
@@ -369,6 +375,14 @@ html[data-tema=gelap] .angka{background:var(--putih)}
         <a class="tombol utama" href="/app/">Mulai latihan SKD gratis</a>
       </div>
     </div>
+
+    <form class="cari-formasi" action="/app/formasi" method="get" role="search">
+      <label for="q-formasi">Cari formasi yang cocok dengan jurusanmu</label>
+      <div>
+        <input id="q-formasi" name="q" type="search" placeholder="Jabatan, jurusan, instansi, atau lokasi (mis. S-1 Akuntansi)" autocomplete="off">
+        <button class="tombol utama" type="submit">Cari formasi</button>
+      </div>
+    </form>
 
     <div class="panel instansi">
       <div class="panel-judul"><h3>24 instansi yang membuka formasi</h3><small>angka hanya untuk lima formasi terbanyak</small></div>

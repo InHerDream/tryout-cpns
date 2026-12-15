@@ -1,7 +1,7 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { BingkaiAuth, IsianSandi } from '@/komponen/BingkaiAuth';
+import { Atau, BingkaiAuth, IsianSandi, TombolGoogle } from '@/komponen/BingkaiAuth';
 import { Isian, Pesan, Teks, Tombol } from '@/komponen/ui';
 import { pesanGalat, supabase } from '@/lib/supabase';
 import { JARAK, useTema } from '@/lib/tema';
@@ -86,6 +86,8 @@ export default function Masuk() {
   return (
     <BingkaiAuth judul="Masuk ke akunmu" sub={daftar}>
       <View style={{ gap: JARAK.m }}>
+        <TombolGoogle label="Masuk dengan Google" />
+        <Atau />
         <Isian label="Email" value={email} onChangeText={setEmail} placeholder="nama@gmail.com" autoCapitalize="none"
           autoComplete="email" keyboardType="email-address" inputMode="email" textContentType="emailAddress" returnKeyType="next" />
         <IsianSandi label="Password" value={sandi} onChangeText={setSandi} placeholder="Password kamu"

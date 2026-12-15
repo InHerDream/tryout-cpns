@@ -43,6 +43,7 @@ function Navigasi() {
           headerBackTitle: 'Kembali',
         }}
       >
+        <Stack.Screen name="formasi" options={{ title: 'Cari formasi' }} />
         <Stack.Protected guard={!masuk}>
           <Stack.Screen name="masuk" options={{ headerShown: false, title: 'Masuk' }} />
           <Stack.Screen name="daftar" options={{ headerShown: false, title: 'Daftar' }} />

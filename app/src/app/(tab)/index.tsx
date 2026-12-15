@@ -53,6 +53,14 @@ export default function Beranda() {
         <KartuTips lebar={lebar} />
       </View>
 
+      <Kartu style={{ flexDirection: lebar ? 'row' : 'column', alignItems: lebar ? 'center' : 'stretch', gap: JARAK.m }}>
+        <View style={{ flex: lebar ? 1 : undefined, gap: 2 }}>
+          <Judul tingkat={3}>Formasi CPNS 2026</Judul>
+          <Teks redup>Cari formasi sesuai jurusan, instansi, atau lokasi incaranmu.</Teks>
+        </View>
+        <Tombol jenis="kedua" label="Cari formasi" onPress={() => router.push('/formasi')} />
+      </Kartu>
+
       {data?.terakhir?.hasil && (() => {
         const t = data.terakhir; const h = t.hasil!;
         return (
