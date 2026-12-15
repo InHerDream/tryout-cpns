@@ -2,7 +2,7 @@ import { Link, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Isian, Judul, Kartu, Layar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
-import { api, type Formasi, type SaringFormasi } from '@/lib/api';
+import { api, type Formasi, type RingkasanFormasi, type SaringFormasi } from '@/lib/api';
 import { useSesi } from '@/lib/sesi';
 import { HURUF, JARAK, useTema } from '@/lib/tema';
 import { useMuat } from '@/lib/useMuat';
@@ -11,16 +11,11 @@ const TAHUN = 2026;
 const SSCASN = 'https://sscasn.bkn.go.id/daftar-formasi';
 const JENJANG = ['S-3', 'S-2', 'S-1', 'D-IV', 'D-III', 'Profesi', 'SLTA'];
 const URUT: { k: SaringFormasi['urut']; label: string }[] = [
-  { k: 'kuota', label: 'Kuota terbesar' }, { k: 'gaji', label: 'Gaji tertinggi' }, { k: 'jabatan', label: 'Nama jabatan' },
+  { k: 'kuota', label: 'Kuota terbesar' }, { k: 'jabatan', label: 'Nama jabatan' },
 ];
 const BATAS = 24;
+const KOSONG: RingkasanFormasi = { formasi: 0, kuota: 0, instansi: [], jenjang: {}, jenis: [], diperbarui: null };
 
-const rupiahRingkas = (n: number) => (n >= 1e6 ? `Rp ${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt` : `Rp ${n.toLocaleString('id-ID')}`);
-function gaji(f: Formasi) {
-  if (!f.gaji_min && !f.gaji_max) return 'Belum dicantumkan';
-  if (f.gaji_min && f.gaji_max && f.gaji_min !== f.gaji_max) return `${rupiahRingkas(f.gaji_min)} – ${rupiahRingkas(f.gaji_max)}`;
-  return rupiahRingkas((f.gaji_max ?? f.gaji_min)!);
-}
 
 function Pil({ label, aktif, onPress, jumlah }: { label: string; aktif: boolean; onPress: () => void; jumlah?: number }) {
   const { w } = useTema();
@@ -77,7 +72,7 @@ function KartuFormasi({ f, style }: { f: Formasi; style?: object }) {
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: JARAK.m }}>
         <Sel label="Alokasi" nilai={`${f.kuota.toLocaleString('id-ID')} kursi`} />
-        <Sel label="Gaji per bulan" nilai={gaji(f)} />
+        {f.lokasi ? <Sel label="Lokasi" nilai={f.lokasi} /> : null}
       </View>
       {f.jurusan.length > 0 && (
         <View style={{ gap: 4 }}>
@@ -105,8 +100,9 @@ export default function CariFormasi() {
   const [tambahan, setTambahan] = useState<Formasi[]>([]);
   const [memuatLagi, setMemuatLagi] = useState(false);
 
-  const ringkas = useMuat(() => api.ringkasanFormasi(TAHUN));
-  const hasil = useMuat(() => api.cariFormasi(saring, TAHUN, 0, BATAS), [saring]);
+  // Sebelum tabel formasi ada di server, halaman tampil sebagai "data sedang disiapkan", bukan galat.
+  const ringkas = useMuat(() => api.ringkasanFormasi(TAHUN).catch(() => KOSONG));
+  const hasil = useMuat(() => api.cariFormasi(saring, TAHUN, 0, BATAS).catch(() => [] as Formasi[]), [saring]);
 
   const atur = (ubah: Partial<SaringFormasi>) => { setTambahan([]); setSaring((s) => ({ ...s, ...ubah })); };
   const cari = () => atur({ q: ketik.trim() });

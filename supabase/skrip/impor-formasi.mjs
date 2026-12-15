@@ -5,7 +5,7 @@
 //
 // Kolom (baris pertama CSV, atau nama properti JSON):
 //   tahun, jenis_pengadaan, jenis_formasi, instansi, unit_kerja, lokasi, jabatan,
-//   jenjang, jurusan, kuota, gaji_min, gaji_max, butuh_str, sumber, kode_sumber
+//   jenjang, jurusan, kuota, butuh_str, sumber, kode_sumber
 // jenjang dan jurusan boleh berisi beberapa nilai dipisah titik koma, misalnya "S-1;D-IV".
 // Baris dengan tahun dan kode_sumber yang sama diperbarui, bukan digandakan.
 // --ganti-tahun menghapus dulu semua formasi tahun yang ada di berkas, untuk impor ulang penuh.
@@ -60,8 +60,6 @@ const baris = data.map((r, i) => {
     jenjang: daftar(r.jenjang),
     jurusan: daftar(r.jurusan),
     kuota: angka(r.kuota) || 1,
-    gaji_min: angka(r.gaji_min),
-    gaji_max: angka(r.gaji_max),
     butuh_str: ['ya', 'true', '1', 'y'].includes(String(r.butuh_str ?? '').toLowerCase()),
     sumber: r.sumber || null,
     kode_sumber: r.kode_sumber || `${r.instansi}|${r.unit_kerja ?? ''}|${r.jabatan}|${r.jenis_formasi ?? ''}|${i}`,

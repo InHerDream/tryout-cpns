@@ -56,7 +56,7 @@ SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service-role> 
   node supabase/skrip/impor-formasi.mjs formasi-2026.csv --ganti-tahun
 ```
 
-Kolom CSV: `tahun, jenis_pengadaan, jenis_formasi, instansi, unit_kerja, lokasi, jabatan, jenjang, jurusan, kuota, gaji_min, gaji_max, butuh_str, sumber, kode_sumber`. Beberapa jenjang atau jurusan dipisah titik koma, misalnya `S-1;D-IV`. Sumber data harus resmi (SSCASN BKN atau pengumuman instansi). Halaman bisa dibuka tanpa login di `https://pastiasn.id/app/formasi`, dan pencarian di halaman depan mengarah ke sana.
+Kolom CSV: `tahun, jenis_pengadaan, jenis_formasi, instansi, unit_kerja, lokasi, jabatan, jenjang, jurusan, kuota, butuh_str, sumber, kode_sumber`. Beberapa jenjang atau jurusan dipisah titik koma, misalnya `S-1;D-IV`. Sumber data harus resmi (SSCASN BKN atau pengumuman instansi). Halaman bisa dibuka tanpa login di `https://pastiasn.id/app/formasi`, dan pencarian di halaman depan mengarah ke sana.
 
 ## 3. Midtrans **[akun Anda]** (opsional, untuk bayar online)
 

@@ -16,8 +16,6 @@ create table if not exists public.formasi (
   jenjang text[] not null default '{}',            -- S-3, S-2, S-1, D-IV, D-III, Profesi, SLTA
   jurusan text[] not null default '{}',
   kuota int not null default 1 check (kuota > 0),
-  gaji_min int,
-  gaji_max int,
   butuh_str boolean not null default false,
   sumber text,                                     -- tautan resmi data ini
   kode_sumber text,                                -- id formasi di sumber, untuk impor ulang tanpa duplikat
@@ -60,7 +58,7 @@ create or replace function public.cari_formasi(
   p_mulai int default 0
 ) returns table (
   id bigint, tahun int, jenis_pengadaan text, jenis_formasi text, instansi text, unit_kerja text,
-  lokasi text, jabatan text, jenjang text[], jurusan text[], kuota int, gaji_min int, gaji_max int,
+  lokasi text, jabatan text, jenjang text[], jurusan text[], kuota int,
   butuh_str boolean, sumber text, total bigint
 )
 language sql stable set search_path = public, extensions as $$
@@ -75,11 +73,10 @@ language sql stable set search_path = public, extensions as $$
       and not exists (select 1 from unnest(kata.k) w where f.teks_cari not like '%' || w || '%')
   )
   select c.id, c.tahun, c.jenis_pengadaan, c.jenis_formasi, c.instansi, c.unit_kerja, c.lokasi,
-         c.jabatan, c.jenjang, c.jurusan, c.kuota, c.gaji_min, c.gaji_max, c.butuh_str, c.sumber,
+         c.jabatan, c.jenjang, c.jurusan, c.kuota, c.butuh_str, c.sumber,
          count(*) over () as total
   from cocok c
   order by
-    case when p_urut = 'gaji' then c.gaji_max end desc nulls last,
     case when p_urut = 'jabatan' then c.jabatan end asc,
     c.kuota desc, c.id
   limit least(greatest(p_batas, 1), 100) offset greatest(p_mulai, 0);
