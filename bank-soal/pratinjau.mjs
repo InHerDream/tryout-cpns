@@ -1,10 +1,11 @@
 // Membuat halaman pratinjau satu paket (soal, gambar, kunci, pembahasan) untuk diperiksa manusia.
-// Jalankan: node bank-soal/pratinjau.mjs 1 > pratinjau.html
+// Jalankan: node bank-soal/pratinjau.mjs 1 > pratinjau.html  (atau: pengenalan)
 import { readFileSync } from 'node:fs';
 import { bagianSoal, gambarSel } from '../packages/inti/src/figur.js';
 
-const p = Number(process.argv[2] ?? 1);
-const pk = JSON.parse(readFileSync(new URL(`./hasil/paket-${String(p).padStart(2, '0')}.json`, import.meta.url)));
+const arg = process.argv[2] ?? '1';
+const nama = arg === 'pengenalan' || arg === '16' ? 'pengenalan' : `paket-${String(Number(arg)).padStart(2, '0')}`;
+const pk = JSON.parse(readFileSync(new URL(`./hasil/${nama}.json`, import.meta.url)));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const br = (s) => esc(s).replace(/\n/g, '<br>');
 const NAMA = { TWK: 'Tes Wawasan Kebangsaan', TIU: 'Tes Intelegensia Umum', TKP: 'Tes Karakteristik Pribadi' };
