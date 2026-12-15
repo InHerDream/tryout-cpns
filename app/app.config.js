@@ -27,6 +27,13 @@ module.exports = () => ({
     },
     android: {
       package: merek.bundleId,
+      // Izin yang tidak dipakai aplikasi. Dibuang agar review Google Play tidak menanyakannya.
+      blockedPermissions: [
+        'android.permission.RECORD_AUDIO',
+        'android.permission.SYSTEM_ALERT_WINDOW',
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+      ],
       adaptiveIcon: {
         foregroundImage: '../merek/ikon-adaptif.png',
         backgroundColor: merek.warna.ikonLatar,
@@ -53,7 +60,7 @@ module.exports = () => ({
       }],
       // Pembelian di App Store dan Google Play. Butuh development build, tidak jalan di Expo Go.
       'expo-iap',
-      ['expo-image-picker', { photosPermission: 'Dipakai untuk memilih foto bukti transfer pembayaran.', cameraPermission: false }],
+      ['expo-image-picker', { photosPermission: 'Dipakai untuk memilih foto bukti transfer pembayaran.', cameraPermission: false, microphonePermission: false }],
     ],
     experiments: { typedRoutes: true, ...(baseUrl ? { baseUrl } : {}) },
     runtimeVersion: { policy: 'appVersion' },
