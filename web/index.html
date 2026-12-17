@@ -299,7 +299,7 @@ html[data-tema=gelap] .angka{background:var(--putih)}
   --bayang-2:0 2px 4px rgba(28,53,82,.05),0 16px 32px -12px rgba(28,53,82,.26);
   --bayang-3:0 6px 12px -4px rgba(28,53,82,.10),0 30px 60px -20px rgba(28,53,82,.40);
   --cincin:0 0 0 1px rgba(42,75,106,.07);
-  --kaca:color-mix(in srgb,var(--putih) 84%,transparent);
+  --kaca:color-mix(in srgb,var(--putih) 94%,transparent);
 }
 html[data-tema=gelap]{
   --bayang-1:0 1px 2px rgba(0,0,0,.30),0 8px 18px -8px rgba(0,0,0,.55);
@@ -446,6 +446,18 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
   .cari-formasi{padding:1.2rem}
   .cari-formasi .tombol{flex:1 1 auto}
   .ajakan .aksi,.ajakan .tombol{width:100%}
+}
+@media (max-width:600px){
+  /* tabel skor jadi kartu per subtes di HP */
+  .tabel-wadah{overflow:visible}
+  .tabel-wadah table,.tabel-wadah tbody,.tabel-wadah tfoot{display:block}
+  .tabel-wadah thead{display:none}
+  .tabel-wadah tr{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem;padding:.9rem 1rem;border-bottom:1px solid var(--garis)}
+  .tabel-wadah tfoot tr{border-bottom:0}
+  .tabel-wadah th,.tabel-wadah td{display:block;padding:0;border:0}
+  .tabel-wadah tr>th{grid-column:1/-1;margin-bottom:.15rem}
+  .tabel-wadah tbody th span{display:inline;margin-left:.4rem}
+  .tabel-wadah td::before{content:attr(data-l);display:block;font:600 .75rem var(--teks);color:var(--redup)}
 }
 </style>
 </head>
@@ -753,11 +765,11 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
           <table>
             <thead><tr><th scope="col">Subtes</th><th scope="col">Soal</th><th scope="col">Nilai per soal</th><th scope="col">Maks</th><th scope="col">Ambang</th></tr></thead>
             <tbody>
-              <tr><th scope="row">TWK<span>Wawasan Kebangsaan</span></th><td>30</td><td>Benar 5, salah 0</td><td>150</td><td class="ambang">65</td></tr>
-              <tr><th scope="row">TIU<span>Intelegensia Umum</span></th><td>35</td><td>Benar 5, salah 0</td><td>175</td><td class="ambang">80</td></tr>
-              <tr><th scope="row">TKP<span>Karakteristik Pribadi</span></th><td>45</td><td>1 sampai 5</td><td>225</td><td class="ambang">166</td></tr>
+              <tr><th scope="row">TWK<span>Wawasan Kebangsaan</span></th><td data-l="Soal">30</td><td data-l="Nilai per soal">Benar 5, salah 0</td><td data-l="Maks">150</td><td data-l="Ambang" class="ambang">65</td></tr>
+              <tr><th scope="row">TIU<span>Intelegensia Umum</span></th><td data-l="Soal">35</td><td data-l="Nilai per soal">Benar 5, salah 0</td><td data-l="Maks">175</td><td data-l="Ambang" class="ambang">80</td></tr>
+              <tr><th scope="row">TKP<span>Karakteristik Pribadi</span></th><td data-l="Soal">45</td><td data-l="Nilai per soal">1 sampai 5</td><td data-l="Maks">225</td><td data-l="Ambang" class="ambang">166</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total</th><td>110</td><td>100 menit</td><td>550</td><td>Lolos ketiganya</td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total</th><td data-l="Soal">110</td><td data-l="Waktu">100 menit</td><td data-l="Maks">550</td><td data-l="Syarat">Lolos ketiganya</td></tr></tfoot>
           </table>
         </div>
         <div class="aturan">
