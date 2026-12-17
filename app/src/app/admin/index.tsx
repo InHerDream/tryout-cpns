@@ -23,6 +23,14 @@ export default function BerandaAdmin() {
             <Teks>{data.paket} paket. Ubah judul, harga, status terbit, dan isi soal.</Teks>
             <Tombol label="Kelola paket" jenis="kedua" onPress={() => router.push('/admin/paket')} />
           </Kartu>
+          <Kartu aksen={data.memberAktif > 0 && data.harian.siap < 14}>
+            <Judul tingkat={2}>Intensif dan paket harian</Judul>
+            <Teks>{data.memberAktif} member Intensif aktif.</Teks>
+            <Teks>{data.harian.siap > 0
+              ? `Stok paket harian siap terbit: ${data.harian.siap} hari, sampai ${data.harian.terakhir}.`
+              : 'Belum ada paket harian yang siap terbit.'}{data.harian.belumCek > 0 ? ` ${data.harian.belumCek} paket belum lolos cek fakta.` : ''}</Teks>
+            <Teks kecil redup>Disarankan stok minimal 14 hari. Paket harian dimasukkan lewat skrip harian/masukkan.mjs.</Teks>
+          </Kartu>
           <Kartu>
             <Judul tingkat={2}>Rekening transfer</Judul>
             <Teks>Rekening tujuan yang ditampilkan ke peserta saat memilih transfer manual.</Teks>

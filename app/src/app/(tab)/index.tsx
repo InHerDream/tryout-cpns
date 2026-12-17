@@ -5,7 +5,7 @@ import { SUBTES } from '@siapasn/inti';
 import { Ikon } from '@/komponen/Ikon';
 import { GridPaket, KartuPaket, gayaSel } from '@/komponen/KartuPaket';
 import { BatangAmbang, Judul, Kartu, Layar, Lembar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
-import { adalahBundel, api } from '@/lib/api';
+import { adalahBundel, adalahReguler, api } from '@/lib/api';
 import { MEREK } from '@/lib/merek';
 import { useSesi } from '@/lib/sesi';
 import { SKD_MULAI_WIB, SKD_SELESAI, sisaHari, sisaWaktu } from '@/lib/target';
@@ -26,7 +26,7 @@ export default function Beranda() {
     return { paket, akses, berjalan, terakhir, dikerjakan };
   });
   // Paket di beranda: yang bisa dikerjakan dan belum pernah dicoba lebih dulu, lalu sisanya.
-  const satuan = (data?.paket ?? []).filter((p) => !adalahBundel(p));
+  const satuan = (data?.paket ?? []).filter(adalahReguler);
   const bisa = (id: string, harga: number) => harga === 0 || !!data?.akses.has(id);
   const urut = [...satuan].sort((a, b) => skorUrut(b) - skorUrut(a) || a.urutan - b.urutan).slice(0, 4);
   function skorUrut(p: (typeof satuan)[number]) { return (bisa(p.id, p.harga) ? 2 : 0) + (data?.dikerjakan.has(p.id) ? 0 : 1); }
@@ -101,8 +101,8 @@ export default function Beranda() {
       <GridPaket lebar={lebar}>
         {urut.map((p) => <KartuPaket key={p.id} p={p} style={gayaSel(lebar)} dimiliki={bisa(p.id, p.harga)} />)}
       </GridPaket>
-      {!!data && data.paket.some(adalahBundel) && (
-        <Tombol label="Hemat dengan bundel 5 paket" jenis="kedua" onPress={() => router.push('/paket')} />
+      {!!data && data.paket.some((p) => adalahBundel(p) && p.dijual) && (
+        <Tombol label="Hemat dengan bundel atau Intensif" jenis="kedua" onPress={() => router.push('/paket')} />
       )}
       <Teks kecil redup style={{ marginTop: JARAK.l }}>{MEREK.disclaimer}</Teks>
     </Layar>

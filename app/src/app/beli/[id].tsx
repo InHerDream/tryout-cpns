@@ -4,7 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { Garis, Judul, Kartu, Layar, Lencana, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
-import { api, NAMA_METODE, rupiah, STATUS_BELI, type Pembelian } from '@/lib/api';
+import { api, masaAktif, NAMA_METODE, rupiah, STATUS_BELI, type HargaSaya, type Keanggotaan, type Pembelian } from '@/lib/api';
 import { useSesi } from '@/lib/sesi';
 import { pesanGalat, supabase } from '@/lib/supabase';
 import { JARAK, useTema } from '@/lib/tema';
@@ -21,8 +21,14 @@ export default function BeliPaket() {
   const [galat, setGalat] = useState('');
   const [info, setInfo] = useState('');
   const muat = useMuat(async () => {
-    const [paket, akses, beli, rekening] = await Promise.all([api.paket(id), api.aksesSaya(), api.pembelianSaya(id), api.rekening()]);
-    return { paket, dimiliki: akses.has(id), beli, rekening };
+    const [paket, akses, beli, rekening, harga, semua, anggota] = await Promise.all([
+      api.paket(id), api.aksesSaya(), api.pembelianSaya(id), api.rekening(),
+      api.hargaSaya().catch(() => ({} as Record<string, HargaSaya>)), api.daftarPaket(), api.keanggotaanSaya().catch(() => [] as Keanggotaan[]),
+    ]);
+    // Intensif bisa dibeli lagi untuk memperpanjang masa member.
+    const dimiliki = paket?.jenis !== 'intensif' && akses.has(id);
+    const h = harga[id];
+    return { paket, dimiliki, beli, rekening, harga: h, syarat: semua.find((x) => x.id === h?.syarat), masa: masaAktif(anggota) };
   }, [id]);
 
   // Halaman ini khusus web. Di iOS dan Android pembelian lewat toko aplikasi dari halaman paket.
@@ -31,7 +37,7 @@ export default function BeliPaket() {
   }
   if (muat.memuat && !muat.data) return <Layar><Memuat /></Layar>;
   if (muat.galat) return <Layar><Pesan ulangi={muat.ulangi}>{muat.galat}</Pesan></Layar>;
-  const { paket, dimiliki, beli, rekening } = muat.data!;
+  const { paket, dimiliki, beli, rekening, harga, syarat, masa } = muat.data!;
   if (!paket) return <Layar><Pesan jenis="info">Paket tidak ditemukan.</Pesan></Layar>;
   const transferAktif = beli.find((b) => b.metode === 'transfer' && ['menunggu', 'menunggu_konfirmasi', 'ditolak'].includes(b.status));
 
@@ -72,7 +78,15 @@ export default function BeliPaket() {
   return (
     <Layar>
       <Judul>{paket.judul}</Judul>
-      <Teks>Harga <Teks tebal>{rupiah(paket.harga)}</Teks>, sekali bayar.</Teks>
+      {/* Harga final dihitung ulang di server saat tagihan dibuat; angka ini hanya tampilan. */}
+      <Teks>Harga <Teks tebal>{rupiah(harga?.harga ?? paket.harga)}</Teks>, sekali bayar{paket.jenis === 'intensif' ? ` untuk ${paket.masa_bulan ?? 3} bulan member, tidak diperpanjang otomatis` : ''}.</Teks>
+      {harga && harga.harga < harga.normal && (
+        <Pesan jenis="ok">Harga lanjutan karena kamu sudah memiliki {syarat?.judul ?? 'bundel lainnya'}. Harga normal {rupiah(harga.normal)}.</Pesan>
+      )}
+      {paket.jenis === 'intensif' && masa && (
+        <Pesan jenis="info">Masa membermu aktif sampai {masa.berakhir.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}. Pembelian ini menambah {paket.masa_bulan ?? 3} bulan dari tanggal itu.</Pesan>
+      )}
+      {!paket.dijual && !dimiliki && <Pesan jenis="info">Paket ini tidak dijual lagi. Pembayaran transfer yang sudah dibuat tetap bisa diselesaikan.</Pesan>}
       {dimiliki && (
         <View style={{ gap: JARAK.s }}>
           <Pesan jenis="ok">Paket ini sudah Anda miliki.</Pesan>
@@ -82,13 +96,13 @@ export default function BeliPaket() {
       {galat && <Pesan>{galat}</Pesan>}
       {info && <Pesan jenis="ok">{info}</Pesan>}
 
-      {!dimiliki && (
+      {!dimiliki && (paket.dijual || transferAktif) && (
         <>
-          <Kartu>
+          {paket.dijual && <Kartu>
             <Judul tingkat={2}>Bayar online</Judul>
             <Teks redup>QRIS, e-wallet, virtual account bank, atau kartu lewat Midtrans. Paket terbuka otomatis setelah pembayaran berhasil.</Teks>
             <Tombol label="Bayar online" onPress={bayarOnline} memuat={sibuk === 'midtrans'} nonaktif={!!sibuk} />
-          </Kartu>
+          </Kartu>}
 
           <Kartu>
             <Judul tingkat={2}>Transfer manual</Judul>
