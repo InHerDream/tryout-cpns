@@ -1,0 +1,7 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Uji lebar HP</title>
+<style>body{margin:0;background:#888;display:flex;gap:12px;padding:6px;font:12px sans-serif}figure{margin:0}figcaption{color:#fff;margin-bottom:2px}iframe{border:0;background:#fff;display:block}</style></head>
+<body><script>var q=new URLSearchParams(location.search),f=q.get('f')||'index.html',w=+q.get('w')||390,h=+q.get('h')||940,S=(q.get('s')||'').split('|'),gelap=q.get('gelap');
+if(gelap)try{localStorage.setItem('pasti-asn:tema','gelap')}catch(e){}else try{localStorage.removeItem('pasti-asn:tema')}catch(e){}
+S.forEach(function(s){var ff=f;if(s.indexOf('@')>=0){ff=s.split('@')[0];s=s.split('@')[1];}var fg=document.createElement('figure'),c=document.createElement('figcaption'),fr=document.createElement('iframe');
+c.textContent=w+'px '+ff+' '+(s||'atas');fr.width=w;fr.height=h;fg.appendChild(c);fg.appendChild(fr);document.body.appendChild(fg);
+fr.onload=function(){setTimeout(function(){var x=fr.contentWindow,t=0;if(s==='BAWAH')t=x.document.documentElement.scrollHeight;else if(s){var e=x.document.querySelector(s);if(!e)return;t=e.getBoundingClientRect().top+x.scrollY-92;}x.scrollTo({top:t,behavior:'instant'});},700);};fr.src=ff;});</script></body></html>
