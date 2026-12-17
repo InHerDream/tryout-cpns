@@ -32,13 +32,48 @@ mirip; jawaban terbaik tidak boleh sering menjadi opsi terpanjang atau terpendek
 Setiap pasal, tanggal, atau data resmi yang dikutip dicatat di `ruj` beserta sumber dan status. `lolos_cek` hanya `true`
 bila semua rujukan berstatus `terverifikasi`. `terbitkan_harian()` tidak menerbitkan paket yang belum lolos cek.
 
-## Alur harian (untuk tugas terjadwal)
+## Alur harian otomatis (untuk tugas terjadwal)
 
-1. Tulis paket baru `paket/NNN*.mjs` mengikuti aturan di atas. Cek fakta setiap rujukan ke sumber resmi.
-2. `node harian/cek/NNN.mjs` dan `node harian/bangun.mjs NNN <tanggal terbit>`; perbaiki sampai lolos.
-3. Buka pull request berisi paket itu. Setelah disetujui, jalankan `node harian/masukkan.mjs supabase/harian/harian-NNN.json`
-   (atau tempel `.sql` di SQL Editor).
-4. `select public.terbitkan_harian()` dijalankan setiap hari pukul 17.00 UTC (00.00 WIB) oleh pg_cron:
-   `select cron.schedule('terbitkan-harian', '0 17 * * *', $$select public.terbitkan_harian()$$);`
-   Jadwal ini belum dibuat; buat setelah pemilik setuju dan stok paket siap.
-5. Panel admin menampilkan sisa stok paket yang siap terbit. Jaga stok minimal 14 hari.
+Pemilik meminta paket harian disiapkan otomatis setiap hari (18 Desember 2026). Langkah ini ditulis untuk sesi baru
+yang tidak tahu riwayatnya. Semua SQL dijalankan dengan peran postgres (Supabase SQL Editor atau `execute_sql` MCP,
+proyek `wplbnbtgvszldfiofapy`).
+
+1. **Cek apakah perlu paket baru.** Jalankan:
+   ```sql
+   select (select count(*) from public.keanggotaan where berakhir > now()) as member_aktif,
+          (select coalesce(max(substring(id from 8)::int), 0) from public.paket where jenis = 'harian') as nomor_terakhir,
+          (select array_agg(tanggal_terbit order by tanggal_terbit) from public.paket
+            where jenis = 'harian' and tanggal_terbit >= public.tanggal_wib(now())) as tanggal_tersedia;
+   ```
+   Bila `member_aktif` 0, berhenti. Bila ada member, siapkan paket untuk tanggal hari ini (WIB) bila belum ada,
+   lalu untuk besok bila belum ada. Satu run boleh membuat dua paket.
+2. **Ambil soal lama untuk cek kembar.** Simpan hasil ini ke `/tmp/lain.json`:
+   ```sql
+   select coalesce(jsonb_agg(s.teks || coalesce(s.deskripsi, '')), '[]') from public.soal s
+   join public.paket p on p.id = s.paket_id where p.jenis = 'harian';
+   ```
+3. **Tulis paket.** Nomor baru = `nomor_terakhir + 1`. Salin bentuk `paket/001*.mjs` ke `paket/NNN*.mjs`
+   (14 TWK, 16 TIU, 20 TKP; aspek sesuai `KOMPOSISI` dan `ASPEK_*` di `lib.mjs`). Ikuti 7 aturan di atas. Pasal yang
+   dikutip harus dicek ke teks resmi dan dicatat di `rujukan` dengan status `terverifikasi`; bila tidak bisa dicek,
+   jangan kutip nomor pasalnya. Tulis `cek/NNN.mjs` yang menghitung ulang setiap jawaban numerik dan analitis.
+4. **Periksa dan bangun.**
+   ```sh
+   node harian/cek/NNN.mjs
+   node harian/bangun.mjs NNN YYYY-MM-DD --lain /tmp/lain.json
+   node --test harian/tes/*.test.mjs
+   ```
+   Perbaiki soal sampai ketiganya lolos. Jangan melonggarkan pemeriksa.
+5. **Masukkan ke database (belum terbit).**
+   ```sh
+   node harian/potong.mjs supabase/harian/harian-NNN.json
+   ```
+   Jalankan isi `supabase/harian/kirim/harian-NNN/` berurutan: `00-siapkan.sql`, `01.sql` ... (setiap potongan harus
+   menjawab `cocok = true`; ulangi yang `false`), lalu `99-impor.sql`. Langkah terakhir menolak impor bila potongan
+   tidak lengkap, lalu menghapus tabel sementara. Bila punya kunci service role, `node harian/masukkan.mjs
+   supabase/harian/harian-NNN.json` melakukan hal yang sama dalam satu langkah.
+6. **Terbit.** pg_cron `terbitkan-harian` menjalankan `select public.terbitkan_harian()` setiap jam tepat (termasuk
+   00.00 WIB). Paket untuk hari ini yang baru masuk akan terbit paling lambat pada jam berikutnya. Fungsi ini aman
+   dipanggil berulang dan tidak menerbitkan paket yang `lolos_cek` false. Untuk menerbitkan segera:
+   `select public.terbitkan_harian();`
+
+Panel admin menampilkan sisa stok paket yang siap terbit.

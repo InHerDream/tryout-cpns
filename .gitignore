@@ -10,3 +10,4 @@ supabase/.branches/
 dist/
 web-build/
 *.tsbuildinfo
+supabase/harian/kirim/
