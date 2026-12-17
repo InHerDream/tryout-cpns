@@ -37,7 +37,11 @@ export async function tukarKodeDariUrl(): Promise<string | null> {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
   const url = new URL(window.location.href);
   const kode = url.searchParams.get('code');
-  const galat = url.searchParams.get('error_description');
+  // Google/Supabase kadang hanya mengirim ?error=... tanpa error_description (mis. saat login dibatalkan).
+  const kodeGalat = url.searchParams.get('error');
+  const galat = url.searchParams.get('error_description')
+    || (kodeGalat === 'access_denied' ? 'Login Google dibatalkan. Coba lagi bila ingin masuk.' : null)
+    || (kodeGalat ? `Login Google gagal (${kodeGalat}). Coba lagi.` : null);
   if (!kode && !galat) return null;
   url.searchParams.delete('code'); url.searchParams.delete('error'); url.searchParams.delete('error_code'); url.searchParams.delete('error_description');
   window.history.replaceState(null, '', url.pathname + url.search + url.hash);
