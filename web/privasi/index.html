@@ -46,6 +46,14 @@ header .bungkus{pointer-events:auto;width:min(820px,100% - 1.5rem);display:flex;
 main.bungkus{width:min(820px,100% - 1.5rem);margin-block:1.5rem 2rem;padding:clamp(1.5rem,5vw,3rem);background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1)}
 .ringkas{border-radius:16px}
 footer{border-top:0;padding-top:.5rem}
+@media (max-width:600px){
+  table,tbody{display:block}
+  thead{display:none}
+  tr{display:grid;gap:.35rem;padding:.8rem 0;border-bottom:1px solid var(--garis)}
+  td{display:block;padding:0;border:0}
+  td:first-child{font-weight:600}
+  td+td::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:600;color:var(--redup)}
+}
 </style>
 </head>
 <body>
@@ -64,13 +72,13 @@ footer{border-top:0;padding-top:.5rem}
 <table>
 <thead><tr><th scope="col">Data</th><th scope="col">Dari mana</th><th scope="col">Untuk apa</th></tr></thead>
 <tbody>
-<tr><td>Nama dan alamat email</td><td>Kamu isi saat mendaftar, atau dari akun Google bila kamu memilih masuk dengan Google</td><td>Membuat akunmu, membuatmu bisa masuk, dan mengirim email penting seperti verifikasi akun dan atur ulang password</td></tr>
-<tr><td>Nomor HP (WhatsApp) dan jenis kelamin</td><td>Kamu isi saat mendaftar dengan email</td><td>Menghubungimu bila ada kendala akun atau pembayaran. Kami tidak memakai nomormu untuk promosi tanpa persetujuanmu dan tidak membagikannya ke pihak lain</td></tr>
-<tr><td>Password</td><td>Kamu isi saat mendaftar dengan email</td><td>Masuk ke akun. Password disimpan dalam bentuk acak (hash), sehingga kami pun tidak bisa membacanya</td></tr>
-<tr><td>Jawaban, waktu pengerjaan, tanda ragu-ragu, dan skor tryout</td><td>Saat kamu mengerjakan tryout</td><td>Menghitung skor, menampilkan pembahasan, riwayat, progres, dan diagnosis kelemahanmu</td></tr>
-<tr><td>Catatan pembelian: paket, nominal, metode, status, dan nomor pesanan</td><td>Saat kamu membeli paket</td><td>Membuka akses paket yang kamu beli dan menangani kendala pembayaran</td></tr>
-<tr><td>Foto bukti transfer</td><td>Kamu unggah bila membayar lewat transfer manual</td><td>Mengonfirmasi pembayaranmu</td></tr>
-<tr><td>Data teknis dasar seperti alamat IP, jenis peramban, dan waktu akses</td><td>Tercatat otomatis oleh server penyedia layanan kami</td><td>Menjaga keamanan layanan, mencegah penyalahgunaan, dan memperbaiki gangguan</td></tr>
+<tr><td data-l="Data">Nama dan alamat email</td><td data-l="Dari mana">Kamu isi saat mendaftar, atau dari akun Google bila kamu memilih masuk dengan Google</td><td data-l="Untuk apa">Membuat akunmu, membuatmu bisa masuk, dan mengirim email penting seperti verifikasi akun dan atur ulang password</td></tr>
+<tr><td data-l="Data">Nomor HP (WhatsApp) dan jenis kelamin</td><td data-l="Dari mana">Kamu isi saat mendaftar dengan email</td><td data-l="Untuk apa">Menghubungimu bila ada kendala akun atau pembayaran. Kami tidak memakai nomormu untuk promosi tanpa persetujuanmu dan tidak membagikannya ke pihak lain</td></tr>
+<tr><td data-l="Data">Password</td><td data-l="Dari mana">Kamu isi saat mendaftar dengan email</td><td data-l="Untuk apa">Masuk ke akun. Password disimpan dalam bentuk acak (hash), sehingga kami pun tidak bisa membacanya</td></tr>
+<tr><td data-l="Data">Jawaban, waktu pengerjaan, tanda ragu-ragu, dan skor tryout</td><td data-l="Dari mana">Saat kamu mengerjakan tryout</td><td data-l="Untuk apa">Menghitung skor, menampilkan pembahasan, riwayat, progres, dan diagnosis kelemahanmu</td></tr>
+<tr><td data-l="Data">Catatan pembelian: paket, nominal, metode, status, dan nomor pesanan</td><td data-l="Dari mana">Saat kamu membeli paket</td><td data-l="Untuk apa">Membuka akses paket yang kamu beli dan menangani kendala pembayaran</td></tr>
+<tr><td data-l="Data">Foto bukti transfer</td><td data-l="Dari mana">Kamu unggah bila membayar lewat transfer manual</td><td data-l="Untuk apa">Mengonfirmasi pembayaranmu</td></tr>
+<tr><td data-l="Data">Data teknis dasar seperti alamat IP, jenis peramban, dan waktu akses</td><td data-l="Dari mana">Tercatat otomatis oleh server penyedia layanan kami</td><td data-l="Untuk apa">Menjaga keamanan layanan, mencegah penyalahgunaan, dan memperbaiki gangguan</td></tr>
 </tbody>
 </table>
 <p>Kami tidak meminta NIK, nomor KTP, alamat rumah, atau nomor rekening. Satu-satunya pengecualian: bila kamu mengajukan refund untuk pembayaran yang tidak bisa dikembalikan ke metode semula, kamu menuliskan nomor rekening atau e-wallet sendiri di email pengajuan, dan nomor itu hanya kami pakai untuk mengirim pengembalian dana. Data kartu pembayaran tidak pernah melewati atau disimpan oleh kami, karena langsung diproses oleh penyedia pembayaran.</p>
