@@ -291,6 +291,131 @@ html[data-tema=gelap] .kotak>article.utama .redup{color:var(--redup)}
 html[data-tema=gelap] .tab-daftar button[aria-selected=true]{color:#0f1a29}
 html[data-tema=gelap] .ajakan{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
 html[data-tema=gelap] .angka{background:var(--putih)}
+/* ===== Gaya melayang (Des 2026) =====
+   Kartu dan bilah terangkat dari kertas dengan bayangan bernuansa navy, bukan garis tepi tebal.
+   Radius bertingkat: kontrol 12px, kartu 18-20px, panel 24px, bilah navigasi dan tombol berbentuk pil. */
+:root{
+  --bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);
+  --bayang-2:0 2px 4px rgba(28,53,82,.05),0 16px 32px -12px rgba(28,53,82,.26);
+  --bayang-3:0 6px 12px -4px rgba(28,53,82,.10),0 30px 60px -20px rgba(28,53,82,.40);
+  --cincin:0 0 0 1px rgba(42,75,106,.07);
+  --kaca:color-mix(in srgb,var(--putih) 84%,transparent);
+}
+html[data-tema=gelap]{
+  --bayang-1:0 1px 2px rgba(0,0,0,.30),0 8px 18px -8px rgba(0,0,0,.55);
+  --bayang-2:0 2px 4px rgba(0,0,0,.30),0 18px 34px -12px rgba(0,0,0,.65);
+  --bayang-3:0 6px 12px -4px rgba(0,0,0,.35),0 32px 60px -18px rgba(0,0,0,.75);
+  --cincin:0 0 0 1px rgba(233,238,244,.07);
+}
+
+/* tombol pil */
+.tombol{border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.tombol.utama{box-shadow:0 10px 22px -10px color-mix(in srgb,#b07a24 90%,transparent)}
+.tombol.utama:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px color-mix(in srgb,#b07a24 95%,transparent)}
+.tombol.kedua{border-width:1.5px}
+
+/* kepala: bilah pil yang melayang, lepas dari tepi layar */
+header{background:none;backdrop-filter:none;border-bottom:0;padding-top:.75rem;pointer-events:none}
+.kepala.bungkus{width:min(1160px,100% - 1.5rem)}
+.kepala{pointer-events:auto;min-height:62px;gap:1rem;padding:.45rem .5rem .45rem 1.1rem;border-radius:999px;background:var(--kaca);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.merek img{width:36px;height:36px}
+nav{gap:.15rem}
+nav a{padding:.45rem .8rem;border-radius:999px;transition:background-color .15s}
+nav a:hover{text-decoration:none;background:var(--bidang)}
+.tombol-tema{border:0;border-radius:999px;background:var(--bidang)}
+.tombol-tema:hover{background:var(--garis)}
+.kepala .tombol{min-height:44px;padding:.45rem 1.15rem}
+@media (max-width:520px){.kepala{padding-left:.9rem;gap:.5rem}.merek{font-size:1.15rem}}
+
+/* pembuka: ponsel melayang di atas bayangannya sendiri */
+.pembuka{padding:3.5rem 0 3.5rem}
+.ponsel{border-radius:40px;box-shadow:var(--bayang-3);animation:apung 7s ease-in-out infinite}
+.panggung::after{content:"";position:absolute;left:14%;right:14%;bottom:-2.4rem;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(28,53,82,.32),transparent);animation:bayangan-apung 7s ease-in-out infinite;z-index:-1}
+html[data-tema=gelap] .panggung::after{background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.melayang{border:0;border-radius:16px;box-shadow:var(--cincin),var(--bayang-2);animation:apung 6s ease-in-out infinite;z-index:1}
+.melayang.kanan{animation-delay:-3s;box-shadow:0 16px 30px -12px color-mix(in srgb,#b07a24 85%,transparent)}
+@keyframes apung{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes bayangan-apung{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.7}}
+
+/* baris angka: satu bilah melayang */
+.angka-baris{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-2)}
+
+/* bagian lembut menjadi nampan membulat yang tidak menempel ke tepi layar */
+section.bagian.garis{border-top:0}
+section.bagian.lembut{margin-inline:max(.75rem,(100% - 1240px)/2);border-radius:32px}
+@media (max-width:600px){section.bagian.lembut{margin-inline:.5rem;border-radius:26px}section.bagian{padding:3.5rem 0}}
+
+/* kartu */
+.kotak>article{border:0;border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
+.kotak>article.utama{box-shadow:var(--bayang-3)}
+.ikon{border-radius:14px}
+.mini span,.skor,.status-daftar,.harga .pita,.ubin b em,.lini li.kini .tahap b::after{border-radius:999px}
+.panel{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-1)}
+.panel.tegas{border:0;box-shadow:var(--cincin),var(--bayang-2)}
+.diagnosis{border-radius:14px}
+.ubin li{border:0;border-radius:16px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .18s ease,box-shadow .18s ease}
+.ubin li:hover{transform:translateY(-2px);box-shadow:var(--cincin),var(--bayang-2)}
+.ubin li.besar{box-shadow:0 0 0 1.5px var(--tinta),var(--bayang-1)}
+.rujukan a,.rujukan div{border:0;border-radius:20px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .18s ease,box-shadow .18s ease}
+.rujukan a:hover{transform:translateY(-3px);box-shadow:var(--cincin),var(--bayang-3)}
+.cari-formasi{border-radius:24px;padding:1.4rem 1.5rem;box-shadow:var(--bayang-3)}
+.cari-formasi input{border-radius:999px;padding-inline:1.2rem}
+html[data-tema=gelap] .cari-formasi{border:0;box-shadow:var(--cincin),var(--bayang-3)}
+
+/* langkah: kartu dengan nomor yang menempel di tepinya */
+.langkah{gap:1.25rem;padding-top:1.1rem}
+.langkah li{border-top:0;background:var(--putih);border-radius:20px;padding:1.9rem 1.4rem 1.4rem;box-shadow:var(--cincin),var(--bayang-1)}
+.langkah li::before{position:absolute;top:-1.1rem;left:1.25rem;box-shadow:0 8px 16px -8px color-mix(in srgb,#b07a24 90%,transparent)}
+@media (max-width:760px){.langkah{gap:1.75rem}}
+
+/* contoh pembahasan */
+.tab-daftar{gap:.5rem}
+.tab-daftar button{border:0;border-radius:999px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .15s ease}
+.tab-daftar button:hover{transform:translateY(-1px)}
+.contoh{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-2)}
+
+/* cek passing grade */
+.lembar{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-2);overflow:hidden}
+.lembar-kepala{border-bottom:1px solid var(--garis)}
+.hasil{border-top:1px solid var(--garis);border-radius:0}
+.saran{border-radius:0}
+.angka{border-radius:10px}
+.vonis{border-radius:999px;padding:.4rem .95rem}
+.tabel-wadah{border:0;border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
+.aturan div{background:var(--putih);border-left:0;border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--cincin),var(--bayang-1);position:relative}
+.aturan div::before{content:"";position:absolute;left:0;top:1rem;bottom:1rem;width:4px;border-radius:0 4px 4px 0;background:var(--emas)}
+
+/* layar aplikasi */
+.layar img{border:0;border-radius:26px;box-shadow:var(--cincin),var(--bayang-3)}
+@media (max-width:760px){.layar{padding:.5rem .25rem 2rem}}
+
+/* harga */
+.harga article{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .2s ease,box-shadow .2s ease}
+.harga article:hover{transform:translateY(-4px);box-shadow:var(--cincin),var(--bayang-3)}
+.harga article.unggul{border:0;box-shadow:0 0 0 2px var(--tinta),var(--bayang-2)}
+.harga article.unggul:hover{box-shadow:0 0 0 2px var(--tinta),var(--bayang-3)}
+.harga .pita{box-shadow:0 8px 16px -8px color-mix(in srgb,#b07a24 90%,transparent)}
+
+/* faq */
+.faq{gap:.75rem}
+details{border:0;border-radius:18px;box-shadow:var(--cincin),var(--bayang-1);transition:box-shadow .2s ease}
+details[open]{box-shadow:var(--cincin),var(--bayang-2)}
+summary::after{width:1.8rem;height:1.8rem;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--bidang);font-size:1.1rem}
+
+/* ajakan akhir */
+.ajakan{border-radius:28px;padding:clamp(1.75rem,5vw,2.75rem);box-shadow:var(--bayang-3)}
+html[data-tema=gelap] .ajakan{border:0;box-shadow:var(--cincin),var(--bayang-3)}
+html[data-tema=gelap] .melayang{border:0}
+
+/* bilah aksi melayang di bawah layar HP, muncul setelah tombol di pembuka terlewati */
+.bar-bawah{display:none}
+@media (max-width:860px){
+  .bar-bawah{display:flex;gap:.5rem;position:fixed;z-index:30;left:.75rem;right:.75rem;bottom:.75rem;padding:.45rem;border-radius:999px;background:var(--kaca);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-3);transform:translateY(calc(100% + 1.5rem));opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility 0s linear .3s}
+  .bar-bawah.tampil{transform:none;opacity:1;visibility:visible;transition:transform .3s ease,opacity .3s ease}
+  .bar-bawah .tombol{flex:1 1 0;min-height:46px;padding:.45rem .9rem}
+  .bar-bawah .tombol.kedua{flex:0 0 auto;border:0;background:var(--bidang)}
+  footer{padding-bottom:6.5rem}
+}
 </style>
 </head>
 <body>
@@ -712,6 +837,11 @@ html[data-tema=gelap] .angka{background:var(--putih)}
   <p>© <span id="tahun">2026</span> Pasti ASN</p>
 </footer>
 
+<nav class="bar-bawah" id="bar-bawah" aria-label="Aksi cepat" inert>
+  <a class="tombol kedua" href="#cek-skor">Cek skor</a>
+  <a class="tombol utama" href="/app/">Mulai tryout gratis</a>
+</nav>
+
 <script>
 (function(){
   // Tab contoh pembahasan. Tanpa JavaScript, ketiga contoh tetap tampil berurutan.
@@ -795,6 +925,20 @@ html[data-tema=gelap] .angka{background:var(--putih)}
   if(kini<skd){var h=Math.ceil((skd-kini)/HARI),m=Math.floor(h/7);
     sisa.innerHTML='<b>SKD mulai 2 Februari 2027, '+(h>13?'sekitar '+m+' minggu':h+' hari')+' lagi.</b> Cukup untuk '+Math.max(1,Math.floor(h/7)*2)+' tryout kalau kamu latihan dua kali seminggu. Mulai dari subtes terlemah.';}
   else sisa.innerHTML='<b>Jadwal SKD 2–21 Februari 2027.</b> Cek jadwal dan lokasi ujianmu di SSCASN.';
+})();
+</script>
+<script>
+(function(){
+  // Bilah aksi di bawah layar HP: tampil setelah tombol di pembuka terlewati, sembunyi lagi di ajakan akhir.
+  var bar=document.getElementById('bar-bawah'),awal=document.querySelector('.pembuka .aksi'),akhir=document.querySelector('.ajakan');
+  if(!bar||!awal||!('IntersectionObserver' in window))return;
+  var lewat=false,diAkhir=false;
+  function atur(){var on=lewat&&!diAkhir;bar.classList.toggle('tampil',on);if(on)bar.removeAttribute('inert');else bar.setAttribute('inert','');}
+  new IntersectionObserver(function(e){e.forEach(function(x){
+    if(x.target===awal)lewat=!x.isIntersecting&&x.boundingClientRect.top<0;
+    else diAkhir=x.isIntersecting;
+  });atur();}).observe(awal);
+  if(akhir)new IntersectionObserver(function(e){diAkhir=e[0].isIntersecting;atur();}).observe(akhir);
 })();
 </script>
 </body>

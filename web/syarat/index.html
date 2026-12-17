@@ -36,10 +36,20 @@ table{width:100%;border-collapse:collapse;font-size:.97rem}
 th,td{text-align:left;vertical-align:top;padding:.6rem .5rem;border-bottom:1px solid var(--garis)}
 th{font-weight:600}
 footer{border-top:1px solid var(--garis);padding:1.5rem 0 2.5rem;color:var(--redup);font-size:.95rem}
+/* Gaya melayang (Des 2026): kepala berbentuk pil dan isi halaman di atas lembar yang terangkat */
+:root{--putih:#fffdf8;--bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);--bayang-2:0 2px 4px rgba(28,53,82,.05),0 18px 40px -16px rgba(28,53,82,.28);--cincin:0 0 0 1px rgba(42,75,106,.07)}
+html[data-tema=gelap]{--putih:#132238;--bayang-1:0 1px 2px rgba(0,0,0,.3),0 8px 18px -8px rgba(0,0,0,.55);--bayang-2:0 2px 4px rgba(0,0,0,.3),0 20px 40px -14px rgba(0,0,0,.7);--cincin:0 0 0 1px rgba(233,238,244,.07)}
+header{position:sticky;top:0;z-index:5;padding:.75rem 0 0;border-bottom:0;pointer-events:none}
+header .bungkus{pointer-events:auto;width:min(820px,100% - 1.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.4rem .45rem .4rem 1.05rem;border-radius:999px;background:color-mix(in srgb,var(--putih) 84%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.masuk{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid var(--tinta);font-weight:600;font-size:.97rem;text-decoration:none}
+.masuk:hover{background:var(--bidang)}
+main.bungkus{width:min(820px,100% - 1.5rem);margin-block:1.5rem 2rem;padding:clamp(1.5rem,5vw,3rem);background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1)}
+.ringkas{border-radius:16px}
+footer{border-top:0;padding-top:.5rem}
 </style>
 </head>
 <body>
-<header><div class="bungkus"><a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="36" height="36">Pasti ASN</a></div></header>
+<header><div class="bungkus"><a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="36" height="36">Pasti ASN</a><a class="masuk" href="/app/">Masuk</a></div></header>
 <main class="bungkus">
 <h1>Syarat dan Ketentuan</h1>
 <p class="tanggal">Berlaku sejak 16 Desember 2026</p>
