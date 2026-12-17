@@ -67,6 +67,10 @@ function Pembahasan({ q, no, dipilih }: { q: Soal; no: number; dipilih: string |
             ))}
           </Baris>
           <Baris judul="Kata kunci pemicu">{p.kataKunci}</Baris>
+          {!!p.caraCepat && <Baris judul="Cara tercepat">{p.caraCepat}</Baris>}
+          {Array.isArray(p.rujukan) && p.rujukan.length > 0 && (
+            <Teks kecil redup>Rujukan: {(p.rujukan as { kutipan: string }[]).map((x) => x.kutipan).join(' ')}</Teks>
+          )}
           <View style={{ backgroundColor: w.bidang, borderRadius: 8, padding: JARAK.m }}><Teks><Teks tebal>Untuk dihafal: </Teks>{p.ringkasan}</Teks></View>
         </>
       )}
@@ -80,6 +84,7 @@ function Pembahasan({ q, no, dipilih }: { q: Soal; no: number; dipilih: string |
             </View>
           ))}
           <Baris judul={`Pola skor 5 (${q.aspek})`}>{p.polaSkor5}</Baris>
+          {!!p.caraCepat && <Baris judul="Cara tercepat">{p.caraCepat}</Baris>}
           {!benar && <View style={{ backgroundColor: w.bidang, borderRadius: 8, padding: JARAK.m }}><Teks><Teks tebal>Rumus {q.aspek.toLowerCase()}: </Teks>{p.rumus}</Teks></View>}
         </>
       )}

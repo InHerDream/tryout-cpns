@@ -7,15 +7,26 @@ export interface SoalAdmin {
   opsi: { huruf: string; teks: string; skor: number | null; jebakan: string | null; alasan: string | null }[];
 }
 
+export interface StokHarian { tanggal: string; paket_id: string; soal: number; lolos_cek: boolean; terbit: boolean }
+
 const cek = <T,>(r: { data: unknown; error: unknown }) => { if (r.error) throw r.error; return r.data as T; };
 
 export const admin = {
   ringkasan: async () => {
-    const [m, p] = await Promise.all([
+    const [m, p, h, a] = await Promise.all([
       supabase.from('pembelian').select('id', { count: 'exact', head: true }).eq('status', 'menunggu_konfirmasi'),
       supabase.from('paket').select('id', { count: 'exact', head: true }),
+      supabase.rpc('stok_harian'),
+      supabase.from('keanggotaan').select('user_id').gt('berakhir', new Date().toISOString()),
     ]);
-    return { menunggu: m.count ?? 0, paket: p.count ?? 0 };
+    const stok = (h.data ?? []) as StokHarian[];
+    const hariIni = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10); // tanggal WIB
+    const siap = stok.filter((x) => x.tanggal >= hariIni && x.lolos_cek && x.soal === 50);
+    return {
+      menunggu: m.count ?? 0, paket: p.count ?? 0,
+      harian: { siap: siap.length, terakhir: siap.at(-1)?.tanggal ?? null, belumCek: stok.filter((x) => x.tanggal >= hariIni && !x.lolos_cek).length },
+      memberAktif: new Set((a.data ?? []).map((x) => x.user_id as string)).size,
+    };
   },
   pembelian: async (status: string) => cek<(Pembelian & { paket: { judul: string } | null })[]>(
     await supabase.from('pembelian').select('*, paket(judul)').eq('status', status).order('dibuat', { ascending: false }).limit(100)),

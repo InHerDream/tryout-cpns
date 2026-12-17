@@ -189,7 +189,7 @@ td.ambang{font-weight:700}
 @media (max-width:760px){.layar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem}.layar li{scroll-snap-align:start}.layar li:nth-child(2){margin-top:0}}
 
 /* harga */
-.harga{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:stretch}
+.harga{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:stretch}
 .harga article{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.5rem;display:flex;flex-direction:column;gap:.9rem}
 .harga article.unggul{border:2px solid var(--tinta);position:relative}
 .harga .pita{position:absolute;top:-.85rem;left:1.25rem;background:var(--emas);color:var(--di-emas);font:800 .85rem var(--judul);padding:.2rem .7rem;border-radius:6px}
@@ -198,6 +198,7 @@ td.ambang{font-weight:700}
 .harga ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.97rem}
 .harga li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:.5rem}
 .harga .tombol{margin-top:auto}
+@media (max-width:1100px){.harga{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.harga{grid-template-columns:1fr;max-width:520px}}
 
 /* faq */
@@ -677,7 +678,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
     </div>
     <ol class="langkah">
       <li><h3>Buat akun dengan email</h3><p class="redup">Daftar dengan nama, email, dan password. Akunnya sama di HP maupun laptop.</p></li>
-      <li><h3>Kerjakan paket gratis</h3><p class="redup">Tryout pengenalan 26 soal dalam 30 menit untuk merasakan tingkat soal dan cara penilaiannya.</p></li>
+      <li><h3>Kerjakan paket gratis</h3><p class="redup">Tryout pengenalan 110 soal dalam 100 menit untuk merasakan tingkat soal dan cara penilaiannya.</p></li>
       <li><h3>Kejar subtes terlemah</h3><p class="redup">Baca pembahasan, ikuti rencana latihan, lalu lanjut ke paket lengkap 110 soal.</p></li>
     </ol>
   </div>
@@ -814,8 +815,8 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
   <div class="bungkus">
     <div class="kepala-bagian">
       <span class="label">Harga</span>
-      <h2>Mulai gratis, bayar per paket saat siap</h2>
-      <p class="redup">Sekali beli, paket bisa dikerjakan dan dibaca pembahasannya kapan saja. Tanpa langganan bulanan.</p>
+      <h2>Mulai gratis, pilih paket saat siap</h2>
+      <p class="redup">Sekali bayar, tanpa tagihan otomatis. Paket yang sudah kamu dapat bisa dikerjakan dan dibaca pembahasannya kapan saja.</p>
     </div>
     <div class="harga">
       <article>
@@ -826,16 +827,22 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
       </article>
       <article>
         <h3>Satu paket</h3>
-        <p class="nominal">Rp19.750 <small>/ paket</small></p>
+        <p class="nominal">Rp19.000 <small>/ paket</small></p>
         <ul><li>110 soal, 100 menit</li><li>Sesuai kisi-kisi SKD 2026</li><li>Pilih bebas dari Paket 1 sampai 15</li></ul>
         <a class="tombol kedua" href="/app/">Lihat paket</a>
       </article>
+      <article>
+        <h3>Bundel 8 paket</h3>
+        <p class="nominal">Rp89.000 <small>/ 8 paket</small></p>
+        <ul><li>Paket 1–8 atau Paket 8–15</li><li>Hemat Rp63.000 dibanding beli satuan</li><li>Sudah punya satu bundel? Bundel lainnya cukup Rp79.000</li></ul>
+        <a class="tombol kedua" href="/app/">Pilih bundel</a>
+      </article>
       <article class="unggul">
-        <span class="pita">Paling hemat</span>
-        <h3>Bundel 5 paket</h3>
-        <p class="nominal">Rp87.250 <small>/ 5 paket</small></p>
-        <ul><li>Hemat Rp11.500 dibanding beli satuan</li><li>Paket 1–5, 6–10, atau 11–15</li><li>Kelima paket langsung terbuka</li></ul>
-        <a class="tombol utama" href="/app/">Pilih bundel</a>
+        <span class="pita">Paling lengkap</span>
+        <h3>Intensif 3 bulan</h3>
+        <p class="nominal">Rp129.000 <small>/ 3 bulan</small></p>
+        <ul><li>Semua 15 paket, milikmu selamanya</li><li>1 paket HOTS baru setiap hari, 50 soal sulit dengan pembahasan</li><li>Paket harian yang sudah terbit tetap milikmu setelah masa habis</li><li>Tidak diperpanjang otomatis</li></ul>
+        <a class="tombol utama" href="/app/">Pilih Intensif</a>
       </article>
     </div>
     <p class="catatan">Di web, bayar lewat Midtrans atau iPaymu (QRIS, e-wallet, virtual account) atau transfer bank. Di aplikasi Android dan iOS, pembayaran lewat Google Play atau App Store.</p>
@@ -857,7 +864,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
       <details><summary>Apa yang terjadi kalau waktu habis?</summary><p class="redup">Jawaban tersimpan dan tryout selesai otomatis. Soal yang belum dijawab bernilai 0.</p></details>
       <details><summary>Apakah soalnya mirip dengan ujian SKD?</summary><p class="redup">Soal kami susun mengikuti kisi-kisi SKD 2026, lengkap dengan jumlah soal, durasi 100 menit, dan cara penilaian yang sama seperti CAT BKN. Jadi saat hari ujian tiba, ritme dan tipe soalnya sudah terasa akrab.</p></details>
       <details><summary>Saya baru mulai belajar. Sebaiknya mulai dari mana?</summary><p class="redup">Kerjakan dulu tryout gratis tanpa persiapan khusus untuk tahu posisimu sekarang. Dari hasilnya, kamu akan melihat subtes mana yang paling perlu dikejar. Setelah itu, cukup latihan rutin dua kali sepekan dan baca pembahasannya dengan tenang. Pelan-pelan, skormu akan naik.</p></details>
-      <details><summary>Paket yang sudah dibeli berlaku sampai kapan?</summary><p class="redup">Tidak ada batas waktu. Paket yang sudah kamu beli bisa dikerjakan ulang dan dibaca pembahasannya kapan saja, di web maupun di aplikasi, selama kamu masuk dengan akun yang sama.</p></details>
+      <details><summary>Paket yang sudah dibeli berlaku sampai kapan?</summary><p class="redup">Tidak ada batas waktu. Paket yang sudah kamu beli bisa dikerjakan ulang dan dibaca pembahasannya kapan saja, di web maupun di aplikasi, selama kamu masuk dengan akun yang sama. Untuk Intensif, masa 3 bulan hanya mengatur kapan paket HOTS harian baru masuk. Paket harian yang terbit selama masa member tetap milikmu setelah masa habis.</p></details>
       <details><summary>Apakah ini situs resmi pemerintah?</summary><p class="redup">Bukan. Pasti ASN adalah platform latihan mandiri dan tidak berafiliasi dengan BKN maupun instansi pemerintah. Semua soal disusun tim kami sesuai kisi-kisi SKD 2026. Pendaftaran CASN resmi hanya melalui <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.</p></details>
     </div>
   </div>
