@@ -67,3 +67,33 @@ test('mulai paket #2 rumus TKP wajib mengikuti aturan-tkp.mjs', () => {
   assert.doesNotMatch(periksa(rakit(p2, '2026-12-21')).join('\n'), /rumus TKP/);
   for (const a of Object.keys(ASPEK_TKP)) assert.ok(ATURAN_TKP[a]?.skor5 && ATURAN_TKP[a]?.skor4 && ATURAN_TKP[a]?.kunci, a);
 });
+
+test('mulai paket #2 TIU wajib memakai komposisi materi baru', () => {
+  const p2 = structuredClone(paket001);
+  p2.nomor = 2;
+  const m = periksa(rakit(p2, '2026-12-21')).join('\n');
+  assert.match(m, /TIU Kecukupan data: 0, minimal 2/);
+  assert.match(m, /TIU Deret tabel: 0, minimal 1/);
+  assert.match(m, /TIU materi baru .*: \d+, minimal 10/);
+  // Komposisi yang sesuai aturan lolos bagian komposisi.
+  const pk2 = rakit(p2, '2026-12-21');
+  const label = ['Penalaran induktif', 'Penalaran induktif', 'Penalaran induktif', 'Penalaran induktif', 'Silogisme bertingkat', 'Penalaran induktif',
+    'Perbandingan kuantitatif', 'Perbandingan kuantitatif', 'Kecukupan data', 'Kecukupan data', 'Deret tabel', 'Soal cerita paling ekonomis', 'Deret', 'Soal cerita'];
+  const tiu = pk2.soal.filter((q) => q.subtes === 'TIU');
+  tiu.filter((q) => q.aspek !== 'Figural').forEach((q, i) => { q.subaspek = label[i]; });
+  tiu.filter((q) => q.aspek === 'Figural').forEach((q) => { q.subaspek = q.gambar.jenis === 'matriks' ? 'Penalaran matriks' : 'Serial'; });
+  assert.doesNotMatch(periksa(pk2).join('\n'), /minimal|subjenis TIU/);
+});
+
+test('subjenis yang dihapus, klaim mutlak di jawaban induktif, dan matriks rusak ditolak', () => {
+  const r = structuredClone(pk);
+  const tiu = r.soal.filter((q) => q.subtes === 'TIU');
+  tiu[0].subaspek = 'Analogi kata';
+  const induktif = tiu.find((q) => q.subaspek === 'Penalaran induktif');
+  induktif.opsi.find((o) => o.huruf === induktif.kunci).teks = 'Program itu pasti menurunkan angka banjir di semua daerah';
+  const mat = tiu.find((q) => q.gambar?.jenis === 'matriks');
+  mat.gambar.sel[0] = null;
+  mat.opsi[1].gambar = { ...mat.opsi[0].gambar };
+  const m = periksa(r).join('\n');
+  for (const kata of ['sudah dihapus dari kisi-kisi', 'klaim mutlak', 'tepat satu tanda tanya', 'gambar opsi matriks kembar']) assert.match(m, new RegExp(kata));
+});

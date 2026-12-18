@@ -1,7 +1,9 @@
 // Perakit dan pemeriksa paket HOTS harian (50 soal) untuk member Intensif.
 // Tidak memakai paket npm apa pun, jadi bisa dijalankan dengan Node saja.
 import { RUMUS_TKP } from './aturan-tkp.mjs';
+import { KATA_MUTLAK, MINIMUM_BARU, MINIMUM_BARU_TOTAL, MINIMUM_VARIASI, SEL_MATRIKS, SUBJENIS_DIHAPUS, SUBJENIS_TIU } from './aturan-tiu.mjs';
 export { ATURAN_TKP, PRINSIP_TKP, RUMUS_TKP } from './aturan-tkp.mjs';
+export { MINIMUM_BARU, MINIMUM_BARU_TOTAL, MINIMUM_VARIASI, PRINSIP_TIU, SUBJENIS_TIU } from './aturan-tiu.mjs';
 
 export const HURUF = ['A', 'B', 'C', 'D', 'E'];
 export const KOMPOSISI = { TWK: 14, TIU: 16, TKP: 20 };
@@ -100,6 +102,20 @@ export function rakit(paket, tanggal) {
   };
 }
 
+// Matriks 3 × 3 harus bisa digambar aplikasi: 9 sel, tepat satu tanda tanya, gambar opsi berbeda semua, atribut sel sesuai
+// selMatriks di packages/inti/src/figur.js. Keunikan jawaban dibuktikan di cek/NNN.mjs.
+function cekMatriks(q) {
+  const e = [];
+  const sah = (c) => c && SEL_MATRIKS.bentuk.includes(c.bentuk) && SEL_MATRIKS.warna.includes(c.warna) && Number.isInteger(c.titik) && c.titik >= 1 && c.titik <= SEL_MATRIKS.titikMaks;
+  const sel = q.gambar.sel ?? [];
+  if (sel.length !== 9 || sel.filter((c) => c == null).length !== 1) e.push(`${q.id}: matriks harus 9 sel dengan tepat satu tanda tanya`);
+  if (sel.some((c) => c != null && !sah(c))) e.push(`${q.id}: sel matriks tidak bisa digambar (bentuk ${SEL_MATRIKS.bentuk.join('/')}, warna ${SEL_MATRIKS.warna.join('/')}, titik 1–${SEL_MATRIKS.titikMaks})`);
+  if (q.opsi.some((o) => !sah(o.gambar))) e.push(`${q.id}: gambar opsi matriks tidak bisa digambar`);
+  const kunciSel = (c) => c && `${c.bentuk}|${c.warna}|${c.titik}`;
+  if (new Set(q.opsi.map((o) => kunciSel(o.gambar))).size !== q.opsi.length) e.push(`${q.id}: gambar opsi matriks kembar`);
+  return e;
+}
+
 const rusak = (t) => t == null || t === '' || /undefined|NaN|\[\[/.test(String(t));
 
 // Mengembalikan daftar masalah. Kosong = lolos.
@@ -111,6 +127,14 @@ export function periksa(pk, { teksLain = [] } = {}) {
   const cekAspek = (s, peta) => { for (const [a, n] of Object.entries(peta)) { const c = per(s).filter((q) => q.aspek === a).length; if (c !== n) e.push(`${s} aspek ${a}: ${c}, harus ${n}`); } };
   cekAspek('TWK', ASPEK_TWK); cekAspek('TIU', ASPEK_TIU); cekAspek('TKP', ASPEK_TKP);
   if (!/latihan buatan/i.test(pk.catatan ?? '')) e.push('catatan paket harus menyebut soal latihan buatan');
+  const baru = nomorPaket(pk.id) >= 2;
+  // Mulai paket #2: komposisi TIU mengikuti aturan 19 Desember 2026 (aturan-tiu.mjs).
+  if (baru) {
+    const jumlah = (sub) => per('TIU').filter((q) => q.subaspek === sub).length;
+    for (const [sub, n] of Object.entries({ ...MINIMUM_BARU, ...MINIMUM_VARIASI })) if (jumlah(sub) < n) e.push(`TIU ${sub}: ${jumlah(sub)}, minimal ${n}`);
+    const totalBaru = Object.keys(MINIMUM_BARU).reduce((t, sub) => t + jumlah(sub), 0);
+    if (totalBaru < MINIMUM_BARU_TOTAL) e.push(`TIU materi baru (induktif, matriks, perbandingan kuantitatif, kecukupan data): ${totalBaru}, minimal ${MINIMUM_BARU_TOTAL}`);
+  }
   const kodeSet = new Set();
   for (const q of pk.soal) {
     if (kodeSet.has(q.id)) e.push(`${q.id}: kode kembar`); kodeSet.add(q.id);
@@ -137,6 +161,14 @@ export function periksa(pk, { teksLain = [] } = {}) {
       const wajib = q.subtes === 'TWK' ? ['dasar', 'kataKunci', 'ringkasan', 'caraCepat'] : ['jalurLengkap', 'jalurCepat', 'pengecohUtama', 'kelemahan'];
       for (const f of wajib) if (rusak(p[f])) e.push(`${q.id}: ${f} kosong`);
       if (q.gambar && q.opsi.some((o) => !o.gambar)) e.push(`${q.id}: soal bergambar tetapi ada opsi tanpa gambar`);
+      if (q.gambar?.jenis === 'matriks') e.push(...cekMatriks(q));
+      if (q.subtes === 'TIU') {
+        if (q.subaspek && SUBJENIS_DIHAPUS.test(q.subaspek)) e.push(`${q.id}: subjenis "${q.subaspek}" sudah dihapus dari kisi-kisi TIU 2026`);
+        if (baru && !(SUBJENIS_TIU[q.aspek] ?? []).includes(q.subaspek)) e.push(`${q.id}: subjenis TIU "${q.subaspek}" tidak dikenal untuk aspek ${q.aspek} (lihat SUBJENIS_TIU di aturan-tiu.mjs)`);
+        if (baru && q.subaspek === 'Penalaran matriks' && q.gambar?.jenis !== 'matriks') e.push(`${q.id}: penalaran matriks wajib memakai gambar jenis matriks`);
+        const benar = q.opsi.find((o) => o.huruf === q.kunci)?.teks ?? '';
+        if (q.subaspek === 'Penalaran induktif' && KATA_MUTLAK.test(benar)) e.push(`${q.id}: jawaban penalaran induktif memakai klaim mutlak ("${benar.match(KATA_MUTLAK)[0]}"); pakai bahasa peluang`);
+      }
       // Rujukan resmi: setiap pasal yang disebut di dasar wajib tercatat di rujukan.
       if (q.subtes === 'TWK' && /Pasal\s+\d/.test(p.dasar ?? '') && !(p.rujukan?.length)) e.push(`${q.id}: menyebut pasal tanpa rujukan`);
       for (const x of p.rujukan ?? []) if (!['terverifikasi', 'belum'].includes(x.status) || rusak(x.sumber)) e.push(`${q.id}: rujukan tidak lengkap`);

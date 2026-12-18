@@ -13,7 +13,7 @@ Paket yang terbit selama masa member menjadi milik member selamanya (lihat `docs
 6. Soal ditandai sebagai latihan buatan, bukan soal asli ujian.
 7. Bahasa Indonesia baku, ringkas, dan jelas.
 
-Ditambah standar repo: TIU minimal tiga langkah berpikir dan target ≤ 90 detik; TKP skor 1–5 dengan opsi skor 4 dan 5
+Ditambah standar repo (diperbarui oleh bagian Aturan TKP dan Aturan TIU di bawah): TIU minimal tiga langkah berpikir dan target ≤ 90 detik; TKP skor 1–5 dengan opsi skor 4 dan 5
 mirip; jawaban terbaik tidak boleh sering menjadi opsi terpanjang atau terpendek.
 
 ## Aturan TKP (dari pemilik, 18 Desember 2026)
@@ -50,11 +50,51 @@ TKP (misalnya "Pelayanan Publik"), jadi isi soal harus benar-benar menguji aspek
 `RUMUS_TKP[a]` dari `aturan-tkp.mjs`. Pemeriksa menolak paket bila aspek tidak dikenal, sebaran salah, atau rumus tidak
 mengikuti aturan ini.
 
+## Aturan TIU (dari pemilik, 19 Desember 2026)
+
+Berlaku untuk soal TIU paket harian mulai paket #2, mengikuti perubahan kisi-kisi TIU SKD 2026. Isi lengkap ada di
+`aturan-tiu.mjs` (`PRINSIP_TIU`, `SUBJENIS_TIU`, `MINIMUM_BARU`, `MINIMUM_VARIASI`).
+
+1. **Dihapus:** analogi kata (diganti penalaran induktif) dan ketidaksamaan gambar / odd one out (diganti penalaran
+   matriks). Pemeriksa menolak subjenis ini.
+2. **Materi baru, sekitar 60%:** dari 16 soal TIU, minimal 10 soal berupa penalaran induktif (min. 3), penalaran matriks
+   (min. 1, sebaiknya 2), perbandingan kuantitatif (min. 2, boleh P vs Q vs R) dan kecukupan data (min. 2).
+   - **Penalaran induktif** (verbal): dari beberapa data atau kasus ke kesimpulan yang paling mungkin benar. Beda dengan
+     silogisme (deduktif, kesimpulan pasti). Jawaban benar memakai bahasa peluang ("berpeluang menurunkan risiko");
+     pengecoh khasnya klaim mutlak ("pasti menghilangkan"). Pemeriksa menolak jawaban induktif yang memuat kata mutlak
+     seperti pasti, selalu, semua.
+   - **Penalaran matriks** (figural): kotak 3 × 3, delapan terisi, satu `?`; pola per baris dan per kolom.
+   - **Perbandingan kuantitatif 3 data** dan **kecukupan data** (numerik). Lima pilihan baku kecukupan data: (1) saja
+     cukup; (2) saja cukup; (1) dan (2) bersama cukup; masing-masing cukup; tidak cukup.
+3. **Variasi baru, masing-masing minimal 1:** deret angka bentuk tabel (`Deret tabel`), silogisme bertingkat dengan 3
+   premis atau lebih (`Silogisme bertingkat`), soal cerita pilihan paling ekonomis (`Soal cerita paling ekonomis`).
+4. TIU SKD tetap 35 soal, benar +5, salah 0, ambang 80. Cara cepat boleh menyarankan menebak terarah daripada mengosongkan.
+
+### Kolom subjenis soal TIU
+
+Setiap soal TIU mengisi `s` (file `paket/NNN-tiu.mjs`), yang menjadi `subaspek` di database. Nilai yang sah per aspek:
+
+- Verbal: Penalaran induktif, Silogisme, Silogisme bertingkat, Penalaran analitis
+- Numerik: Perbandingan kuantitatif, Kecukupan data, Deret, Deret tabel, Soal cerita, Soal cerita paling ekonomis,
+  Perbandingan dan persentase
+- Figural: Penalaran matriks, Serial, Analogi gambar
+
+### Gambar matriks 3 × 3
+
+Aplikasi web dan Android sudah bisa menampilkan matriks (paket #1 soal TIU figural memakainya). Bentuk di file paket:
+`gambar: { jenis: 'matriks', sel: [9 sel, tepat satu null untuk ?] }`, setiap sel `{ bentuk, warna, titik }` dengan bentuk
+`lingkaran`/`persegi`/`segitiga`, warna `hitam`/`putih`, titik 1–6. Opsi gambar di `og` (5 sel, berbeda semua), teks opsi
+di `o` sebagai uraian ("lingkaran PUTIH 3 titik"), dan `deskripsi` menguraikan matriks per baris untuk pembaca layar.
+Pola yang bisa digambar: bangun berganti, warna berganti, jumlah titik bertambah atau berjumlah tetap. Bangun berputar dan
+gabungan dua gambar belum bisa digambar, jadi jangan dipakai. Buktikan di `cek/NNN.mjs` bahwa hanya satu opsi memenuhi
+semua aturan matriks.
+
 ## Isi folder
 
 - `paket/NNN.mjs` (+ `NNN-twk.mjs`, `NNN-tiu.mjs`, `NNN-tkp.mjs`): soal tulis. `o[0]` selalu jawaban benar; perakit mengacak
   posisinya dan menyeimbangkan huruf kunci.
 - `aturan-tkp.mjs`: aturan TKP per aspek dan teks rumus pembahasan untuk paket baru.
+- `aturan-tiu.mjs`: subjenis TIU yang sah, komposisi materi baru, dan batas gambar matriks.
 - `lib.mjs`: perakit dan pemeriksa. Pemeriksa menolak paket bila susunan atau aspek salah, opsi kembar, label jebakan tidak
   dikenal diagnosis, pembahasan atau cara tercepat kosong, skor TKP bukan 1–5, kunci tidak seimbang, ada pola panjang opsi,
   soal kembar dengan paket harian lain, atau pasal disebut tanpa rujukan.
@@ -89,7 +129,8 @@ proyek `wplbnbtgvszldfiofapy`).
    ```
 3. **Tulis paket.** Nomor baru = `nomor_terakhir + 1`. Salin bentuk `paket/001*.mjs` ke `paket/NNN*.mjs`
    (14 TWK, 16 TIU, 20 TKP; aspek sesuai `KOMPOSISI` dan `ASPEK_*` di `lib.mjs`). Ikuti 7 aturan di atas, dan untuk
-   TKP juga bagian "Aturan TKP" (isi `a` dengan nama aspek yang tepat, `r: RUMUS_TKP[a]` dari `../aturan-tkp.mjs`). Pasal yang
+   TKP juga bagian "Aturan TKP" (isi `a` dengan nama aspek yang tepat, `r: RUMUS_TKP[a]` dari `../aturan-tkp.mjs`),
+   dan untuk TIU bagian "Aturan TIU" (isi `s` dengan subjenis yang sah dan penuhi komposisi materi baru). Pasal yang
    dikutip harus dicek ke teks resmi dan dicatat di `rujukan` dengan status `terverifikasi`; bila tidak bisa dicek,
    jangan kutip nomor pasalnya. Tulis `cek/NNN.mjs` yang menghitung ulang setiap jawaban numerik dan analitis.
 4. **Periksa dan bangun.**
