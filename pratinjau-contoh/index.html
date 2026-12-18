@@ -470,8 +470,10 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
   linear-gradient(90deg,var(--kertas) 0%,color-mix(in srgb,var(--kertas) 92%,transparent) 26%,color-mix(in srgb,var(--kertas) 55%,transparent) 44%,transparent 62%),
   linear-gradient(0deg,var(--kertas) 0%,transparent 16%)}
 .hero-foto .pembuka{display:block;width:min(1120px,100% - 2.5rem);padding:4.5rem 0}
-.hero-foto .isi{max-width:540px}
-.hero-foto h1{font-size:clamp(2.4rem,5.2vw,3.9rem);line-height:1.06}
+.hero-foto .isi{max-width:640px}
+.hero-foto h1{font-size:clamp(2.3rem,4.4vw,3.4rem);line-height:1.08}
+.hero-foto h1 .satu{white-space:nowrap}
+.hero-foto .isi>p{max-width:30em}
 html[data-tema=gelap] .hero-latar{filter:brightness(.78)}
 @media (max-width:820px){
   .hero-foto{display:block;min-height:0}
@@ -479,6 +481,7 @@ html[data-tema=gelap] .hero-latar{filter:brightness(.78)}
   .hero-foto::before{inset:0 0 auto 0;height:min(96vw,560px);background:linear-gradient(180deg,transparent 0%,transparent 48%,color-mix(in srgb,var(--kertas) 70%,transparent) 72%,var(--kertas) 100%),linear-gradient(90deg,color-mix(in srgb,var(--kertas) 55%,transparent) 0%,transparent 45%)}
   .hero-foto .pembuka{padding:calc(min(96vw,560px) - 7.5rem) 0 2.5rem}
 }
+@media (max-width:420px){.hero-foto h1 .satu{white-space:normal}}
 </style>
 </head>
 <body>
@@ -504,7 +507,7 @@ html[data-tema=gelap] .hero-latar{filter:brightness(.78)}
   <div class="bungkus pembuka">
     <div class="isi">
       <span class="label">Tryout SKD CPNS 2026</span>
-      <h1 id="judul-utama">Selangkah Lebih Pasti <span class="stabilo">Menuju ASN.</span></h1>
+      <h1 id="judul-utama"><span class="satu">Selangkah Lebih Pasti</span> <span class="stabilo">Menuju ASN.</span></h1>
       <p class="redup">Persiapkan SKD CPNS dengan simulasi CAT, soal HOTS, pembahasan mendalam, dan analisis kelemahan untuk belajar lebih terarah.</p>
       <div class="aksi">
         <a class="tombol utama" href="aplikasi.html">Mulai Tryout Gratis <span aria-hidden="true">→</span></a>
