@@ -20,7 +20,7 @@ function setup({enabled=true,authorized=true,url='https://checkout.doku.com/test
   };
   const fake=async(dest,opts)=>{
     counts.fetches++;assert.equal(dest,'https://api.doku.com/checkout/v1/payment');
-    const payload=JSON.parse(opts.body); const order=payload.order;assert.equal(order.amount,79000);assert.deepEqual(payload.payment.payment_method_types,['QRIS']);
+    const payload=JSON.parse(opts.body); const order=payload.order;assert.equal(order.amount,79000);assert.equal(Object.hasOwn(payload.payment,'payment_method_types'),false);
     const digest=createHash('sha256').update(opts.body).digest('base64');
     const signature=createHmac('sha256','testkey').update('Client-Id:test\nRequest-Id:'+invoice+'\nRequest-Timestamp:'+opts.headers['Request-Timestamp']+'\nRequest-Target:/checkout/v1/payment\nDigest:'+digest).digest('base64');
     assert.equal(opts.headers.Signature,'HMACSHA256='+signature);
