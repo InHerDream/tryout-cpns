@@ -22,7 +22,7 @@ Deno.serve(async req => {
   const time=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
   const body=JSON.stringify({order:{amount:jumlah,invoice_number:order_id,currency:'IDR',
     callback_url:'https://pastiasn.id/app/beli/'+encodeURIComponent(paket)},
-    payment:{payment_due_date:60,payment_method_types:['QRIS']}});
+    payment:{payment_due_date:60}});
   try {
     const response=await fetch('https://api.doku.com'+path,{method:'POST',body,
       signal:AbortSignal.timeout(15000),redirect:'error',headers:{
