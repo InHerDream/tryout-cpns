@@ -103,10 +103,10 @@ export default function BeliPaket() {
             <Judul tingkat={2}>Bayar online</Judul>
             {dokuAktif ? (
               <>
-                <Teks redup>Bayar melalui QRIS DOKU Checkout. Paket terbuka setelah pembayaran terverifikasi.</Teks>
-                <Tombol label="Bayar QRIS" onPress={bayarOnline} memuat={sibuk === 'doku'} nonaktif={!!sibuk} />
+                <Teks redup>Pilih QRIS atau metode lain yang tersedia di DOKU Checkout. Paket terbuka setelah pembayaran terverifikasi.</Teks>
+                <Tombol label="Bayar dengan DOKU" onPress={bayarOnline} memuat={sibuk === 'doku'} nonaktif={!!sibuk} />
               </>
-            ) : <Teks redup>Pembayaran QRIS belum tersedia. Silakan gunakan transfer manual.</Teks>}
+            ) : <Teks redup>Pembayaran online belum tersedia. Silakan gunakan transfer manual.</Teks>}
           </Kartu>}
 
           <Kartu>
