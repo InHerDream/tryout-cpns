@@ -4,7 +4,7 @@ export const client = Deno.env.get('DOKU_CLIENT_ID') || '';
 const key = Deno.env.get('DOKU_SECRET_KEY') || '';
 export const ready = !!client && !!key && Deno.env.get('DOKU_PRODUKSI') === 'true';
 // Switch off new invoices independently from the webhook for in-flight payments.
-export const checkoutEnabled = ready && Deno.env.get('DOKU_ENABLED') === 'true';
+export const checkoutEnabled = ready && Deno.env.get('DOKU_ENABLED') === 'true' && Deno.env.get('DOKU_QRIS_RELEASE_APPROVED') === 'true';
 export function checkoutUrl(value: unknown): string | null {
   try {
     if (typeof value !== 'string') return null;
