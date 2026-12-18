@@ -20,14 +20,17 @@ function setup({enabled=true,authorized=true,url='https://checkout.doku.com/test
   };
   const fake=async(dest,opts)=>{
     counts.fetches++;assert.equal(dest,'https://api.doku.com/checkout/v1/payment');
-    const order=JSON.parse(opts.body).order;assert.equal(order.amount,79000);
+    const payload=JSON.parse(opts.body); const order=payload.order;assert.equal(order.amount,79000);assert.deepEqual(payload.payment.payment_method_types,['QRIS']);
+    const digest=createHash('sha256').update(opts.body).digest('base64');
+    const signature=createHmac('sha256','testkey').update('Client-Id:test\nRequest-Id:'+invoice+'\nRequest-Timestamp:'+opts.headers['Request-Timestamp']+'\nRequest-Target:/checkout/v1/payment\nDigest:'+digest).digest('base64');
+    assert.equal(opts.headers.Signature,'HMACSHA256='+signature);
     assert.equal(opts.headers['Request-Id'],invoice);
     return Response.json({response:{order,payment:{url}}});
   };
   const handler=name=>new Function('Deno','json','sb','samaAman','CORS','fetch',load('_bersama/doku')+'\nreturn '+load('doku-'+name+'/index').trim())(Deno,(x,status=200)=>Response.json(x,{status}),sb,(a,b)=>a===b,{},fake);
   const pay=handler('buat'),notify=handler('notifikasi');
-  async function send({status='SUCCESS',amount=79000,valid=true,currency='IDR',client='test',inv=invoice}={}){
-    const body=JSON.stringify({order:{invoice_number:inv,amount,currency},transaction:{status}});
+  async function send({status='SUCCESS',amount=79000,valid=true,currency='IDR',client='test',inv=invoice,qris=false}={}){
+    const body=JSON.stringify({...qris?{service:{id:'QRIS'},acquirer:{id:'DOKU'},channel:{id:'QRIS_DOKU'},additional_info:{origin:{apiFormat:'SNAP'}}}:{},order:{invoice_number:inv,amount,currency},transaction:{status}});
     const digest=createHash('sha256').update(body).digest('base64');
     const sig=createHmac('sha256','testkey').update('Client-Id:test\nRequest-Id:id\nRequest-Timestamp:time\nRequest-Target:'+path+'\nDigest:'+digest).digest('base64');
     return (await notify(post(body,{'Client-Id':client,'Request-Id':'id','Request-Timestamp':'time',Signature:valid?'HMACSHA256='+sig:'invalid'}))).status;
@@ -47,3 +50,5 @@ test('signed success invokes settlement, duplicate uses idempotent mock',async()
 test('signed wrong amount cannot settle',async()=>{const f=setup();assert.equal(await f.send({amount:1}),500);assert.equal(f.counts.paid,0)});
 test('wrong currency and malformed invoice rejected',async()=>{const f=setup();assert.equal(await f.send({currency:'USD'}),400);assert.equal(await f.send({inv:'x'}),400);assert.equal(f.counts.rpc,0)});
 test('webhook handles in-flight payments when new checkout disabled',async()=>{const f=setup({enabled:false});assert.equal(await f.send(),200);assert.equal(f.counts.paid,1)});
+
+test('signed QRIS notification in documented non-SNAP envelope settles exactly once',async()=>{const f=setup();assert.equal(await f.send({qris:true}),200);assert.equal(await f.send({qris:true}),200);assert.equal(f.counts.paid,1);});
