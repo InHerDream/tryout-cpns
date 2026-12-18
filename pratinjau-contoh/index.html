@@ -392,6 +392,21 @@ html[data-tema=gelap] .foto-bingkai::after{background:linear-gradient(90deg,rgba
 html[data-tema=gelap] .paket4 article.utama{background:#1c4466;border-color:#2b5c85}
 html[data-tema=gelap] .tombol.utama:hover{background:#e6c07a}
 html[data-tema=gelap] header{background:color-mix(in srgb,var(--latar) 86%,transparent)}
+.cat-kaki .tombol:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@media (max-width:960px){.pembuka .teks{justify-items:stretch}.pembuka .teks .label{justify-self:start}}
+@media (max-width:600px){
+  section{padding:3.25rem 0}
+  .kepala-bagian{margin-bottom:1.75rem}
+  .unggul4{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .unggul4 article{padding:1.1rem 1rem;gap:.55rem}
+  .unggul4 .ikon{width:40px;height:40px;border-radius:12px}
+  .unggul4 p{font-size:.85rem}
+  .unggul4 h3{font-size:.98rem}
+  .pembuka{padding:1.5rem 0 3rem}
+  .centang{gap:.45rem 1rem}
+  .lini li.kini b::after{content:""}
+}
+@media (max-width:380px){.unggul4{grid-template-columns:1fr}}
 
 </style>
 </head>
