@@ -139,7 +139,7 @@ export const api = {
   buatPembelian: (paket: string, metode: 'transfer' | 'midtrans') =>
     rpc<Pembelian>('buat_pembelian', { p_paket: paket, p_metode: metode }),
   kirimBukti: (id: string, path: string) => rpc<Pembelian>('kirim_bukti_transfer', { p_pembelian: id, p_path: path }),
-  statusDoku: () => fungsi<{ enabled: boolean }>('doku-buat', { action: 'status' }, 'Pembayaran QRIS belum tersedia.'),
+  statusDoku: () => fungsi<{ enabled: boolean }>('doku-buat', { action: 'status' }, 'Pembayaran online belum tersedia.'),
   bayarDoku: (paket: string) => fungsi<{ order_id: string; redirect_url: string }>(
     'doku-buat', { paket_id: paket }, 'DOKU belum tersedia. Gunakan transfer manual.'),
   bayarMidtrans: (paket: string) => fungsi<{ order_id: string; token: string; redirect_url: string }>(
