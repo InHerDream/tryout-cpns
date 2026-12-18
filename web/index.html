@@ -482,6 +482,11 @@ html[data-tema=gelap] .hero-latar{filter:brightness(.78)}
 }
 @media (max-width:420px){.hero-foto h1 .satu{white-space:normal}}
 .hero-foto .fakta{max-width:31rem}
+.hero-foto h1{position:relative;z-index:0}
+.hero-foto .sorot{position:relative;display:inline-block;white-space:nowrap}
+.hero-foto .sorot::after{content:"";position:absolute;z-index:-1;left:-.08em;right:-.1em;bottom:.04em;height:.34em;border-radius:.45em .2em .5em .25em;background:linear-gradient(100deg,color-mix(in srgb,var(--emas) 70%,transparent) 0%,var(--emas) 18%,var(--emas) 82%,color-mix(in srgb,var(--emas) 75%,transparent) 100%);transform:rotate(-1.5deg) skewX(-12deg);transform-origin:left center;animation:sapu .9s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sapu{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html[data-tema=gelap] .hero-foto .sorot::after{opacity:.55}
 </style>
 </head>
 <body>
@@ -507,7 +512,7 @@ html[data-tema=gelap] .hero-latar{filter:brightness(.78)}
   <div class="bungkus pembuka">
     <div class="isi">
       <span class="label">Tryout SKD CPNS 2026</span>
-      <h1 id="judul-utama"><span class="satu">Selangkah Lebih Pasti</span> <span class="stabilo">Menuju ASN.</span></h1>
+      <h1 id="judul-utama"><span class="satu">Selangkah Lebih <span class="sorot">Pasti</span></span> Menuju <span class="sorot">ASN</span>.</h1>
       <p class="redup">Persiapkan SKD CPNS dengan simulasi CAT, soal HOTS, pembahasan mendalam, dan analisis kelemahan untuk belajar lebih terarah.</p>
       <div class="aksi">
         <a class="tombol utama" href="/app/">Mulai Tryout Gratis <span aria-hidden="true">→</span></a>
