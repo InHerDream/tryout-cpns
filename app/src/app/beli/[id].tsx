@@ -17,18 +17,19 @@ export default function BeliPaket() {
   const router = useRouter();
   const { w } = useTema();
   const { sesi } = useSesi();
-  const [sibuk, setSibuk] = useState<'' | 'midtrans' | 'transfer' | 'unggah'>('');
+  const [sibuk, setSibuk] = useState<'' | 'doku' | 'transfer' | 'unggah'>('');
   const [galat, setGalat] = useState('');
   const [info, setInfo] = useState('');
   const muat = useMuat(async () => {
-    const [paket, akses, beli, rekening, harga, semua, anggota] = await Promise.all([
+    const [paket, akses, beli, rekening, harga, semua, anggota, doku] = await Promise.all([
       api.paket(id), api.aksesSaya(), api.pembelianSaya(id), api.rekening(),
       api.hargaSaya().catch(() => ({} as Record<string, HargaSaya>)), api.daftarPaket(), api.keanggotaanSaya().catch(() => [] as Keanggotaan[]),
+      Platform.OS === 'web' ? api.statusDoku().catch(() => ({ enabled: false })) : Promise.resolve({ enabled: false }),
     ]);
     // Intensif bisa dibeli lagi untuk memperpanjang masa member.
     const dimiliki = paket?.jenis !== 'intensif' && akses.has(id);
     const h = harga[id];
-    return { paket, dimiliki, beli, rekening, harga: h, syarat: semua.find((x) => x.id === h?.syarat), masa: masaAktif(anggota) };
+    return { paket, dimiliki, beli, rekening, harga: h, syarat: semua.find((x) => x.id === h?.syarat), masa: masaAktif(anggota), dokuAktif: doku?.enabled === true };
   }, [id]);
 
   // Halaman ini khusus web. Di iOS dan Android pembelian lewat toko aplikasi dari halaman paket.
@@ -37,14 +38,14 @@ export default function BeliPaket() {
   }
   if (muat.memuat && !muat.data) return <Layar><Memuat /></Layar>;
   if (muat.galat) return <Layar><Pesan ulangi={muat.ulangi}>{muat.galat}</Pesan></Layar>;
-  const { paket, dimiliki, beli, rekening, harga, syarat, masa } = muat.data!;
+  const { paket, dimiliki, beli, rekening, harga, syarat, masa, dokuAktif } = muat.data!;
   if (!paket) return <Layar><Pesan jenis="info">Paket tidak ditemukan.</Pesan></Layar>;
   const transferAktif = beli.find((b) => b.metode === 'transfer' && ['menunggu', 'menunggu_konfirmasi', 'ditolak'].includes(b.status));
 
   async function bayarOnline() {
-    setSibuk('midtrans'); setGalat(''); setInfo('');
+    setSibuk('doku'); setGalat(''); setInfo('');
     try {
-      const r = await api.bayarMidtrans(id);
+      const r = await api.bayarDoku(id);
       if (Platform.OS === 'web') window.location.assign(r.redirect_url);
       else { await WebBrowser.openBrowserAsync(r.redirect_url); muat.ulangi(); }
     } catch (e) { setGalat(pesanGalat(e)); } finally { setSibuk(''); }
@@ -100,8 +101,12 @@ export default function BeliPaket() {
         <>
           {paket.dijual && <Kartu>
             <Judul tingkat={2}>Bayar online</Judul>
-            <Teks redup>QRIS, e-wallet, virtual account bank, atau kartu lewat Midtrans. Paket terbuka otomatis setelah pembayaran berhasil.</Teks>
-            <Tombol label="Bayar online" onPress={bayarOnline} memuat={sibuk === 'midtrans'} nonaktif={!!sibuk} />
+            {dokuAktif ? (
+              <>
+                <Teks redup>Bayar melalui QRIS DOKU Checkout. Paket terbuka setelah pembayaran terverifikasi.</Teks>
+                <Tombol label="Bayar QRIS" onPress={bayarOnline} memuat={sibuk === 'doku'} nonaktif={!!sibuk} />
+              </>
+            ) : <Teks redup>Pembayaran QRIS belum tersedia. Silakan gunakan transfer manual.</Teks>}
           </Kartu>}
 
           <Kartu>
