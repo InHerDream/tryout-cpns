@@ -3,11 +3,13 @@ import { client, checkoutEnabled, checkoutUrl, sign } from '../_bersama/doku.ts'
 Deno.serve(async req => {
   if (req.method==='OPTIONS') return new Response(null,{headers:CORS});
   if (req.method!=='POST') return json({},405);
-  if (!checkoutEnabled) return json({pesan:'DOKU belum tersedia.'},503);
   const auth=req.headers.get('Authorization') || '';
   const user=await sb.pengguna(auth);
   if (!user.ok || !user.data?.id) return json({},401);
-  const paket=(await req.json().catch(()=>null))?.paket_id;
+  const input=await req.json().catch(()=>null);
+  if (input?.action==='status') return json({enabled:checkoutEnabled});
+  if (!checkoutEnabled) return json({pesan:'DOKU belum tersedia. Gunakan transfer manual.'},503);
+  const paket=input?.paket_id;
   if (typeof paket!=='string' || !paket) return json({},400);
   const order=await sb.rpc('buat_pembelian',{p_paket:paket,p_metode:'doku'},auth);
   if (!order.ok) return json({pesan:'Tidak dapat membuat pesanan.'},400);
