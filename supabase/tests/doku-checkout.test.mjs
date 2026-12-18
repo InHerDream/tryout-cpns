@@ -8,8 +8,8 @@ const load=p=>strip(readFileSync(new URL('../functions/'+p+'.ts',import.meta.url
 const invoice='DK'+'A'.repeat(26);
 const path='/functions/v1/doku-notifikasi';
 const post=(body,headers={})=>new Request('https://example.invalid/',{body,headers,method:'POST'});
-function setup({enabled=true,authorized=true,url='https://checkout.doku.com/test',existing=false,production=true}={}) {
-  const Deno={env:{get:k=>({DOKU_CLIENT_ID:'test',DOKU_SECRET_KEY:'testkey',DOKU_PRODUKSI:String(production),DOKU_ENABLED:String(enabled)})[k]},serve:fn=>fn};
+function setup({enabled=true,authorized=true,url='https://checkout.doku.com/test',existing=false,production=true,releaseApproved=true}={}) {
+  const Deno={env:{get:k=>({DOKU_CLIENT_ID:'test',DOKU_SECRET_KEY:'testkey',DOKU_PRODUKSI:String(production),DOKU_ENABLED:String(enabled),DOKU_QRIS_RELEASE_APPROVED:String(releaseApproved)})[k]},serve:fn=>fn};
   const counts={orders:0,fetches:0,paid:0,rpc:0};
   let settled=false;
   const sb={
@@ -52,3 +52,9 @@ test('wrong currency and malformed invoice rejected',async()=>{const f=setup();a
 test('webhook handles in-flight payments when new checkout disabled',async()=>{const f=setup({enabled:false});assert.equal(await f.send(),200);assert.equal(f.counts.paid,1)});
 
 test('signed QRIS notification in documented non-SNAP envelope settles exactly once',async()=>{const f=setup();assert.equal(await f.send({qris:true}),200);assert.equal(await f.send({qris:true}),200);assert.equal(f.counts.paid,1);});
+
+test('status check is read-only and reflects disabled checkout', async()=>{const f=setup({enabled:false});const r=await f.pay(post('{"action":"status"}'));assert.equal(r.status,200);assert.equal((await r.json()).enabled,false);assert.equal(f.counts.orders,0);assert.equal(f.counts.fetches,0);});
+test('status check reports enabled without creating an invoice',async()=>{const f=setup();const r=await f.pay(post('{"action":"status"}'));assert.equal((await r.json()).enabled,true);assert.equal(f.counts.orders,0);});
+test('unauthenticated status does not disclose checkout configuration',async()=>{const f=setup({authorized:false});assert.equal((await f.pay(post('{"action":"status"}'))).status,401);});
+
+test('release approval required even if checkout flag on',async()=>{const f=setup({releaseApproved:false});const r=await f.pay(post('{"paket_id":"abc"}'));assert.equal(r.status,503);assert.equal(f.counts.orders,0);});
