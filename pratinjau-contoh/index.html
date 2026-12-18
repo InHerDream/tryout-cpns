@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasti ASN: Tryout SKD CPNS dengan pembahasan dan diagnosis</title>
+<meta name="claude:search" content="Pratinjau halaman depan pastiasn.id dengan desain baru: pembuka besar dengan kartu skor melayang, fitur unggulan, contoh soal yang bisa dicoba, kalkulator nilai lulus SKD, dan pilihan paket. Navy dan emas.">
+<meta name="description" content="Latihan tryout SKD CPNS (TWK, TIU, TKP) dengan soal HOTS, pembahasan tiap pilihan jawaban, dan diagnosis kelemahan. Coba paket gratis dan cek passing grade-mu.">
+<link rel="canonical" href="https://pastiasn.id/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pastiasn.id/">
+<meta property="og:title" content="Pasti ASN: Tryout SKD CPNS">
+<meta property="og:description" content="Tryout SKD dengan pembahasan tiap pilihan jawaban dan diagnosis kelemahan. Paket pertama gratis.">
+<meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
+<meta name="theme-color" content="#f5f4ef">
+<script>try{if(localStorage.getItem("pasti-asn:tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap")}catch(e){}</script>
+<script>function logoGagal(i,m){if(i.dataset.asli&&i.src!==i.dataset.asli){i.src=i.dataset.asli;return}i.parentNode.textContent=m}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="/aset/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kertas:#f5f4ef; --tinta:#2a4b6a; --baja:#4f7e96; --redup:#5a6472; --garis:#c9d1da; --bidang:#e3e8ee;
+  --emas:#e2ae56; --di-emas:#1c3552; --ok:#1d7a4a; --buruk:#b4482f; --putih:#fffdf8; --lembut:#ebe9e0;
+  --judul:"Nunito",system-ui,sans-serif; --teks:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1.0625rem/1.6 var(--teks)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--judul);line-height:1.15;margin:0}
+h1{font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.01em}
+h2{font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem)}
+h3{font-weight:700;font-size:1.15rem}
+p{margin:0}
+.bungkus{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.redup{color:var(--redup)}
+.stabilo{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--emas) 75%,transparent) 62%);padding:0 .1em}
+.label{display:inline-block;font:700 .8rem var(--teks);letter-spacing:.08em;text-transform:uppercase;color:var(--baja)}
+
+/* tombol */
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.3rem;border-radius:6px;font:600 1rem var(--teks);text-decoration:none;border:2px solid var(--tinta);cursor:pointer}
+.tombol.utama{background:var(--emas);border-color:var(--emas);color:var(--di-emas)}
+.tombol.utama:hover{background:#d89f42;border-color:#d89f42}
+.tombol.kedua{background:transparent;color:var(--tinta)}
+.tombol.kedua:hover{background:var(--bidang)}
+
+/* kepala */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--kertas) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--garis)}
+.kepala{display:flex;align-items:center;gap:1.5rem;min-height:68px}
+.merek{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.3rem var(--judul)}
+.merek img{width:40px;height:40px}
+nav{display:flex;gap:1.4rem;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:.97rem}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.kepala .tombol{min-height:42px;padding:.45rem 1rem}
+.tombol-tema{width:42px;height:42px;display:grid;place-items:center;border-radius:6px;border:1.5px solid var(--garis);background:transparent;color:var(--tinta);cursor:pointer;flex:none}
+.tombol-tema:hover{background:var(--bidang)}
+.tombol-tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tombol-tema .matahari{display:none}
+html[data-tema=gelap] .tombol-tema .matahari{display:inline}
+html[data-tema=gelap] .tombol-tema .bulan{display:none}
+.kepala .tombol-tema+.tombol{margin-left:0}
+@media (max-width:860px){nav{display:none}.tombol-tema{margin-left:auto}}
+
+/* pembuka */
+.pembuka{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4rem 0 3rem}
+.pembuka .isi{display:grid;gap:1.4rem}
+.pembuka .isi>p{font-size:1.15rem;max-width:33em}
+.aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.fakta{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;list-style:none;padding:0;margin:0;font-size:.97rem}
+.fakta li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:.4rem}
+.panggung{position:relative;justify-self:center;width:min(300px,78vw);margin:0 3.5rem}
+.ponsel{border:10px solid var(--tinta);border-radius:34px;overflow:hidden;background:var(--putih);aspect-ratio:720/1480;box-shadow:0 30px 60px -30px rgba(28,53,82,.45)}
+.ponsel img{width:100%;height:100%;object-fit:cover;object-position:top}
+.melayang{position:absolute;background:var(--putih);border:2px solid var(--tinta);border-radius:8px;padding:.6rem .8rem;font-size:.88rem;line-height:1.35;max-width:220px;box-shadow:0 12px 24px -14px rgba(28,53,82,.5)}
+.melayang b{font-family:var(--judul);display:block;font-size:.95rem}
+.melayang.kiri{top:-1.2rem;left:-4.5rem}
+.melayang.kiri b{color:var(--buruk)}
+.melayang.kanan{bottom:-1.2rem;right:-4rem;background:var(--emas);border-color:var(--emas);color:var(--di-emas)}
+@media (max-width:900px){.pembuka{grid-template-columns:1fr;gap:2.5rem;padding-top:2.5rem}.panggung{margin:0 auto}}
+@media (max-width:520px){.melayang{font-size:.8rem;max-width:160px;padding:.45rem .6rem}.melayang.kiri{left:-1.2rem}.melayang.kanan{right:-1.2rem}}
+
+/* baris angka */
+.angka-baris{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--tinta);border-radius:8px;background:var(--putih);margin-bottom:1rem}
+.angka-baris div{padding:1.1rem 1.25rem;display:grid;gap:.1rem}
+.angka-baris div+div{border-left:1px solid var(--garis)}
+.angka-baris b{font:800 clamp(1.6rem,3.4vw,2.2rem)/1.1 var(--judul)}
+.angka-baris span{font-size:.92rem;color:var(--redup)}
+@media (max-width:700px){.angka-baris{grid-template-columns:1fr 1fr}.angka-baris div:nth-child(3){border-left:0}.angka-baris div:nth-child(n+3){border-top:1px solid var(--garis)}}
+
+/* bagian */
+section.bagian{padding:4.5rem 0;scroll-margin-top:60px}
+section.bagian.garis{border-top:1px solid var(--garis)}
+section.bagian.lembut{background:var(--lembut)}
+.kepala-bagian{display:grid;gap:.6rem;max-width:40em;margin-bottom:2.25rem}
+
+/* kotak fitur */
+.kotak{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.kotak>article{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.4rem;display:grid;gap:.6rem;align-content:start;grid-column:span 2}
+.kotak>article.lebar{grid-column:span 3}
+.kotak>article.utama{background:var(--tinta);border-color:var(--tinta);color:var(--kertas)}
+.kotak>article.utama .redup{color:color-mix(in srgb,var(--kertas) 80%,transparent)}
+.ikon{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--bidang);color:var(--tinta)}
+.utama .ikon{background:var(--emas);color:var(--di-emas)}
+.ikon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mini{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.mini span{font:600 .82rem var(--teks);padding:.2rem .55rem;border-radius:6px;background:var(--bidang)}
+.utama .mini span{background:rgba(255,255,255,.12)}
+.mini span.panas{background:var(--emas);color:var(--di-emas)}
+@media (max-width:900px){.kotak>article,.kotak>article.lebar{grid-column:span 3}}
+@media (max-width:600px){.kotak{grid-template-columns:1fr}.kotak>article,.kotak>article.lebar{grid-column:auto}}
+
+/* langkah */
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;list-style:none;padding:0;margin:0;counter-reset:l}
+.langkah li{counter-increment:l;display:grid;gap:.5rem;align-content:start;padding-top:1rem;border-top:2px solid var(--tinta);position:relative}
+.langkah li::before{content:counter(l);font:800 1rem var(--judul);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--emas);color:var(--di-emas)}
+@media (max-width:760px){.langkah{grid-template-columns:1fr}}
+
+/* tab contoh pembahasan */
+.tab-daftar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tab-daftar button{font:700 1rem var(--judul);min-height:44px;padding:.4rem 1.1rem;border-radius:6px;border:1.5px solid var(--garis);background:var(--putih);color:var(--tinta);cursor:pointer}
+.tab-daftar button[aria-selected=true]{background:var(--tinta);border-color:var(--tinta);color:var(--kertas)}
+.dua{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+@media (max-width:900px){.dua{grid-template-columns:1fr;gap:1.5rem}}
+.contoh{background:var(--putih);border:2px solid var(--tinta);border-radius:8px;padding:1.4rem;display:grid;gap:1rem;font-size:.98rem;margin:0}
+.contoh .soal{font-weight:600}
+.opsi{display:grid;gap:.55rem;list-style:none;padding:0;margin:0}
+.opsi li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start}
+.huruf{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font:800 .95rem var(--judul);border:1.5px solid var(--garis)}
+.opsi .pilih .huruf{background:var(--buruk);border-color:var(--buruk);color:#fff}
+.opsi .benar .huruf{background:var(--ok);border-color:var(--ok);color:#fff}
+.opsi small{display:block;color:var(--redup);font-size:.86rem;margin-top:.15rem}
+.opsi .pilih small{color:var(--buruk)}
+.skor{font:700 .8rem var(--teks);padding:.05rem .4rem;border-radius:4px;background:var(--bidang);margin-left:.35rem;white-space:nowrap}
+.benar .skor{background:var(--ok);color:#fff}
+.diagnosis{background:var(--emas);color:var(--di-emas);border-radius:6px;padding:.8rem 1rem;font-size:.95rem}
+.diagnosis b{font-family:var(--judul)}
+.poin{display:grid;gap:1rem;list-style:none;padding:0;margin:1.5rem 0 0}
+.poin li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem}
+.poin li::before{content:"✓";color:var(--ok);font-weight:800}
+
+/* cek passing grade */
+.lembar{background:var(--putih);border:2px solid var(--tinta);border-radius:8px;scroll-margin-top:90px}
+.lembar-kepala{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 1.25rem;border-bottom:2px solid var(--tinta)}
+.lembar-kepala h3{font-size:1.2rem}
+.lembar-isi{padding:1.25rem;display:grid;gap:1.3rem}
+.subtes{display:grid;gap:.45rem}
+.subtes-atas{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.subtes-atas label{font:800 1.05rem var(--judul)}
+.subtes-atas .ket{font-size:.85rem;color:var(--redup)}
+.angka{width:5.2rem;min-height:40px;padding:.3rem .5rem;border:1.5px solid var(--garis);border-radius:6px;font:600 1.05rem var(--teks);color:var(--tinta);background:#fff;text-align:right}
+.batang{position:relative;height:14px;border-radius:7px;background:var(--bidang)}
+.batang .isi-batang{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--buruk);transition:width .25s ease}
+.batang .isi-batang.lolos{background:var(--ok)}
+.batang .tanda{position:absolute;top:-5px;width:3px;height:24px;margin-left:-1.5px;background:var(--tinta)}
+input[type=range]{width:100%;accent-color:var(--tinta);margin:0;height:28px;cursor:pointer}
+.status{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600}
+.status .kurang{color:var(--buruk)} .status .ya{color:var(--ok)}
+.hasil{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-top:2px solid var(--tinta);background:var(--kertas);border-radius:0 0 6px 6px}
+.total{font:800 2.4rem/1 var(--judul)} .total small{font-size:1rem;color:var(--redup);font-weight:700}
+.vonis{font:800 1.05rem var(--judul);padding:.4rem .8rem;border-radius:6px;color:#fff;background:var(--buruk)}
+.vonis.lolos{background:var(--ok)}
+.saran{padding:0 1.25rem 1.1rem;background:var(--kertas);border-radius:0 0 6px 6px;font-size:.95rem;margin-top:-.25rem}
+.aturan{display:grid;gap:1.3rem}
+.aturan div{display:grid;gap:.3rem;border-left:3px solid var(--emas);padding-left:1rem}
+
+/* tabel skor */
+.tabel-wadah{overflow-x:auto;border:1.5px solid var(--garis);border-radius:8px;background:var(--putih)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--garis)}
+th{font:700 .92rem var(--judul);color:var(--redup)}
+tbody th{font:800 1.05rem var(--judul);color:var(--tinta)}
+tbody th span{display:block;font:400 .85rem var(--teks);color:var(--redup)}
+tfoot td,tfoot th{border-bottom:0;font-weight:600}
+td.ambang{font-weight:700}
+.catatan{font-size:.88rem;color:var(--redup);margin-top:.75rem}
+
+/* layar aplikasi */
+.layar{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;list-style:none;padding:0;margin:0;align-items:start}
+.layar li{display:grid;gap:.5rem}
+.layar img{width:100%;height:auto;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);margin-bottom:.6rem}
+.layar li:nth-child(2){margin-top:3rem}
+@media (max-width:760px){.layar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem}.layar li{scroll-snap-align:start}.layar li:nth-child(2){margin-top:0}}
+
+/* harga */
+.harga{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:stretch}
+.harga article{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.5rem;display:flex;flex-direction:column;gap:.9rem}
+.harga article.unggul{border:2px solid var(--tinta);position:relative}
+.harga .pita{position:absolute;top:-.85rem;left:1.25rem;background:var(--emas);color:var(--di-emas);font:800 .85rem var(--judul);padding:.2rem .7rem;border-radius:6px}
+.harga .nominal{font:800 2rem/1 var(--judul)}
+.harga .nominal small{font:600 .95rem var(--teks);color:var(--redup)}
+.harga ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.97rem}
+.harga li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:.5rem}
+.harga .tombol{margin-top:auto}
+@media (max-width:1100px){.harga{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.harga{grid-template-columns:1fr;max-width:520px}}
+
+/* faq */
+.faq-tata{display:grid;grid-template-columns:.7fr 1.3fr;gap:3rem;align-items:start}
+@media (max-width:900px){.faq-tata{grid-template-columns:1fr;gap:1.5rem}}
+.faq{display:grid;gap:.6rem}
+details{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px}
+summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font:700 1.05rem var(--judul);display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 1.2rem 1.1rem}
+
+/* ajakan akhir & kaki */
+.ajakan{background:var(--tinta);color:var(--kertas);border-radius:8px;padding:2.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.ajakan p{opacity:.9;margin-top:.4rem}
+footer{padding:2.5rem 0 3rem;font-size:.92rem;color:var(--redup);display:grid;gap:.8rem}
+footer .baris{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+
+/* seleksi CPNS 2026 */
+.status-daftar{display:inline-flex;align-items:center;gap:.55rem;font:700 .95rem var(--teks);padding:.45rem .85rem;border-radius:6px;background:var(--emas);color:var(--di-emas);justify-self:start}
+.status-daftar::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--di-emas)}
+.status-daftar.tutup{background:var(--bidang);color:var(--tinta)}
+.status-daftar.tutup::before{background:var(--redup)}
+.seleksi-atas{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin-bottom:1rem}
+.panel{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.4rem;display:grid;gap:1rem;align-content:start}
+.panel.tegas{border:2px solid var(--tinta)}
+.panel-judul{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.panel-judul small{color:var(--redup);font-size:.85rem}
+.pecah{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.pecah div{display:grid;gap:.1rem;padding-top:.6rem;border-top:2px solid var(--tinta)}
+.pecah b{font:800 clamp(1.3rem,2.6vw,1.75rem)/1.1 var(--judul)}
+.pecah span{font-size:.88rem;color:var(--redup);line-height:1.35}
+.peringkat{display:grid;gap:.75rem;list-style:none;padding:0;margin:0}
+.peringkat li{display:grid;gap:.3rem}
+.peringkat .atas{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
+.peringkat .atas b{font-family:var(--judul)}
+.peringkat .rel{height:10px;border-radius:5px;background:var(--bidang);overflow:hidden}
+.peringkat .rel i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--tinta)}
+.lini{list-style:none;padding:0;margin:0;display:grid}
+.lini li{display:grid;grid-template-columns:1.25rem 1fr;gap:.75rem;position:relative;padding-bottom:.85rem}
+.lini li:last-child{padding-bottom:0}
+.lini li::before{content:"";width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--garis);background:var(--putih);margin-top:.3rem;justify-self:center;z-index:1}
+.lini li::after{content:"";position:absolute;left:calc(.625rem - 1px);top:1.1rem;bottom:-.3rem;width:2px;background:var(--garis)}
+.lini li:last-child::after{display:none}
+.lini li.selesai::before{background:var(--ok);border-color:var(--ok)}
+.lini li.kini::before{background:var(--emas);border-color:var(--emas);box-shadow:0 0 0 4px color-mix(in srgb,var(--emas) 30%,transparent)}
+.lini .tahap{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.lini .tahap b{font:700 1rem var(--judul)}
+.lini .tahap span{font-size:.9rem;color:var(--redup)}
+.lini li.kini .tahap b::after{content:"Sekarang";font:700 .72rem var(--teks);letter-spacing:.04em;text-transform:uppercase;margin-left:.5rem;padding:.1rem .4rem;border-radius:4px;background:var(--emas);color:var(--di-emas);vertical-align:middle}
+.lini li.selesai .tahap span{text-decoration:line-through}
+.instansi{display:grid;gap:1.25rem}
+.instansi h3{font-size:1rem;display:flex;align-items:center;gap:.6rem}
+.instansi h3 span{font:600 .85rem var(--teks);color:var(--redup)}
+.ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+.ubin li{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:.65rem .75rem;display:grid;grid-template-columns:40px 1fr;gap:.65rem;align-items:center;transition:border-color .15s,transform .15s}
+.ubin li:hover{border-color:var(--baja);transform:translateY(-1px)}
+.ubin li>div{display:grid;gap:.1rem;min-width:0}
+.ubin li>div small{display:block}
+.ubin li>div b{overflow-wrap:anywhere}
+.ubin .logo{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 .72rem var(--judul);color:var(--tinta);box-shadow:0 0 0 1px var(--garis)}
+.ubin .logo img{width:34px;height:34px;object-fit:contain}
+html[data-tema=gelap] .ubin .logo{color:#2a4b6a}
+.ubin b{font:800 .98rem var(--judul)}
+.ubin small{font-size:.8rem;line-height:1.3;color:var(--redup)}
+.ubin li.besar{border-color:var(--tinta)}
+.ubin b em{font:700 .75rem var(--teks);font-style:normal;white-space:nowrap;margin-left:.2rem;padding:.05rem .35rem;border-radius:4px;background:var(--emas);color:var(--di-emas);vertical-align:middle}
+.rujukan{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.rujukan a,.rujukan div{background:var(--putih);border:1.5px solid var(--garis);border-radius:8px;padding:1.2rem;display:grid;gap:.4rem;align-content:start;text-decoration:none}
+.rujukan a:hover{border-color:var(--tinta)}
+.rujukan .label{font-size:.72rem}
+.rujukan h3{font-size:1.05rem}
+.rujukan p{font-size:.92rem}
+.rujukan .tuju{font:700 .88rem var(--teks);color:var(--baja);margin-top:.2rem}
+@media (max-width:900px){.seleksi-atas{grid-template-columns:1fr}.rujukan{grid-template-columns:1fr}}
+@media (max-width:520px){.pecah{grid-template-columns:1fr}.ubin{grid-template-columns:1fr 1fr}}
+.cari-formasi{display:grid;gap:.5rem;margin-bottom:1rem;background:var(--tinta);color:var(--kertas);border-radius:8px;padding:1.25rem 1.4rem}
+.cari-formasi label{font:800 1.1rem var(--judul)}
+.cari-formasi div{display:flex;gap:.6rem;flex-wrap:wrap}
+.cari-formasi input{flex:1 1 260px;min-height:48px;padding:.6rem .9rem;border-radius:6px;border:2px solid transparent;font:400 1rem var(--teks);background:var(--putih);color:var(--tinta)}
+.cari-formasi input:focus{outline:3px solid var(--emas);outline-offset:1px}
+html[data-tema=gelap] .cari-formasi{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
+/* tema gelap hanya bila dipilih peserta; bawaan terang */
+html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--putih:#132238;--lembut:#0c1522;--ok:#5fcf8f;--buruk:#ff8a73}
+html[data-tema=gelap] .vonis,html[data-tema=gelap] .opsi .pilih .huruf,html[data-tema=gelap] .opsi .benar .huruf,html[data-tema=gelap] .benar .skor{color:#0f1a29}
+html[data-tema=gelap] .ponsel{border-color:#2c3d54}
+html[data-tema=gelap] .melayang{border-color:var(--garis)}
+html[data-tema=gelap] .kotak>article.utama{background:var(--bidang);border-color:var(--tinta);color:var(--tinta)}
+html[data-tema=gelap] .kotak>article.utama .redup{color:var(--redup)}
+html[data-tema=gelap] .tab-daftar button[aria-selected=true]{color:#0f1a29}
+html[data-tema=gelap] .ajakan{background:var(--bidang);color:var(--tinta);border:2px solid var(--tinta)}
+html[data-tema=gelap] .angka{background:var(--putih)}
+/* ===== Gaya melayang (Des 2026) =====
+   Kartu dan bilah terangkat dari kertas dengan bayangan bernuansa navy, bukan garis tepi tebal.
+   Radius bertingkat: kontrol 12px, kartu 18-20px, panel 24px, bilah navigasi dan tombol berbentuk pil. */
+:root{
+  --bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);
+  --bayang-2:0 2px 4px rgba(28,53,82,.05),0 16px 32px -12px rgba(28,53,82,.26);
+  --bayang-3:0 6px 12px -4px rgba(28,53,82,.10),0 30px 60px -20px rgba(28,53,82,.40);
+  --cincin:0 0 0 1px rgba(42,75,106,.07);
+  --kaca:color-mix(in srgb,var(--putih) 94%,transparent);
+}
+html[data-tema=gelap]{
+  --bayang-1:0 1px 2px rgba(0,0,0,.30),0 8px 18px -8px rgba(0,0,0,.55);
+  --bayang-2:0 2px 4px rgba(0,0,0,.30),0 18px 34px -12px rgba(0,0,0,.65);
+  --bayang-3:0 6px 12px -4px rgba(0,0,0,.35),0 32px 60px -18px rgba(0,0,0,.75);
+  --cincin:0 0 0 1px rgba(233,238,244,.07);
+}
+
+/* tombol pil */
+.tombol{border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.tombol.utama{box-shadow:0 10px 22px -10px color-mix(in srgb,#b07a24 90%,transparent)}
+.tombol.utama:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px color-mix(in srgb,#b07a24 95%,transparent)}
+.tombol.kedua{border-width:1.5px}
+
+/* kepala: bilah pil yang melayang, lepas dari tepi layar */
+header{background:none;backdrop-filter:none;border-bottom:0;padding-top:.75rem;pointer-events:none}
+.kepala.bungkus{width:min(1160px,100% - 1.5rem)}
+.kepala{pointer-events:auto;min-height:62px;gap:1rem;padding:.45rem .5rem .45rem 1.1rem;border-radius:999px;background:var(--kaca);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.merek img{width:36px;height:36px}
+nav{gap:.15rem}
+nav a{padding:.45rem .8rem;border-radius:999px;transition:background-color .15s}
+nav a:hover{text-decoration:none;background:var(--bidang)}
+.tombol-tema{border:0;border-radius:999px;background:var(--bidang)}
+.tombol-tema:hover{background:var(--garis)}
+.kepala .tombol{min-height:44px;padding:.45rem 1.15rem}
+@media (max-width:520px){.kepala{padding-left:.9rem;gap:.5rem}.merek{font-size:1.15rem}}
+
+/* pembuka: ponsel melayang di atas bayangannya sendiri */
+.pembuka{padding:3.5rem 0 3.5rem}
+.ponsel{border-radius:40px;box-shadow:var(--bayang-3);animation:apung 7s ease-in-out infinite}
+.panggung::after{content:"";position:absolute;left:14%;right:14%;bottom:-2.4rem;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(28,53,82,.32),transparent);animation:bayangan-apung 7s ease-in-out infinite;z-index:-1}
+html[data-tema=gelap] .panggung::after{background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.melayang{border:0;border-radius:16px;box-shadow:var(--cincin),var(--bayang-2);animation:apung 6s ease-in-out infinite;z-index:1}
+.melayang.kanan{animation-delay:-3s;box-shadow:0 16px 30px -12px color-mix(in srgb,#b07a24 85%,transparent)}
+@keyframes apung{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes bayangan-apung{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.7}}
+
+/* baris angka: satu bilah melayang */
+.angka-baris{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-2)}
+
+/* bagian lembut menjadi nampan membulat yang tidak menempel ke tepi layar */
+section.bagian{scroll-margin-top:88px}
+section.bagian.garis{border-top:0}
+section.bagian.lembut{margin-inline:max(.75rem,(100% - 1240px)/2);border-radius:32px}
+@media (max-width:600px){section.bagian.lembut{margin-inline:.5rem;border-radius:26px}section.bagian{padding:3.5rem 0}}
+
+/* kartu */
+.kotak>article{border:0;border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
+.kotak>article.utama{box-shadow:var(--bayang-3)}
+.ikon{border-radius:14px}
+.mini span,.skor,.status-daftar,.harga .pita,.ubin b em,.lini li.kini .tahap b::after{border-radius:999px}
+.panel{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-1)}
+.panel.tegas{border:0;box-shadow:var(--cincin),var(--bayang-2)}
+.diagnosis{border-radius:14px}
+.ubin li{border:0;border-radius:16px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .18s ease,box-shadow .18s ease}
+.ubin li:hover{transform:translateY(-2px);box-shadow:var(--cincin),var(--bayang-2)}
+.ubin li.besar{box-shadow:0 0 0 1.5px var(--tinta),var(--bayang-1)}
+.rujukan a,.rujukan div{border:0;border-radius:20px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .18s ease,box-shadow .18s ease}
+.rujukan a:hover{transform:translateY(-3px);box-shadow:var(--cincin),var(--bayang-3)}
+.cari-formasi{border-radius:24px;padding:1.4rem 1.5rem;box-shadow:var(--bayang-3)}
+.cari-formasi input{border-radius:999px;padding-inline:1.2rem}
+html[data-tema=gelap] .cari-formasi{border:0;box-shadow:var(--cincin),var(--bayang-3)}
+
+/* langkah: kartu dengan nomor yang menempel di tepinya */
+.langkah{gap:1.25rem;padding-top:1.1rem}
+.langkah li{border-top:0;background:var(--putih);border-radius:20px;padding:1.9rem 1.4rem 1.4rem;box-shadow:var(--cincin),var(--bayang-1)}
+.langkah li::before{position:absolute;top:-1.1rem;left:1.25rem;box-shadow:0 8px 16px -8px color-mix(in srgb,#b07a24 90%,transparent)}
+@media (max-width:760px){.langkah{gap:1.75rem}}
+
+/* contoh pembahasan */
+.tab-daftar{gap:.5rem}
+.tab-daftar button{border:0;border-radius:999px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .15s ease}
+.tab-daftar button:hover{transform:translateY(-1px)}
+.contoh{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-2)}
+
+/* cek passing grade */
+.lembar{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-2);overflow:hidden}
+.lembar-kepala{border-bottom:1px solid var(--garis)}
+.hasil{border-top:1px solid var(--garis);border-radius:0}
+.saran{border-radius:0}
+.angka{border-radius:10px}
+.vonis{border-radius:999px;padding:.4rem .95rem}
+.tabel-wadah{border:0;border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
+.aturan div{background:var(--putih);border-left:0;border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--cincin),var(--bayang-1)}
+
+/* layar aplikasi */
+.layar img{border:0;border-radius:26px;box-shadow:var(--cincin),var(--bayang-3)}
+@media (max-width:760px){.layar{padding:.5rem .25rem 2rem}}
+
+/* harga */
+.harga article{border:0;border-radius:24px;box-shadow:var(--cincin),var(--bayang-1);transition:transform .2s ease,box-shadow .2s ease}
+.harga article:hover{transform:translateY(-4px);box-shadow:var(--cincin),var(--bayang-3)}
+.harga article.unggul{border:0;box-shadow:0 0 0 2px var(--tinta),var(--bayang-2)}
+.harga article.unggul:hover{box-shadow:0 0 0 2px var(--tinta),var(--bayang-3)}
+.harga .pita{box-shadow:0 8px 16px -8px color-mix(in srgb,#b07a24 90%,transparent)}
+
+/* faq */
+.faq{gap:.75rem}
+details{border:0;border-radius:18px;box-shadow:var(--cincin),var(--bayang-1);transition:box-shadow .2s ease}
+details[open]{box-shadow:var(--cincin),var(--bayang-2)}
+summary::after{width:1.8rem;height:1.8rem;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--bidang);font-size:1.1rem}
+
+/* ajakan akhir */
+.ajakan{border-radius:28px;padding:clamp(1.75rem,5vw,2.75rem);box-shadow:var(--bayang-3)}
+html[data-tema=gelap] .ajakan{border:0;box-shadow:var(--cincin),var(--bayang-3)}
+html[data-tema=gelap] .melayang{border:0}
+
+/* bilah aksi melayang di bawah layar HP, muncul setelah tombol di pembuka terlewati */
+.bar-bawah{display:none}
+@media (max-width:860px){
+  .bar-bawah{display:flex;gap:.5rem;position:fixed;z-index:30;left:.75rem;right:.75rem;bottom:.75rem;padding:.45rem;border-radius:999px;background:var(--kaca);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-3);transform:translateY(calc(100% + 1.5rem));opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility 0s linear .3s}
+  .bar-bawah.tampil{transform:none;opacity:1;visibility:visible;transition:transform .3s ease,opacity .3s ease}
+  .bar-bawah .tombol{flex:1 1 0;min-height:46px;padding:.45rem .9rem}
+  .bar-bawah .tombol.kedua{flex:0 0 auto;border:0;background:var(--bidang)}
+  footer{padding-bottom:6.5rem}
+}
+/* rapikan tata letak HP (17 Des) */
+html{scroll-padding-top:92px}
+@media (min-width:901px){.dua-rata{grid-template-columns:1fr 1fr}}
+/* kepala: konten yang lewat di belakang pil memudar, tidak terlihat sebagai pita di atasnya */
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 14px);background:linear-gradient(var(--kertas) 62%,color-mix(in srgb,var(--kertas) 0%,transparent));z-index:-1;pointer-events:none}
+.lembar-kepala{flex-wrap:wrap;gap:.25rem 1rem}
+.subtes-atas label{line-height:1.3}
+@media (max-width:860px){
+  html{scroll-padding-bottom:84px}
+}
+@media (max-width:600px){
+  /* daftar instansi: satu kolom, nama utuh, lencana di barisnya sendiri */
+  .instansi.panel{padding:1.1rem}
+  .ubin{grid-template-columns:1fr;gap:.45rem}
+  .ubin li{grid-template-columns:36px minmax(0,1fr);padding:.6rem .8rem;gap:.7rem}
+  .ubin .logo{width:36px;height:36px}
+  .ubin .logo img{width:30px;height:30px}
+  .ubin li>div b{overflow-wrap:normal}
+  .ubin b em{display:inline-block;margin:.2rem 0 0 .35rem}
+  /* tabel skor muat tanpa geser samping */
+  table{min-width:0;font-size:.9rem}
+  th,td{padding:.6rem .45rem}
+  th:first-child,td:first-child{padding-left:.9rem}
+  .lembar-isi,.lembar-kepala,.hasil{padding-left:1rem;padding-right:1rem}
+  .saran{padding:0 1rem 1rem}
+  .total{font-size:2rem}
+  .panel,.contoh,.kotak>article,.harga article,.rujukan a,.rujukan div{padding:1.2rem}
+  .cari-formasi{padding:1.2rem}
+  .cari-formasi .tombol{flex:1 1 auto}
+  .ajakan .aksi,.ajakan .tombol{width:100%}
+}
+@media (max-width:600px){
+  /* tabel skor jadi kartu per subtes di HP */
+  .tabel-wadah{overflow:visible}
+  .tabel-wadah table,.tabel-wadah tbody,.tabel-wadah tfoot{display:block}
+  .tabel-wadah thead{display:none}
+  .tabel-wadah tr{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem;padding:.9rem 1rem;border-bottom:1px solid var(--garis)}
+  .tabel-wadah tfoot tr{border-bottom:0}
+  .tabel-wadah th,.tabel-wadah td{display:block;padding:0;border:0}
+  .tabel-wadah tr>th{grid-column:1/-1;margin-bottom:.15rem}
+  .tabel-wadah tbody th span{display:inline;margin-left:.4rem}
+  .tabel-wadah td::before{content:attr(data-l);display:block;font:600 .75rem var(--teks);color:var(--redup)}
+}
+
+/* ===== Desain contoh (Des 2026) =====
+   Mengikuti gambar contoh dari Arief: latar putih kebiruan, navy tua untuk judul, emas untuk aksi,
+   kartu putih melayang dengan bayangan lembut, ikon garis. Logo tetap lambang asli Pasti ASN.
+   Hapus blok ini dan kembalikan markup lama untuk kembali ke tampilan sebelumnya. */
+:root{
+  --kertas:#f4f6fa; --tinta:#17304d; --baja:#3f6c88; --redup:#55606f; --garis:#d5dce5; --bidang:#e8edf3;
+  --putih:#ffffff; --lembut:#eef2f7; --emas:#e0a94e; --emas-tua:#c98f2f; --di-emas:#17304d;
+  --emas-muda:#fbf1de; --ok:#1d7a4a; --ok-muda:#e6f4ec; --buruk:#b4482f; --buruk-muda:#fbebe6;
+}
+html[data-tema=gelap]{--kertas:#0d1726;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2a3b52;--bidang:#18283c;--putih:#132238;--lembut:#101d2f;--emas-muda:#2f2716;--ok-muda:#12301f;--buruk-muda:#3a1d17}
+body{background:var(--kertas)}
+.ik{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tombol.utama{background:linear-gradient(180deg,#e8b45c,var(--emas-tua));border:0;color:var(--di-emas);font-weight:700}
+.tombol.utama:hover{background:linear-gradient(180deg,#eebd68,#cf9534)}
+.tombol.kedua{border-color:var(--tinta);font-weight:700}
+.tombol .ik{width:20px;height:20px}
+.kepala .tombol.kedua{border-radius:12px;min-height:42px}
+.emas-teks{color:var(--emas-tua)}
+html[data-tema=gelap] .emas-teks{color:var(--emas)}
+.judul-tengah{text-align:center;display:grid;gap:.4rem;justify-items:center;margin-bottom:1.75rem}
+.judul-tengah h2{font-size:clamp(1.5rem,3vw,2rem)}
+.kartu{background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
+
+/* pembuka */
+.pembuka-baru{margin-top:1.25rem;border-radius:32px;background:linear-gradient(120deg,var(--putih) 0%,var(--putih) 45%,#e9f0f8 100%);box-shadow:var(--cincin),var(--bayang-2);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
+html[data-tema=gelap] .pembuka-baru{background:linear-gradient(120deg,#132238,#132238 45%,#16304d)}
+.pembuka-baru .isi{padding:clamp(1.75rem,4.5vw,3.5rem);display:grid;gap:1.25rem;align-content:center}
+.pembuka-baru h1{font-size:clamp(2.2rem,4.8vw,3.4rem);line-height:1.08;color:var(--tinta)}
+.pembuka-baru .isi>p{font-size:1.08rem;color:var(--redup);max-width:34em}
+.pembuka-baru .aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.pembuka-baru .aksi .tombol{min-height:52px;padding:.75rem 1.5rem}
+.trio{list-style:none;margin:.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.trio li{display:grid;gap:.35rem;font-size:.9rem;color:var(--redup);line-height:1.35}
+.trio .ik{width:30px;height:30px;color:var(--emas-tua)}
+.trio b{color:var(--tinta);font-weight:700;font-size:.95rem}
+.visual{position:relative;min-height:520px;background:radial-gradient(60% 55% at 62% 45%,rgba(224,169,78,.22),transparent 70%),radial-gradient(70% 70% at 80% 90%,rgba(63,108,136,.22),transparent 70%)}
+.visual .lambang-latar{position:absolute;right:-60px;top:-40px;width:340px;opacity:.07;pointer-events:none}
+.visual .hp{position:absolute;right:9%;top:50%;width:min(250px,48%);transform:translateY(-50%) rotate(4deg);border-radius:34px;padding:8px;background:#0f1f33;box-shadow:var(--bayang-3);animation:apung 7s ease-in-out infinite}
+.visual .hp img{border-radius:27px}
+.kartu-skor{position:absolute;left:6%;top:12%;width:min(270px,62%);padding:1.1rem 1.2rem;z-index:2;animation:apung 6s ease-in-out infinite;animation-delay:-2s}
+.kartu-skor .kecil{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem}
+.kartu-skor .kecil .ik{width:22px;height:22px;color:var(--emas-tua)}
+.skor-besar{font:800 2.3rem/1.1 var(--judul);margin:.35rem 0 .6rem;color:var(--tinta)}
+.skor-besar small{font-size:1.25rem;color:var(--redup);font-weight:700}
+.batang-baris{display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.6rem;font-size:.82rem;font-weight:700;margin-top:.45rem}
+.batang-baris span:last-child{color:var(--redup);font-variant-numeric:tabular-nums}
+.rel-mini{height:7px;border-radius:99px;background:var(--bidang);position:relative;overflow:visible}
+.rel-mini i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--tinta)}
+.rel-mini i.emas{background:var(--emas)}
+html[data-tema=gelap] .rel-mini i{background:#7fa6c2}
+html[data-tema=gelap] .rel-mini i.emas{background:var(--emas)}
+.rel-mini b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--buruk);border-radius:2px}
+.kartu-fokus{position:absolute;left:12%;bottom:10%;width:min(280px,64%);display:flex;gap:.75rem;align-items:center;padding:.95rem 1.1rem;background:var(--emas-muda);border-radius:18px;box-shadow:0 18px 32px -16px rgba(176,122,36,.55);z-index:2;animation:apung 6s ease-in-out infinite;animation-delay:-4s;font-size:.85rem;line-height:1.35;color:var(--redup)}
+.kartu-fokus b{display:block;color:var(--tinta);font-size:.95rem}
+.kartu-fokus .ik{width:34px;height:34px;color:var(--emas-tua)}
+.chip-skd{position:absolute;right:7%;top:8%;z-index:2;background:var(--putih);border-radius:999px;padding:.45rem .9rem;font-weight:700;font-size:.82rem;box-shadow:var(--cincin),var(--bayang-2);display:flex;gap:.45rem;align-items:center}
+.chip-skd .ik{width:18px;height:18px;color:var(--emas-tua)}
+.contoh-ket{position:absolute;right:1rem;bottom:.6rem;font-size:.75rem;color:var(--redup)}
+
+/* persiapan lengkap */
+.blok{padding:3.25rem 0 0}
+.tiga-angka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.5rem;max-width:900px;margin:0 auto}
+.tiga-angka div{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.4rem}
+.tiga-angka div+div{border-left:1px solid var(--garis)}
+.tiga-angka .ik{width:40px;height:40px;color:var(--emas-tua)}
+.tiga-angka b{display:block;font:800 1.45rem/1.1 var(--judul)}
+.tiga-angka span{font-size:.92rem;color:var(--redup)}
+
+/* fitur */
+.fitur3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.fitur3 article{display:flex;gap:1.1rem;padding:1.4rem 1.5rem;align-items:flex-start;transition:transform .2s ease,box-shadow .2s ease}
+.fitur3 article:hover{transform:translateY(-3px);box-shadow:var(--cincin),var(--bayang-2)}
+.fitur3 .ik{width:44px;height:44px;color:var(--emas-tua);stroke-width:1.6}
+.fitur3 h3{margin-bottom:.3rem}
+.fitur3 p{color:var(--redup);font-size:.95rem;line-height:1.5}
+.fitur-lain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.fitur-lain div{padding:1rem 1.15rem;background:var(--putih);border-radius:16px;box-shadow:var(--cincin),var(--bayang-1);font-size:.88rem;color:var(--redup);line-height:1.4}
+.fitur-lain b{display:block;color:var(--tinta);font-size:.95rem;margin-bottom:.15rem}
+
+/* coba soal + kalkulator */
+.dua-kartu{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.dua-kartu>div>h2{font-size:1.4rem}
+.dua-kartu .sub{color:var(--redup);font-size:.95rem;margin:.25rem 0 1rem}
+.kepala-ikon{display:flex;gap:.75rem;align-items:flex-start}
+.kepala-ikon .ik{width:34px;height:34px;color:var(--emas-tua);margin-top:.1rem}
+.coba{padding:1.25rem 1.35rem}
+.tab-mini{display:flex;gap:.4rem;margin-bottom:.9rem}
+.tab-mini button{font:700 .85rem var(--teks);padding:.45rem .9rem;border-radius:999px;border:0;background:var(--bidang);color:var(--tinta);cursor:pointer;min-height:36px}
+.tab-mini button[aria-selected=true]{background:var(--emas-muda);box-shadow:0 0 0 1.5px var(--emas)}
+.soal-teks{font-weight:600;margin-bottom:.8rem;line-height:1.5;white-space:pre-line}
+.pilihan{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.pilihan button{width:100%;text-align:left;display:grid;grid-template-columns:1.25rem 1.4rem 1fr;gap:.4rem;align-items:start;padding:.55rem .75rem;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--tinta);font:400 .93rem/1.45 var(--teks);cursor:pointer}
+.pilihan button:hover{background:var(--lembut)}
+.pilihan .bulat{width:1.05rem;height:1.05rem;margin-top:.15rem;border-radius:50%;border:1.5px solid var(--garis);display:block}
+.pilihan button[aria-checked=true]{background:var(--emas-muda);border-color:var(--emas)}
+.pilihan button[aria-checked=true] .bulat{border:5px solid var(--emas-tua)}
+.pilihan .hrf{font-weight:700}
+.pilihan .alasan{grid-column:3;font-size:.84rem;color:var(--redup);display:none}
+.coba.dibuka .pilihan .alasan{display:block}
+.coba.dibuka .pilihan button.benar{background:var(--ok-muda);border-color:var(--ok)}
+.coba.dibuka .pilihan button.benar .alasan{color:var(--ok)}
+.coba.dibuka .pilihan button.salah{background:var(--buruk-muda);border-color:var(--buruk)}
+.pilihan .nilai{font-weight:700;font-size:.78rem;margin-left:.35rem;padding:.05rem .45rem;border-radius:99px;background:var(--bidang);display:none}
+.coba.dibuka .pilihan .nilai{display:inline-block}
+.coba-kaki{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.coba-kaki .tombol{min-height:42px;padding:.5rem 1.1rem;font-size:.92rem;border-color:var(--emas-tua)}
+.ringkas{display:none;margin-top:.9rem;padding:.85rem 1rem;border-radius:14px;background:var(--lembut);font-size:.9rem;line-height:1.5}
+.coba.dibuka .ringkas{display:block}
+.kalk{padding:1.25rem 1.35rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:1rem;align-items:stretch}
+.kalk .masukan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-content:start}
+.kalk label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.kalk label small{font-weight:400;color:var(--redup);font-size:.75rem}
+.kalk input{width:100%;font:600 1.05rem var(--teks);padding:.55rem .7rem;border-radius:12px;border:1.5px solid var(--garis);background:var(--putih);color:var(--tinta);min-height:46px}
+.kalk input:focus{border-color:var(--emas)}
+.kalk .per{grid-column:1/-1;display:grid;gap:.35rem;margin-top:.4rem;font-size:.85rem}
+.kalk .per div{display:flex;justify-content:space-between;gap:.5rem}
+.kalk .per .ya{color:var(--ok);font-weight:700}
+.kalk .per .kurang{color:var(--buruk);font-weight:700}
+.vonis-kotak{border-radius:18px;display:grid;place-items:center;align-content:center;gap:.35rem;text-align:center;padding:1rem;background:var(--buruk-muda);color:var(--buruk)}
+.vonis-kotak.lolos{background:var(--ok-muda);color:var(--ok)}
+.vonis-kotak .ik{width:44px;height:44px}
+.vonis-kotak b{font:800 1.35rem/1.15 var(--judul)}
+.vonis-kotak span{font-weight:600;font-size:.95rem}
+.vonis-kotak .total-kalk{color:var(--tinta);font-size:.85rem;font-weight:600;margin-top:.3rem}
+.kalk-catatan{font-size:.82rem;color:var(--redup);margin-top:.8rem}
+
+/* paket */
+.paket4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+.paket4 article{position:relative;padding:1.35rem 1.3rem;display:flex;flex-direction:column;gap:.75rem;transition:transform .2s ease,box-shadow .2s ease}
+.paket4 article:hover{transform:translateY(-4px);box-shadow:var(--cincin),var(--bayang-3)}
+.paket4 .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.paket4 .atas .ik{width:34px;height:34px;color:var(--emas-tua)}
+.lencana{font:700 .75rem var(--teks);padding:.25rem .65rem;border-radius:999px;background:var(--emas-muda);color:var(--di-emas);white-space:nowrap}
+html[data-tema=gelap] .lencana{color:var(--emas)}
+.lencana.hijau{background:var(--ok-muda);color:var(--ok)}
+.paket4 h3{font-size:1.1rem}
+.paket4 ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.88rem;color:var(--redup);flex:1}
+.paket4 li{display:grid;grid-template-columns:18px 1fr;gap:.45rem;line-height:1.4}
+.paket4 li .ik{width:18px;height:18px;color:var(--ok);margin-top:.1rem;stroke-width:2.4}
+.harga-baris{font:800 1.45rem var(--judul);color:var(--emas-tua)}
+html[data-tema=gelap] .harga-baris{color:var(--emas)}
+.harga-baris small{display:block;font:400 .8rem var(--teks);color:var(--redup)}
+.paket4 .tombol{width:100%;min-height:44px;padding:.55rem 1rem}
+.paket4 article.unggul{box-shadow:0 0 0 2px var(--emas),var(--bayang-2)}
+
+/* bagian lama yang tetap dipakai */
+section.bagian{padding:4rem 0}
+section.bagian.lembut{background:var(--lembut)}
+
+@media (max-width:980px){
+  .pembuka-baru{grid-template-columns:1fr}
+  .visual{min-height:460px}
+  .dua-kartu{grid-template-columns:1fr}
+  .paket4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fitur-lain{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .fitur3{grid-template-columns:1fr}
+  .tiga-angka{grid-template-columns:1fr}
+  .tiga-angka div+div{border-left:0;border-top:1px solid var(--garis)}
+  .kalk{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .pembuka-baru{border-radius:26px;margin-top:1rem}
+  .trio{grid-template-columns:1fr;gap:.7rem}
+  .trio li{grid-template-columns:30px 1fr;column-gap:.75rem}
+  .trio li .ik{grid-row:span 2}
+  .pembuka-baru .aksi .tombol{flex:1 1 100%}
+  .visual{min-height:430px}
+  .visual .hp{right:4%;width:46%}
+  .kartu-skor{left:4%;width:64%;top:6%;padding:.9rem 1rem}
+  .skor-besar{font-size:1.9rem}
+  .kartu-fokus{left:4%;bottom:6%;width:70%}
+  .chip-skd{display:none}
+  .paket4,.fitur-lain{grid-template-columns:1fr}
+  .kalk .masukan{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  .kalk input{padding:.5rem .55rem}
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-layar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-tumpuk" viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+  <symbol id="i-grafik" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V10M15 20v-8M20 20V5"/></symbol>
+  <symbol id="i-dok" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/></symbol>
+  <symbol id="i-buku" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 3 4.5v14c5 0 7.5.5 9 2 1.5-1.5 4-2 9-2v-14c-5 0-7.5.5-9 2Z"/><path d="M12 6.5v14"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/><path d="m15 9 5-5M17 4h3v3"/></symbol>
+  <symbol id="i-kalkulator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h4"/></symbol>
+  <symbol id="i-hadiah" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10.5 5 7 4.5 7 6.5S10 8 12 8Zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8Z"/></symbol>
+  <symbol id="i-permata" viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9l3-5Z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></symbol>
+  <symbol id="i-cek" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cek-bulat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5.5-6"/></symbol>
+  <symbol id="i-silang-bulat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+  <symbol id="i-panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-lampu" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5h-6V20H4v-9.5Z"/></symbol>
+  <symbol id="i-paket" viewBox="0 0 24 24"><path d="M4 7.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7.5ZM3 4h18v3.5H3zM10 11h4"/></symbol>
+  <symbol id="i-pengguna" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></symbol>
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="i-bendera" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-kiri" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pensil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM14 6l4 4"/></symbol>
+</svg>
+
+<header>
+  <div class="bungkus kepala">
+    <a class="merek" href="/"><img src="aset/lambang.png" alt="" width="40" height="40">Pasti ASN</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#contoh">Contoh Soal</a>
+      <a href="#harga">Paket</a>
+      <a href="#cpns-2026">CPNS 2026</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="tombol-tema" id="tombol-tema" type="button" aria-label="Pakai tema gelap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><g class="matahari"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <a class="tombol kedua" href="aplikasi.html">Masuk</a>
+  </div>
+</header>
+
+<main>
+<div class="bungkus">
+  <div class="pembuka-baru">
+    <div class="isi">
+      <h1>Selangkah Lebih Pasti Menuju <span class="emas-teks">ASN.</span></h1>
+      <p>Platform persiapan CPNS dengan simulasi CAT sesuai standar, kumpulan soal HOTS, pembahasan untuk setiap pilihan jawaban, dan analisis kelemahan agar latihanmu lebih terarah dan efektif.</p>
+      <div class="aksi">
+        <a class="tombol utama" href="aplikasi.html">Mulai Tryout Gratis <svg class="ik"><use href="#i-panah"/></svg></a>
+        <a class="tombol kedua" href="#harga">Lihat Paket</a>
+      </div>
+      <ul class="trio">
+        <li><svg class="ik"><use href="#i-layar"/></svg><b>Simulasi CAT</b>waktu berjalan seperti ujian</li>
+        <li><svg class="ik"><use href="#i-tumpuk"/></svg><b>Soal HOTS</b>dengan pembahasan tiap pilihan</li>
+        <li><svg class="ik"><use href="#i-grafik"/></svg><b>Analisis kelemahan</b>untuk fokus belajar</li>
+      </ul>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <img class="lambang-latar" src="aset/lambang.png" alt="" width="192" height="192">
+      <div class="hp"><img src="aset/layar-hasil.jpg" width="720" height="1480" alt=""></div>
+      <p class="chip-skd"><svg class="ik"><use href="#i-kalender"/></svg><span id="chip-skd">SKD mulai 2 Feb 2027</span></p>
+      <div class="kartu kartu-skor">
+        <p class="kecil"><svg class="ik"><use href="#i-grafik"/></svg>Hasil Tryout Terakhir</p>
+        <p class="skor-besar">355 <small>/ 550</small></p>
+        <div class="batang-baris"><span>TWK</span><span class="rel-mini"><i style="width:63.3%"></i><b style="left:43.3%"></b></span><span>95 / 150</span></div>
+        <div class="batang-baris"><span>TIU</span><span class="rel-mini"><i class="emas" style="width:48.6%"></i><b style="left:45.7%"></b></span><span>85 / 175</span></div>
+        <div class="batang-baris"><span>TKP</span><span class="rel-mini"><i style="width:77.8%"></i><b style="left:73.8%"></b></span><span>175 / 225</span></div>
+      </div>
+      <div class="kartu-fokus"><svg class="ik"><use href="#i-target"/></svg><p><b>Fokus latihan: TIU</b>Selisihnya paling tipis dari ambang batas. Kejar numerik dan logika dulu.</p></div>
+      <p class="contoh-ket">Contoh tampilan hasil</p>
+    </div>
+  </div>
+</div>
+
+<section class="blok" aria-labelledby="judul-lengkap">
+  <div class="bungkus">
+    <div class="judul-tengah">
+      <h2 id="judul-lengkap">Persiapan Lengkap untuk SKD CPNS</h2>
+      <p class="redup">Latihan lebih terarah, terukur, dan sesuai kebutuhan seleksi CPNS.</p>
+    </div>
+    <div class="kartu tiga-angka" role="list">
+      <div role="listitem"><svg class="ik"><use href="#i-dok"/></svg><p><b>110 soal</b><span>dalam satu sesi tryout</span></p></div>
+      <div role="listitem"><svg class="ik"><use href="#i-stopwatch"/></svg><p><b>100 menit</b><span>durasi pengerjaan</span></p></div>
+      <div role="listitem"><svg class="ik"><use href="#i-tumpuk"/></svg><p><b>3 subtes</b><span>TWK, TIU, dan TKP</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="fitur" aria-labelledby="judul-fitur" style="scroll-margin-top:88px">
+  <div class="bungkus">
+    <div class="judul-tengah"><h2 id="judul-fitur">Fitur Unggulan Pasti ASN</h2></div>
+    <div class="fitur3">
+      <article class="kartu"><svg class="ik"><use href="#i-layar"/></svg><div><h3>Simulasi CAT</h3><p>Waktu dihitung dari server dan tetap berjalan walau aplikasi ditutup. Tandai soal ragu-ragu dan lompat ke nomor mana saja.</p></div></article>
+      <article class="kartu"><svg class="ik"><use href="#i-buku"/></svg><div><h3>Pembahasan mendalam</h3><p>Setiap pilihan dijelaskan, termasuk kenapa pilihan salah terlihat benar dan dasar aturannya untuk TWK.</p></div></article>
+      <article class="kartu"><svg class="ik"><use href="#i-grafik"/></svg><div><h3>Analisis kelemahan</h3><p>Kesalahanmu dikelompokkan: konsep, ketelitian, waktu, atau terkecoh pengecoh, lalu jadi rekomendasi latihan.</p></div></article>
+    </div>
+    <div class="fitur-lain">
+      <div><b>Jalur cepat TIU</b>Cara hitung lengkap dan cara singkat untuk soal numerik.</div>
+      <div><b>Rencana latihan 3 hari</b>Disusun dari subtes terlemah sesuai waktu belajarmu.</div>
+      <div><b>TIU figural bergambar</b>Serial gambar dan matriks digambar tajam di layar HP.</div>
+      <div><b>Riwayat dan perkembangan</b>Bandingkan skor dari tryout ke tryout.</div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="contoh" style="scroll-margin-top:88px">
+  <div class="bungkus dua-kartu">
+    <div>
+      <h2>Coba Contoh Soal</h2>
+      <p class="sub">Rasakan bagaimana kualitas soal di Pasti ASN. Pilih jawaban, lalu buka pembahasannya.</p>
+      <div class="kartu coba" id="coba">
+        <div class="tab-mini" role="tablist" aria-label="Pilih subtes contoh">
+          <button role="tab" id="coba-TWK" aria-selected="true" data-k="TWK">TWK</button>
+          <button role="tab" id="coba-TIU" aria-selected="false" data-k="TIU" tabindex="-1">TIU</button>
+          <button role="tab" id="coba-TKP" aria-selected="false" data-k="TKP" tabindex="-1">TKP</button>
+        </div>
+        <div role="tabpanel" aria-labelledby="coba-TWK" id="coba-panel">
+          <p class="soal-teks" id="coba-soal"></p>
+          <ul class="pilihan" id="coba-pilihan" role="radiogroup" aria-labelledby="coba-soal"></ul>
+          <div class="coba-kaki">
+            <button class="tombol kedua" type="button" id="coba-buka">Lihat Pembahasan <svg class="ik"><use href="#i-panah"/></svg></button>
+            <span class="redup" style="font-size:.85rem" id="coba-asal">Soal dari tryout gratis Pasti ASN</span>
+          </div>
+          <p class="ringkas" id="coba-ringkas"></p>
+        </div>
+      </div>
+    </div>
+    <div id="cek-skor" style="scroll-margin-top:88px">
+      <div class="kepala-ikon"><svg class="ik"><use href="#i-kalkulator"/></svg><div><h2>Kalkulator Nilai Lulus SKD</h2><p class="sub" style="margin-bottom:0">Hitung apakah skor tryout-mu sudah memenuhi ambang batas atau belum.</p></div></div>
+      <form class="kartu kalk" id="kalk" style="margin-top:1rem" onsubmit="return false">
+        <div class="masukan">
+          <label for="k-TWK">TWK<input id="k-TWK" type="number" inputmode="numeric" min="0" max="150" step="5" value="95"><small>maks 150</small></label>
+          <label for="k-TIU">TIU<input id="k-TIU" type="number" inputmode="numeric" min="0" max="175" step="5" value="85"><small>maks 175</small></label>
+          <label for="k-TKP">TKP<input id="k-TKP" type="number" inputmode="numeric" min="45" max="225" step="1" value="175"><small>maks 225</small></label>
+          <div class="per" id="k-per" aria-live="polite"></div>
+        </div>
+        <div class="vonis-kotak" id="k-vonis" aria-live="polite"></div>
+      </form>
+      <p class="kalk-catatan">Ambang batas formasi umum: TWK 65, TIU 80, TKP 166 (KepmenPANRB 674/2026). Harus lolos ketiganya. Jawaban salah atau kosong bernilai 0, tidak ada nilai minus.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="harga" style="scroll-margin-top:88px;padding-bottom:1rem">
+  <div class="bungkus">
+    <div class="judul-tengah">
+      <h2>Pilih Paket Sesuai Kebutuhanmu</h2>
+      <p class="redup">Mulai dari tryout gratis hingga paket lengkap persiapan SKD. Sekali bayar, tanpa tagihan otomatis.</p>
+    </div>
+    <div class="paket4">
+      <article class="kartu">
+        <div class="atas"><svg class="ik"><use href="#i-hadiah"/></svg><span class="lencana hijau">Gratis</span></div>
+        <h3>Tryout Gratis: Pengenalan SKD</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>1 kali tryout, 110 soal, 100 menit</li><li><svg class="ik"><use href="#i-cek"/></svg>30 TWK, 35 TIU, 45 TKP</li><li><svg class="ik"><use href="#i-cek"/></svg>Pembahasan dan diagnosis lengkap</li></ul>
+        <p class="harga-baris">Gratis</p>
+        <a class="tombol kedua" href="aplikasi.html">Coba Sekarang</a>
+      </article>
+      <article class="kartu">
+        <div class="atas"><svg class="ik"><use href="#i-dok"/></svg><span class="lencana">Satuan</span></div>
+        <h3>Satu Paket</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>110 soal, 100 menit</li><li><svg class="ik"><use href="#i-cek"/></svg>Sesuai kisi-kisi SKD 2026</li><li><svg class="ik"><use href="#i-cek"/></svg>Pilih bebas Paket 1 sampai 15</li></ul>
+        <p class="harga-baris">Rp19.000<small>per paket</small></p>
+        <a class="tombol kedua" href="aplikasi.html">Lihat Paket</a>
+      </article>
+      <article class="kartu">
+        <div class="atas"><svg class="ik"><use href="#i-tumpuk"/></svg><span class="lencana">Hemat Rp63.000</span></div>
+        <h3>Bundel 8 Paket</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>Paket 1–8 atau Paket 8–15</li><li><svg class="ik"><use href="#i-cek"/></svg>Dibanding beli satuan</li><li><svg class="ik"><use href="#i-cek"/></svg>Sudah punya satu bundel? Bundel lainnya Rp79.000</li></ul>
+        <p class="harga-baris">Rp89.000<small>8 paket</small></p>
+        <a class="tombol kedua" href="aplikasi.html">Pilih Bundel</a>
+      </article>
+      <article class="kartu unggul">
+        <div class="atas"><svg class="ik"><use href="#i-permata"/></svg><span class="lencana">Paling lengkap</span></div>
+        <h3>Intensif 3 Bulan</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>Semua 15 paket, milikmu selamanya</li><li><svg class="ik"><use href="#i-cek"/></svg>1 paket HOTS baru tiap hari, 50 soal dengan pembahasan</li><li><svg class="ik"><use href="#i-cek"/></svg>Paket harian yang terbit tetap milikmu</li><li><svg class="ik"><use href="#i-cek"/></svg>Tidak diperpanjang otomatis</li></ul>
+        <p class="harga-baris">Rp129.000<small>3 bulan</small></p>
+        <a class="tombol utama" href="aplikasi.html">Pilih Intensif <svg class="ik"><use href="#i-panah"/></svg></a>
+      </article>
+    </div>
+    <p class="catatan" style="text-align:center">Di web, bayar lewat Midtrans atau iPaymu (QRIS, e-wallet, virtual account) atau transfer bank. Di aplikasi Android dan iOS, pembayaran lewat Google Play atau App Store.</p>
+  </div>
+</section>
+
+<section class="bagian" id="cpns-2026" aria-labelledby="judul-2026">
+  <div class="bungkus">
+    <div class="kepala-bagian">
+      <span class="label">Seleksi CPNS 2026</span>
+      <h2 id="judul-2026"><span class="stabilo">154.052 formasi</span> dibuka di 24 instansi pusat</h2>
+      <p class="redup">Formasi tahun ini difokuskan pada program prioritas: kehutanan, kesehatan, pendidikan, statistik, penegakan hukum, dan ketahanan pangan. Semua pelamar tetap harus lolos SKD lebih dulu, dengan ambang batas yang sama di semua instansi.</p>
+      <p class="status-daftar" id="status-daftar">Pendaftaran di SSCASN dibuka sampai 21 Desember 2026</p>
+    </div>
+
+    <div class="seleksi-atas">
+      <div class="panel tegas">
+        <div class="panel-judul"><h3>Pembagian formasi</h3><small>Surat Kepala BKN 7758/2026</small></div>
+        <div class="pecah">
+          <div><b>118.208</b><span>program hasil terbaik cepat dan prioritas Presiden</span></div>
+          <div><b>35.844</b><span>sektor prioritas nasional lainnya</span></div>
+          <div><b>15 + 9</b><span>kementerian dan lembaga pembuka formasi</span></div>
+        </div>
+        <div class="panel-judul" style="margin-top:.5rem"><h3>Formasi terbanyak</h3><small>dari pengumuman tiap instansi</small></div>
+        <ol class="peringkat" aria-label="Lima instansi dengan formasi terbanyak">
+          <li><div class="atas"><span>Kementerian Kehutanan</span><b>70.000</b></div><div class="rel" aria-hidden="true"><i style="width:100%"></i></div></li>
+          <li><div class="atas"><span>Kementerian Kesehatan</span><b>12.612</b></div><div class="rel" aria-hidden="true"><i style="width:18.02%"></i></div></li>
+          <li><div class="atas"><span>Kementerian Imigrasi dan Pemasyarakatan</span><b>10.629</b></div><div class="rel" aria-hidden="true"><i style="width:15.18%"></i></div></li>
+          <li><div class="atas"><span>Badan Pusat Statistik</span><b>7.285</b></div><div class="rel" aria-hidden="true"><i style="width:10.41%"></i></div></li>
+          <li><div class="atas"><span>Kementerian Agama (dosen PTKN)</span><b>5.840</b></div><div class="rel" aria-hidden="true"><i style="width:8.34%"></i></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <div class="panel-judul"><h3>Lini masa seleksi</h3><small>jadwal resmi BKN</small></div>
+        <ol class="lini" id="lini">
+          <li data-mulai="2026-11-27" data-selesai="2026-12-21"><div class="tahap"><b>Pendaftaran</b><span>27 Nov – 21 Des 2026</span></div></li>
+          <li data-mulai="2026-11-27" data-selesai="2027-01-04"><div class="tahap"><b>Seleksi administrasi</b><span>sampai 4 Jan 2027</span></div></li>
+          <li data-mulai="2027-01-05" data-selesai="2027-01-16"><div class="tahap"><b>Hasil administrasi dan sanggah</b><span>5 – 16 Jan 2027</span></div></li>
+          <li data-mulai="2027-01-17" data-selesai="2027-02-21"><div class="tahap"><b>SKD (TWK, TIU, TKP)</b><span>2 – 21 Feb 2027</span></div></li>
+          <li data-mulai="2027-02-22" data-selesai="2027-03-07"><div class="tahap"><b>Pengumuman hasil SKD</b><span>1 – 7 Mar 2027</span></div></li>
+          <li data-mulai="2027-03-08" data-selesai="2027-04-12"><div class="tahap"><b>SKB</b><span>30 Mar – 12 Apr 2027</span></div></li>
+          <li data-mulai="2027-04-13" data-selesai="2027-05-02"><div class="tahap"><b>Pengumuman akhir</b><span>15 – 20 Apr 2027</span></div></li>
+        </ol>
+        <p class="diagnosis" id="sisa-skd"><b>SKD mulai 2 Februari 2027.</b> Waktu latihanmu tinggal beberapa minggu, jadi mulai dari subtes terlemah.</p>
+        <a class="tombol utama" href="aplikasi.html">Mulai latihan SKD gratis</a>
+      </div>
+    </div>
+
+    <form class="cari-formasi" action="/app/formasi" method="get" role="search">
+      <label for="q-formasi">Cari formasi yang cocok dengan jurusanmu</label>
+      <div>
+        <input id="q-formasi" name="q" type="search" placeholder="Jabatan, jurusan, instansi, atau lokasi (mis. S-1 Akuntansi)" autocomplete="off">
+        <button class="tombol utama" type="submit">Cari formasi</button>
+      </div>
+    </form>
+
+    <div class="panel instansi">
+      <div class="panel-judul"><h3>24 instansi yang membuka formasi</h3><small>angka hanya untuk lima formasi terbanyak</small></div>
+      <div>
+        <h3 style="margin-bottom:.6rem">Kementerian <span>15 instansi</span></h3>
+        <ul class="ubin">
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Logo_Kementerian_Kehutanan.svg/120px-Logo_Kementerian_Kehutanan.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/0/01/Logo_Kementerian_Kehutanan.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'HUT')"></span><div><b>Kemenhut <em>70.000 formasi</em></b><small>Kehutanan</small></div></li>
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.svg/120px-Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/8/89/Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'KES')"></span><div><b>Kemenkes <em>12.612 formasi</em></b><small>Kesehatan</small></div></li>
+          <li class="besar"><span class="logo" aria-hidden="true">IMP</span><div><b>Kemenimipas <em>10.629 formasi</em></b><small>Imigrasi dan Pemasyarakatan</small></div></li>
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg/120px-Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'AG')"></span><div><b>Kemenag <em>5.840 formasi</em></b><small>Agama</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/120px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'DIK')"></span><div><b>Kemendiktisaintek</b><small>Pendidikan Tinggi, Sains, dan Teknologi</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/120px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'DIK')"></span><div><b>Kemendikdasmen</b><small>Pendidikan Dasar dan Menengah</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg/120px-Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/5/56/Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'KEU')"></span><div><b>Kemenkeu</b><small>Keuangan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Logo_Kementerian_Pertanian_Republik_Indonesia.svg/120px-Logo_Kementerian_Pertanian_Republik_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_Kementerian_Pertanian_Republik_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'TAN')"></span><div><b>Kementan</b><small>Pertanian</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_%28Indonesian_version_2021%29.svg/120px-Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_%28Indonesian_version_2021%29.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/7/7b/Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_%28Indonesian_version_2021%29.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'KKP')"></span><div><b>KKP</b><small>Kelautan dan Perikanan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg/120px-Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'KUM')"></span><div><b>Kemenkum</b><small>Hukum</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Logo_Kementerian_Hak_Asasi_Manusia_Republik_Indonesia_%282024%29.png/120px-Logo_Kementerian_Hak_Asasi_Manusia_Republik_Indonesia_%282024%29.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/3/30/Logo_Kementerian_Hak_Asasi_Manusia_Republik_Indonesia_%282024%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'HAM')"></span><div><b>KemenHAM</b><small>Hak Asasi Manusia</small></div></li>
+          <li><span class="logo" aria-hidden="true">KOP</span><div><b>Kemenkop</b><small>Koperasi</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Logo_Kementerian_Pemuda_dan_Olahraga_RI_%282025%29.png/120px-Logo_Kementerian_Pemuda_dan_Olahraga_RI_%282025%29.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/2/2e/Logo_Kementerian_Pemuda_dan_Olahraga_RI_%282025%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'ORA')"></span><div><b>Kemenpora</b><small>Pemuda dan Olahraga</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Logo_Kementerian_Kependudukan_dan_Pembangunan_Keluarga_-_BKKBN_%282024%29_%28cropped%29.svg/120px-Logo_Kementerian_Kependudukan_dan_Pembangunan_Keluarga_-_BKKBN_%282024%29_%28cropped%29.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/e/e2/Logo_Kementerian_Kependudukan_dan_Pembangunan_Keluarga_-_BKKBN_%282024%29_%28cropped%29.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'KB')"></span><div><b>Kemendukbangga</b><small>Kependudukan dan Pembangunan Keluarga</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_%282023_rev%29.svg/120px-Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_%282023_rev%29.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/b/bd/Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_%282023_rev%29.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'LU')"></span><div><b>Kemlu</b><small>Luar Negeri</small></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.6rem">Lembaga <span>9 instansi</span></h3>
+        <ul class="ubin">
+          <li class="besar"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg/120px-Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/2/28/Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'BPS')"></span><div><b>BPS <em>7.285 formasi</em></b><small>Badan Pusat Statistik</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Badan_Gizi_Nasional_Republik_Indonesia_%282024%29.svg/120px-Badan_Gizi_Nasional_Republik_Indonesia_%282024%29.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/9/95/Badan_Gizi_Nasional_Republik_Indonesia_%282024%29.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'BGN')"></span><div><b>BGN</b><small>Badan Gizi Nasional</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Logo_BPKP_%282020%29.png/120px-Logo_BPKP_%282020%29.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/1/17/Logo_BPKP_%282020%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'BPKP')"></span><div><b>BPKP</b><small>Badan Pengawasan Keuangan dan Pembangunan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/BPK_insignia.svg/120px-BPK_insignia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/d/d2/BPK_insignia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'BPK')"></span><div><b>BPK</b><small>Badan Pemeriksa Keuangan</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg/120px-Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/a/a8/Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'KJ')"></span><div><b>Kejaksaan Agung</b><small>Kejaksaan Republik Indonesia</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Insignia_of_the_Supreme_Court_of_the_Republic_of_Indonesia.svg/120px-Insignia_of_the_Supreme_Court_of_the_Republic_of_Indonesia.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/9/98/Insignia_of_the_Supreme_Court_of_the_Republic_of_Indonesia.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'MA')"></span><div><b>Mahkamah Agung</b><small>Mahkamah Agung RI</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Insignia_of_the_Indonesian_National_Police.svg/120px-Insignia_of_the_Indonesian_National_Police.svg.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/d/dd/Insignia_of_the_Indonesian_National_Police.svg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'POL')"></span><div><b>Polri</b><small>Kepolisian Negara RI</small></div></li>
+          <li><span class="logo" aria-hidden="true">BIN</span><div><b>BIN</b><small>Badan Intelijen Negara</small></div></li>
+          <li><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_%282020_Indonesian_version%29.png/120px-Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_%282020_Indonesian_version%29.png" data-asli="https://upload.wikimedia.org/wikipedia/commons/f/f8/Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_%282020_Indonesian_version%29.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="logoGagal(this,'BSSN')"></span><div><b>BSSN</b><small>Badan Siber dan Sandi Negara</small></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rujukan">
+      <a href="https://sscasn.bkn.go.id" rel="noopener" target="_blank">
+        <span class="label">Pendaftaran dan formasi</span>
+        <h3>SSCASN BKN</h3>
+        <p class="redup">Satu-satunya tempat mendaftar. Cari formasi per jabatan, jurusan, dan lokasi penempatan di sini.</p>
+        <span class="tuju">sscasn.bkn.go.id ↗</span>
+      </a>
+      <a href="https://jdih.menpan.go.id/" rel="noopener" target="_blank">
+        <span class="label">Mekanisme dan ambang batas</span>
+        <h3>KepmenPANRB 674/2026</h3>
+        <p class="redup">Dasar 110 soal dalam 100 menit dan ambang batas TWK 65, TIU 80, TKP 166 untuk formasi umum.</p>
+        <span class="tuju">jdih.menpan.go.id ↗</span>
+      </a>
+      <div>
+        <span class="label">Jadwal seleksi</span>
+        <h3>Surat Kepala BKN 7758/2026</h3>
+        <p class="redup">Surat Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 berisi daftar 24 instansi dan jadwal di atas.</p>
+      </div>
+    </div>
+    <p class="catatan">Data per 15 Desember 2026, dihimpun dari SSCASN BKN, KemenPANRB, dan pengumuman tiap instansi sebagaimana diberitakan CNBC Indonesia dan detikcom. Jadwal bisa berubah, jadi selalu cek ulang di SSCASN. Pasti ASN bukan bagian dari BKN atau instansi pemerintah.</p>
+  </div>
+</section>
+
+<section class="bagian lembut">
+  <div class="bungkus">
+    <div class="kepala-bagian">
+      <span class="label">Cara mulai</span>
+      <h2>Tiga langkah, tanpa ribet</h2>
+    </div>
+    <ol class="langkah">
+      <li><h3>Buat akun dengan email</h3><p class="redup">Daftar dengan nama, email, dan password. Akunnya sama di HP maupun laptop.</p></li>
+      <li><h3>Kerjakan paket gratis</h3><p class="redup">Tryout pengenalan 110 soal dalam 100 menit untuk merasakan tingkat soal dan cara penilaiannya.</p></li>
+      <li><h3>Kejar subtes terlemah</h3><p class="redup">Baca pembahasan, ikuti rencana latihan, lalu lanjut ke paket lengkap 110 soal.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bagian" id="aplikasi">
+  <div class="bungkus">
+    <div class="kepala-bagian">
+      <span class="label">Tampilan aplikasi</span>
+      <h2>Seperti ini di HP</h2>
+      <p class="redup">Tangkapan layar asli dari aplikasi Pasti ASN, memakai soal Paket 1.</p>
+    </div>
+    <ol class="layar">
+      <li>
+        <img src="aset/layar-ujian.jpg" width="720" height="1480" loading="lazy" alt="Layar ujian: soal TWK, sisa waktu, dan pilihan jawaban A sampai E">
+        <h3>Saat mengerjakan</h3>
+        <p class="redup">Sisa waktu selalu terlihat. Tandai soal ragu-ragu dan lompat ke nomor mana pun lewat daftar soal.</p>
+      </li>
+      <li>
+        <img src="aset/layar-hasil.jpg" width="720" height="1480" loading="lazy" alt="Layar hasil: total skor dan batang skor TWK, TIU, TKP dengan garis ambang batas">
+        <h3>Begitu dikirim</h3>
+        <p class="redup">Skor tiap subtes langsung dibandingkan dengan ambang batas, lengkap dengan selisih poinnya.</p>
+      </li>
+      <li>
+        <img src="aset/layar-pembahasan.jpg" width="720" height="1480" loading="lazy" alt="Layar pembahasan soal TIU dengan jalur lengkap dan jalur cepat">
+        <h3>Saat belajar ulang</h3>
+        <p class="redup">Pilih sendiri mau membuka pembahasan soal atau diagnosis kesalahan lebih dulu.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="bagian" id="faq">
+  <div class="bungkus faq-tata">
+    <div class="kepala-bagian">
+      <span class="label">FAQ</span>
+      <h2>Pertanyaan yang sering muncul</h2>
+      <p class="redup">Belum terjawab? Baca <a href="/faq">semua pertanyaan</a> atau kirim pertanyaanmu ke <a href="mailto:halo@pastiasn.id">halo@pastiasn.id</a>, kami senang membantu.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Apakah benar ada tryout gratis?</summary><p class="redup">Ya. Paket pertama bisa dikerjakan gratis lengkap dengan pembahasan dan diagnosis. Paket lain bisa dibeli kapan saja.</p></details>
+      <details><summary>Bagaimana cara membayar paket berbayar?</summary><p class="redup">Di web, kamu bisa membayar lewat penyedia pembayaran resmi seperti Midtrans dan iPaymu (QRIS, e-wallet, virtual account) atau transfer bank manual. Paket yang sudah dibeli langsung terbuka di akunmu.</p></details>
+      <details><summary>Bisa dikerjakan lewat HP?</summary><p class="redup">Bisa. Buka pastiasn.id di browser HP. Aplikasi Android dan iOS juga sedang disiapkan, dan akunmu sama di semua perangkat.</p></details>
+      <details><summary>Bagaimana penilaian TKP?</summary><p class="redup">Setiap pilihan TKP bernilai 1 sampai 5. Pilihan terbaik biasanya yang paling proaktif, tetap sesuai aturan, dan berorientasi pada pelayanan.</p></details>
+      <details><summary>Apa yang terjadi kalau waktu habis?</summary><p class="redup">Jawaban tersimpan dan tryout selesai otomatis. Soal yang belum dijawab bernilai 0.</p></details>
+      <details><summary>Apakah soalnya mirip dengan ujian SKD?</summary><p class="redup">Soal kami susun mengikuti kisi-kisi SKD 2026, lengkap dengan jumlah soal, durasi 100 menit, dan cara penilaian yang sama seperti CAT BKN. Jadi saat hari ujian tiba, ritme dan tipe soalnya sudah terasa akrab.</p></details>
+      <details><summary>Saya baru mulai belajar. Sebaiknya mulai dari mana?</summary><p class="redup">Kerjakan dulu tryout gratis tanpa persiapan khusus untuk tahu posisimu sekarang. Dari hasilnya, kamu akan melihat subtes mana yang paling perlu dikejar. Setelah itu, cukup latihan rutin dua kali sepekan dan baca pembahasannya dengan tenang. Pelan-pelan, skormu akan naik.</p></details>
+      <details><summary>Paket yang sudah dibeli berlaku sampai kapan?</summary><p class="redup">Tidak ada batas waktu. Paket yang sudah kamu beli bisa dikerjakan ulang dan dibaca pembahasannya kapan saja, di web maupun di aplikasi, selama kamu masuk dengan akun yang sama. Untuk Intensif, masa 3 bulan hanya mengatur kapan paket HOTS harian baru masuk. Paket harian yang terbit selama masa member tetap milikmu setelah masa habis.</p></details>
+      <details><summary>Apakah ini situs resmi pemerintah?</summary><p class="redup">Bukan. Pasti ASN adalah platform latihan mandiri dan tidak berafiliasi dengan BKN maupun instansi pemerintah. Semua soal disusun tim kami sesuai kisi-kisi SKD 2026. Pendaftaran CASN resmi hanya melalui <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bagian" style="padding-top:0">
+  <div class="bungkus">
+    <div class="ajakan">
+      <div><h2>Ukur kesiapanmu hari ini</h2><p>Kerjakan paket gratis dan lihat subtes mana yang perlu dikejar.</p></div>
+      <div class="aksi"><a class="tombol utama" href="aplikasi.html">Mulai tryout gratis</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bungkus">
+  <div class="baris"><a class="merek" href="/" style="font-size:1.05rem"><img src="aset/lambang.png" alt="" width="32" height="32" style="width:32px;height:32px">Pasti ASN</a><a href="aplikasi.html">Masuk ke aplikasi</a><a href="#harga">Harga</a><a href="/faq">FAQ</a><a href="/refund">Kebijakan Refund</a><a href="/syarat">Syarat dan Ketentuan</a><a href="/privasi">Kebijakan Privasi</a><a href="/delete-account/">Hapus akun</a><a href="/kontak">Kontak</a></div>
+  <p>Pasti ASN adalah platform latihan mandiri dan tidak berafiliasi dengan BKN maupun instansi pemerintah. Soal disusun sesuai kisi-kisi SKD 2026, dan skor tryout menjadi gambaran kesiapanmu untuk terus berlatih.</p>
+  <p>Kontak: <a href="mailto:halo@pastiasn.id">halo@pastiasn.id</a> · WhatsApp 0851-5614-8981 · Arief Gusman, Padang, Sumatera Barat, Indonesia</p>
+  <p>© <span id="tahun">2026</span> Pasti ASN</p>
+</footer>
+
+<nav class="bar-bawah" id="bar-bawah" aria-label="Aksi cepat" inert>
+  <a class="tombol kedua" href="#cek-skor">Cek skor</a>
+  <a class="tombol utama" href="aplikasi.html">Mulai tryout gratis</a>
+</nav>
+
+<script>
+(function(){
+  // Tombol tema: bawaan terang, pilihan disimpan dan dipakai juga oleh aplikasi di /app.
+  var tt=document.getElementById('tombol-tema'),akar=document.documentElement,meta=document.querySelector('meta[name=theme-color]');
+  function tampil(){var g=akar.getAttribute('data-tema')==='gelap';tt.setAttribute('aria-pressed',g);tt.setAttribute('aria-label',g?'Pakai tema terang':'Pakai tema gelap');meta.content=g?'#0f1a29':'#f5f4ef';}
+  tt.addEventListener('click',function(){var g=akar.getAttribute('data-tema')!=='gelap';if(g)akar.setAttribute('data-tema','gelap');else akar.removeAttribute('data-tema');try{localStorage.setItem('pasti-asn:tema',g?'gelap':'terang')}catch(e){}tampil();});
+  tampil();
+})();
+</script>
+<script>
+(function(){
+  // Coba contoh soal: tiga soal dari paket gratis (supabase/seed.sql), dengan pembahasan tiap pilihan.
+  var SOAL={"TWK": {"teks": "Anda menyiapkan surat undangan dinas untuk rapat evaluasi program. Atasan meminta kalimat isi surat ditulis sesuai kaidah bahasa Indonesia baku dan EYD, karena surat akan ditembuskan ke instansi lain.\nKalimat manakah yang paling tepat?", "kunci": "D", "opsi": [{"h": "A", "t": "Sehubungan dengan evaluasi program, maka kami mengundang Bapak/Ibu untuk menghadiri rapat pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "\"Sehubungan dengan ..., maka ...\" membuat kalimat tidak efektif karena konjungsi ganda.", "s": null}, {"h": "B", "t": "Berhubung karena adanya evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "\"Berhubung karena\" adalah pleonasme. Cukup salah satunya.", "s": null}, {"h": "C", "t": "Sehubungan dengan evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat yang mana akan dilaksanakan pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "\"Yang mana\" sebagai penghubung adalah pengaruh bahasa asing dan tidak baku.", "s": null}, {"h": "D", "t": "Sehubungan dengan evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "Kalimat paling ringkas dan tetap lengkap, tanpa konjungsi ganda, pleonasme, atau penghubung tidak baku.", "s": null}, {"h": "E", "t": "Sehubungan dengan evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat pada Hari Senin, 9 Maret 2026, di Ruang Rapat Lantai 2.", "a": "Huruf kapital pada \"Hari\", \"Ruang Rapat\", dan \"Lantai\" tidak tepat karena bukan nama diri.", "s": null}], "ringkas": "Pada soal kalimat baku, cari perbedaan kecil antar pilihan: konjungsi ganda, pleonasme, \"yang mana\", dan huruf kapital. Pilihan paling ringkas yang tetap lengkap biasanya benar."}, "TIU": {"teks": "Diketahui P = 35% dari 180, Q = 180% dari 35, dan R = 64% dari 98. Hubungan yang tepat antara P, Q, dan R adalah ....", "kunci": "E", "opsi": [{"h": "A", "t": "P > Q > R", "a": "Mengira 180% dari 35 lebih kecil daripada 35% dari 180 tanpa menghitung.", "s": null}, {"h": "B", "t": "P = Q < R", "a": "Menaksir 98 sebagai 100 sehingga R ≈ 64, padahal nilai sebenarnya 62,72.", "s": null}, {"h": "C", "t": "P < Q = R", "a": "Hanya membandingkan Q dan R secara kasar tanpa menyadari P = Q.", "s": null}, {"h": "D", "t": "Hubungan tidak dapat ditentukan", "a": "Mengira persentase dengan basis berbeda tidak bisa dibandingkan, padahal ketiganya bilangan pasti.", "s": null}, {"h": "E", "t": "P = Q > R", "a": "P = Q = 63, sedangkan R = 62,72.", "s": null}], "ringkas": "Jalur cepat: a% dari b selalu sama dengan b% dari a, jadi P = Q tanpa hitung. Untuk R: 64% dari 98 pasti sedikit kurang dari 64% dari 100 = 64. Bandingkan dengan 63: 64 − 0,64×2 = 62,72 < 63."}, "TKP": {"teks": "Anda menjadi anggota tim penilai seleksi promosi jabatan. Sehari sebelum pengumuman, sahabat Anda yang menjadi peserta meminta bocoran nilainya agar ia bisa \"menyiapkan mental\". Ia berjanji tidak akan memberi tahu siapa pun. Apa yang Anda lakukan?", "kunci": null, "opsi": [{"h": "A", "t": "Menolak dengan tegas sambil menjelaskan kewajiban menjaga kerahasiaan.", "a": "Tegas dan benar, tetapi kurang menjaga hubungan dan tidak memberi arahan.", "s": 4}, {"h": "B", "t": "Memberi tahu nilainya karena ia sahabat dan pengumuman tinggal sehari lagi.", "a": "Melanggar kerahasiaan dan keadilan seleksi.", "s": 1}, {"h": "C", "t": "Mengatakan bahwa Anda tidak tahu nilainya.", "a": "Menjaga rahasia, tetapi dengan berbohong.", "s": 3}, {"h": "D", "t": "Memberi gambaran umum tanpa menyebut angka.", "a": "Tetap membocorkan informasi.", "s": 2}, {"h": "E", "t": "Menolak dengan santun sambil menjelaskan kewajiban kerahasiaan, memberi dukungan moral, dan menyarankannya menunggu pengumuman resmi serta memakai mekanisme sanggah bila ada keberatan.", "a": "Menjaga kerahasiaan, jujur, peduli pada sahabat, dan menunjukkan jalur resmi.", "s": 5}], "ringkas": "Pola skor 5: Memegang aturan tanpa kompromi, tetapi disampaikan dengan empati dan disertai jalan keluar yang sah."}};
+  var kotak=document.getElementById('coba'),elSoal=document.getElementById('coba-soal'),
+      elPil=document.getElementById('coba-pilihan'),elRing=document.getElementById('coba-ringkas'),
+      tombolBuka=document.getElementById('coba-buka'),panel=document.getElementById('coba-panel');
+  var tab=[].slice.call(kotak.querySelectorAll('[role=tab]')),kini='TWK',pilihan=null;
+  function gambar(){
+    var s=SOAL[kini];pilihan=null;kotak.classList.remove('dibuka');
+    elSoal.textContent=s.teks;elPil.textContent='';
+    s.opsi.forEach(function(o){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.h=o.h;
+      var benar=s.kunci?o.h===s.kunci:o.s===5;if(benar)b.classList.add('benar');
+      var bl=document.createElement('span');bl.className='bulat';
+      var h=document.createElement('span');h.className='hrf';h.textContent=o.h+'.';
+      var t=document.createElement('span');t.textContent=o.t;
+      if(o.s){var n=document.createElement('span');n.className='nilai';n.textContent='Skor '+o.s;t.appendChild(n);}
+      b.appendChild(bl);b.appendChild(h);b.appendChild(t);
+      if(o.a){var a=document.createElement('span');a.className='alasan';a.textContent=o.a;b.appendChild(a);}
+      b.addEventListener('click',function(){
+        pilihan=o.h;[].forEach.call(elPil.querySelectorAll('button'),function(x){x.setAttribute('aria-checked',x===b);x.classList.remove('salah');});
+        if(kotak.classList.contains('dibuka'))tandai();
+      });
+      li.appendChild(b);elPil.appendChild(li);
+    });
+    elRing.textContent=s.ringkas;
+    tombolBuka.firstChild.textContent='Lihat Pembahasan ';
+    panel.setAttribute('aria-labelledby','coba-'+kini);
+  }
+  function tandai(){
+    var s=SOAL[kini];
+    [].forEach.call(elPil.querySelectorAll('button'),function(x){x.classList.toggle('salah',x.dataset.h===pilihan&&!x.classList.contains('benar')&&!!s.kunci);});
+  }
+  tombolBuka.addEventListener('click',function(){
+    var buka=!kotak.classList.contains('dibuka');kotak.classList.toggle('dibuka',buka);
+    tombolBuka.firstChild.textContent=buka?'Tutup Pembahasan ':'Lihat Pembahasan ';
+    if(buka)tandai();
+  });
+  function pilihTab(t,fokus){
+    tab.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});
+    kini=t.dataset.k;gambar();if(fokus)t.focus();
+  }
+  tab.forEach(function(t,i){
+    t.addEventListener('click',function(){pilihTab(t);});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(j===null)return;
+      e.preventDefault();pilihTab(tab[(j+tab.length)%tab.length],true);
+    });
+  });
+  gambar();
+
+  // Kalkulator nilai lulus. Ambang dan skor maksimal sama dengan packages/inti (AMBANG_RESMI).
+  var SUB=[{k:'TWK',maks:150,ambang:65,min:0},{k:'TIU',maks:175,ambang:80,min:0},{k:'TKP',maks:225,ambang:166,min:45}];
+  var per=document.getElementById('k-per'),vonis=document.getElementById('k-vonis');
+  function hitung(){
+    var total=0,kurang=[],baris=[];
+    SUB.forEach(function(s){
+      var v=Math.round(Number(document.getElementById('k-'+s.k).value)||0);v=Math.min(s.maks,Math.max(0,v));total+=v;
+      var ok=v>=s.ambang;if(!ok)kurang.push(s.k+' kurang '+(s.ambang-v));
+      baris.push('<div><span>'+s.k+' (ambang '+s.ambang+')</span><span class="'+(ok?'ya':'kurang')+'">'+(ok?'Lolos':'Kurang '+(s.ambang-v))+'</span></div>');
+    });
+    per.innerHTML=baris.join('');
+    var lolos=!kurang.length;vonis.classList.toggle('lolos',lolos);
+    vonis.innerHTML='<svg class="ik"><use href="#'+(lolos?'i-cek-bulat':'i-silang-bulat')+'"/></svg><b>'+(lolos?'Lulus':'Belum Lulus')+'</b><span>Ambang Batas</span><span class="total-kalk">Total '+total+' / 550</span>';
+  }
+  SUB.forEach(function(s){
+    var i=document.getElementById('k-'+s.k);
+    i.addEventListener('input',hitung);
+    i.addEventListener('change',function(){var v=Math.round(Number(i.value)||0);i.value=Math.min(s.maks,Math.max(s.min,v));hitung();});
+  });
+  hitung();
+
+  // Hitung mundur kecil di pembuka.
+  var skd=new Date('2027-02-02T00:00:00+07:00'),chip=document.getElementById('chip-skd'),h=Math.ceil((skd-new Date())/864e5);
+  if(chip)chip.textContent=h>1?'SKD 2 Feb 2027, '+h+' hari lagi':h===1?'SKD mulai besok':'Jadwal SKD 2–21 Feb 2027';
+  document.getElementById('tahun').textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  // Status pendaftaran dan lini masa CPNS 2026 dihitung dari tanggal hari ini (WIB).
+  var HARI=864e5,kini=new Date();
+  function tgl(s,akhir){return new Date(s+(akhir?'T23:59:59':'T00:00:00')+'+07:00');}
+  var tutup=tgl('2026-12-21',true),st=document.getElementById('status-daftar');
+  if(kini>tutup){st.textContent='Pendaftaran CPNS 2026 sudah ditutup 21 Desember 2026';st.classList.add('tutup');}
+  else{var n=Math.ceil((tutup-kini)/HARI);st.textContent=n<=1?'Pendaftaran di SSCASN ditutup hari ini, 21 Desember 2026':'Pendaftaran di SSCASN ditutup 21 Desember 2026, tinggal '+n+' hari';}
+  var kiniDitandai=false;
+  [].forEach.call(document.querySelectorAll('#lini li'),function(li){
+    var a=tgl(li.dataset.mulai),b=tgl(li.dataset.selesai,true);
+    if(kini>b)li.classList.add('selesai');
+    else if(kini>=a&&!kiniDitandai){li.classList.add('kini');kiniDitandai=true;}
+  });
+  var skd=tgl('2027-02-02'),sisa=document.getElementById('sisa-skd');
+  if(kini<skd){var h=Math.ceil((skd-kini)/HARI),m=Math.floor(h/7);
+    sisa.innerHTML='<b>SKD mulai 2 Februari 2027, '+(h>13?'sekitar '+m+' minggu':h+' hari')+' lagi.</b> Cukup untuk '+Math.max(1,Math.floor(h/7)*2)+' tryout kalau kamu latihan dua kali seminggu. Mulai dari subtes terlemah.';}
+  else sisa.innerHTML='<b>Jadwal SKD 2–21 Februari 2027.</b> Cek jadwal dan lokasi ujianmu di SSCASN.';
+})();
+</script>
+<script>
+(function(){
+  // Bilah aksi di bawah layar HP: tampil setelah tombol di pembuka terlewati, sembunyi lagi di ajakan akhir.
+  var bar=document.getElementById('bar-bawah'),awal=document.querySelector('.pembuka-baru .aksi'),akhir=document.querySelector('.ajakan');
+  if(!bar||!awal||!('IntersectionObserver' in window))return;
+  var lewat=false,diAkhir=false;
+  function atur(){var on=lewat&&!diAkhir;bar.classList.toggle('tampil',on);if(on)bar.removeAttribute('inert');else bar.setAttribute('inert','');}
+  new IntersectionObserver(function(e){e.forEach(function(x){
+    if(x.target===awal)lewat=!x.isIntersecting&&x.boundingClientRect.top<0;
+    else diAkhir=x.isIntersecting;
+  });atur();}).observe(awal);
+  if(akhir)new IntersectionObserver(function(e){diAkhir=e[0].isIntersecting;atur();}).observe(akhir);
+})();
+</script>
+</body>
+</html>
