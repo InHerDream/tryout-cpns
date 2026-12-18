@@ -16,10 +16,45 @@ Paket yang terbit selama masa member menjadi milik member selamanya (lihat `docs
 Ditambah standar repo: TIU minimal tiga langkah berpikir dan target ≤ 90 detik; TKP skor 1–5 dengan opsi skor 4 dan 5
 mirip; jawaban terbaik tidak boleh sering menjadi opsi terpanjang atau terpendek.
 
+## Aturan TKP (dari pemilik, 18 Desember 2026)
+
+Berlaku untuk soal TKP paket harian mulai paket #2, berdasarkan kisi-kisi TKP SKD CPNS 2026. Isi lengkap dan teks yang
+dipakai pembahasan ada di `aturan-tkp.mjs` (`PRINSIP_TKP`, `ATURAN_TKP`, `RUMUS_TKP`).
+
+1. **TKP bukan mencari jawaban yang paling baik.** Peserta kehilangan poin karena tidak bisa membedakan opsi bernilai 5
+   dan 4. Setiap soal harus punya opsi skor 4 yang benar tetapi kurang tepat menurut aspeknya.
+2. **Skor 5 mengikuti aspek, bukan jawaban "pahlawan".** Contoh: terlambat rapat, ada warga bertanya soal pendaftaran.
+   Aspek Pelayanan Publik: skor 5 menunjukkan warga ke pendaftaran. Aspek Profesionalisme (integritas): skor 5 meminta
+   rekan mengarahkan warga, lalu datang ke rapat tepat waktu.
+3. **Pembeda skor 5 dan 4 per aspek:**
+
+| Aspek (nilai kolom `aspek`) | Skor 5 | Skor 4 biasanya |
+|---|---|---|
+| Pelayanan publik | Paling solutif, langsung membantu warga, tanpa melempar tanggung jawab, tetap sesuai prosedur. Ramah, cepat tanggap, tanpa pamrih. | Benar, tetapi hanya mengarahkan atau menyuruh ke bagian lain. |
+| Profesionalisme | Utamakan integritas, selesaikan tugas utama dulu, baru urusan pribadi atau eksternal. | Bertanggung jawab, tetapi kurang proaktif atau menunda hal penting. Hindari opsi yang mengorbankan tugas atau kejujuran. |
+| Jejaring kerja | Aktif berkolaborasi, terbuka pada masukan lintas divisi, mencari solusi bersama. Membantu rekan bukan mengambil alih tugasnya. | Mau bekerja sama, tetapi menunggu diminta atau berjalan sendiri. |
+| Sosial budaya | Toleransi aktif (bukan sekadar membiarkan), cepat beradaptasi di lingkungan baru, menjaga harmoni. | Menghargai perbedaan, tetapi pasif atau lambat menyesuaikan diri. |
+| Adaptasi terhadap perkembangan TIK | Mendukung digitalisasi, mau belajar sistem baru demi efisiensi, sambil menjaga keamanan data. | Mau memakai, tetapi menunggu dilatih atau sekadar ikut-ikutan. |
+| Antiradikalisme | Tegas menolak intoleransi atau paham ekstrem, tetapi tetap edukatif dan sesuai prosedur. | Menolak, tetapi tanpa edukasi atau tanpa melapor sesuai prosedur. Hindari opsi yang ikut menyebarkan, membiarkan, atau emosional. |
+
+4. **Nilai BerAKHLAK** (Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif): jawaban
+   skor 5 hampir selalu sejalan dengan nilai ini.
+
+### Kolom aspek soal TKP
+
+Setiap soal TKP wajib mengisi `a` (di file `paket/NNN-tkp.mjs`), yang menjadi `aspek` di JSON impor dan kolom
+`public.soal.aspek` di database. Nilainya persis salah satu dari enam nama di kolom pertama tabel di atas (sama dengan
+`ASPEK_TKP` di `lib.mjs`). Sebaran per paket: Pelayanan publik 4, Jejaring kerja 3, Sosial budaya 3, Adaptasi terhadap
+perkembangan TIK 3, Profesionalisme 4, Antiradikalisme 3. Aplikasi menampilkan aspek ini sebagai judul di atas setiap soal
+TKP (misalnya "Pelayanan Publik"), jadi isi soal harus benar-benar menguji aspek tersebut. Mulai paket #2, `r` diisi
+`RUMUS_TKP[a]` dari `aturan-tkp.mjs`. Pemeriksa menolak paket bila aspek tidak dikenal, sebaran salah, atau rumus tidak
+mengikuti aturan ini.
+
 ## Isi folder
 
 - `paket/NNN.mjs` (+ `NNN-twk.mjs`, `NNN-tiu.mjs`, `NNN-tkp.mjs`): soal tulis. `o[0]` selalu jawaban benar; perakit mengacak
   posisinya dan menyeimbangkan huruf kunci.
+- `aturan-tkp.mjs`: aturan TKP per aspek dan teks rumus pembahasan untuk paket baru.
 - `lib.mjs`: perakit dan pemeriksa. Pemeriksa menolak paket bila susunan atau aspek salah, opsi kembar, label jebakan tidak
   dikenal diagnosis, pembahasan atau cara tercepat kosong, skor TKP bukan 1–5, kunci tidak seimbang, ada pola panjang opsi,
   soal kembar dengan paket harian lain, atau pasal disebut tanpa rujukan.
@@ -53,7 +88,8 @@ proyek `wplbnbtgvszldfiofapy`).
    join public.paket p on p.id = s.paket_id where p.jenis = 'harian';
    ```
 3. **Tulis paket.** Nomor baru = `nomor_terakhir + 1`. Salin bentuk `paket/001*.mjs` ke `paket/NNN*.mjs`
-   (14 TWK, 16 TIU, 20 TKP; aspek sesuai `KOMPOSISI` dan `ASPEK_*` di `lib.mjs`). Ikuti 7 aturan di atas. Pasal yang
+   (14 TWK, 16 TIU, 20 TKP; aspek sesuai `KOMPOSISI` dan `ASPEK_*` di `lib.mjs`). Ikuti 7 aturan di atas, dan untuk
+   TKP juga bagian "Aturan TKP" (isi `a` dengan nama aspek yang tepat, `r: RUMUS_TKP[a]` dari `../aturan-tkp.mjs`). Pasal yang
    dikutip harus dicek ke teks resmi dan dicatat di `rujukan` dengan status `terverifikasi`; bila tidak bisa dicek,
    jangan kutip nomor pasalnya. Tulis `cek/NNN.mjs` yang menghitung ulang setiap jawaban numerik dan analitis.
 4. **Periksa dan bangun.**

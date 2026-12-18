@@ -1,4 +1,4 @@
-import { diagnosis, LABEL_KATEGORI, rencanaLatihan, SUBTES, type HariLatihan, type Soal, type Subtes } from '@siapasn/inti';
+import { diagnosis, judulAspek, LABEL_KATEGORI, rencanaLatihan, SUBTES, type HariLatihan, type Soal, type Subtes } from '@siapasn/inti';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -28,8 +28,9 @@ function Pembahasan({ q, no, dipilih }: { q: Soal; no: number; dipilih: string |
     <Kartu style={!benar ? { borderColor: w.buruk, borderWidth: 1.5 } : undefined}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: JARAK.s, alignItems: 'center' }}>
         <Teks tebal>No. {no}</Teks>
-        <Teks kecil redup>{q.subtes} · {q.aspek}{q.subaspek ? ` · ${q.subaspek}` : ''}</Teks>
+        <Teks kecil redup>{q.subtes}{q.subtes === 'TKP' ? '' : ` · ${q.aspek}`}{q.subaspek ? ` · ${q.subaspek}` : ''}</Teks>
       </View>
+      {q.subtes === 'TKP' && q.aspek ? <Judul tingkat={3}>{judulAspek(q.aspek)}</Judul> : null}
       <Teks warna={benar ? undefined : w.buruk} tebal={!benar}>{status}</Teks>
       <Tombol label={buka ? 'Sembunyikan soal' : 'Lihat soal'} jenis="teks" onPress={() => setBuka(!buka)} tekan={buka} style={{ alignSelf: 'flex-start' }} />
       {buka && (
@@ -83,9 +84,9 @@ function Pembahasan({ q, no, dipilih }: { q: Soal; no: number; dipilih: string |
               <Teks style={{ flex: 1 }}>{p.alasanSkor?.[o.huruf]}</Teks>
             </View>
           ))}
-          <Baris judul={`Pola skor 5 (${q.aspek})`}>{p.polaSkor5}</Baris>
+          <Baris judul={`Pola skor 5 (${judulAspek(q.aspek)})`}>{p.polaSkor5}</Baris>
           {!!p.caraCepat && <Baris judul="Cara tercepat">{p.caraCepat}</Baris>}
-          {!benar && <View style={{ backgroundColor: w.bidang, borderRadius: 8, padding: JARAK.m }}><Teks><Teks tebal>Rumus {q.aspek.toLowerCase()}: </Teks>{p.rumus}</Teks></View>}
+          {!benar && <View style={{ backgroundColor: w.bidang, borderRadius: 8, padding: JARAK.m }}><Teks><Teks tebal>Rumus {judulAspek(q.aspek)}: </Teks>{p.rumus}</Teks></View>}
         </>
       )}
     </Kartu>

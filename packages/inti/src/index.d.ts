@@ -59,3 +59,7 @@ export function gambarSel(jenis: string, c: Record<string, unknown>, label?: str
 export function kotakTanya(warna?: Warna): string;
 export type BagianGambar = { jenis: 'sel'; label: string; svg: string } | { jenis: 'pemisah'; teks: string };
 export function bagianSoal(g: GambarSoal, warna?: Warna): BagianGambar[];
+
+export const ASPEK_TKP: string[];
+export const JUDUL_ASPEK: Record<string, string>;
+export function judulAspek(aspek: string | null | undefined): string;

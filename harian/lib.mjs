@@ -1,5 +1,7 @@
 // Perakit dan pemeriksa paket HOTS harian (50 soal) untuk member Intensif.
 // Tidak memakai paket npm apa pun, jadi bisa dijalankan dengan Node saja.
+import { RUMUS_TKP } from './aturan-tkp.mjs';
+export { ATURAN_TKP, PRINSIP_TKP, RUMUS_TKP } from './aturan-tkp.mjs';
 
 export const HURUF = ['A', 'B', 'C', 'D', 'E'];
 export const KOMPOSISI = { TWK: 14, TIU: 16, TKP: 20 };
@@ -75,6 +77,7 @@ function soalTkp(q, kode, r) {
 }
 
 export function idPaket(nomor) { return `harian-${String(nomor).padStart(3, '0')}`; }
+const nomorPaket = (id) => Number(String(id ?? '').replace(/^harian-/, '')) || 0;
 
 // Merakit satu paket tulis menjadi format impor (sama dengan admin_impor_soal / impor_paket_harian).
 export function rakit(paket, tanggal) {
@@ -117,6 +120,10 @@ export function periksa(pk, { teksLain = [] } = {}) {
     if (/undefined|NaN|\[\[/.test(JSON.stringify(q.pembahasan))) e.push(`${q.id}: pembahasan rusak`);
     const p = q.pembahasan ?? {};
     if (q.subtes === 'TKP') {
+      // Aspek wajib salah satu dari enam aspek kisi-kisi 2026; aplikasi menampilkannya sebagai judul di atas soal.
+      if (!(q.aspek in ASPEK_TKP)) e.push(`${q.id}: aspek TKP "${q.aspek}" tidak dikenal (pilih salah satu: ${Object.keys(ASPEK_TKP).join(', ')})`);
+      // Mulai paket #2 rumus pembahasan wajib mengikuti aturan TKP 18 Desember 2026 (harian/aturan-tkp.mjs).
+      else if (nomorPaket(pk.id) >= 2 && p.rumus !== RUMUS_TKP[q.aspek]) e.push(`${q.id}: rumus TKP harus RUMUS_TKP['${q.aspek}'] dari aturan-tkp.mjs`);
       if (q.opsi.map((o) => o.skor).sort().join('') !== '12345') e.push(`${q.id}: skor TKP bukan 1–5`);
       for (const h of HURUF) if (rusak(p.alasanSkor?.[h])) e.push(`${q.id}: alasan skor ${h} kosong`);
       for (const f of ['polaSkor5', 'rumus', 'caraCepat']) if (rusak(p[f])) e.push(`${q.id}: ${f} kosong`);

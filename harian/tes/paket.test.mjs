@@ -1,7 +1,7 @@
 // Tes pemeriksa paket harian. Jalankan: node --test harian/tes/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { periksa, rakit, sql, HURUF } from '../lib.mjs';
+import { periksa, rakit, sql, HURUF, ASPEK_TKP, ATURAN_TKP, RUMUS_TKP } from '../lib.mjs';
 import paket001 from '../paket/001.mjs';
 
 const pk = rakit(paket001, '2026-12-20');
@@ -45,4 +45,25 @@ test('SQL memanggil impor_paket_harian dengan kutip yang aman', () => {
   const s = sql(pk);
   assert.match(s, /select public\.impor_paket_harian\('/);
   assert.equal((s.match(/(?<!')'(?!')/g) ?? []).length, 2, 'hanya kutip pembuka dan penutup');
+});
+
+test('setiap soal TKP wajib punya aspek kisi-kisi 2026 dengan sebaran tetap', () => {
+  const salah = structuredClone(pk);
+  const tkp = salah.soal.filter((q) => q.subtes === 'TKP');
+  tkp[0].aspek = 'Integritas';
+  tkp[1].aspek = '';
+  const m = periksa(salah).join('\n');
+  assert.match(m, /aspek TKP "Integritas" tidak dikenal/);
+  assert.match(m, /aspek TKP "" tidak dikenal/);
+  assert.match(m, /TKP aspek Pelayanan publik: \d+, harus 4/);
+});
+
+test('mulai paket #2 rumus TKP wajib mengikuti aturan-tkp.mjs', () => {
+  const p2 = structuredClone(paket001);
+  p2.nomor = 2;
+  const lama = rakit(p2, '2026-12-21');
+  assert.match(periksa(lama).join('\n'), /rumus TKP harus RUMUS_TKP/);
+  p2.tkp = p2.tkp.map((q) => ({ ...q, r: RUMUS_TKP[q.a] }));
+  assert.doesNotMatch(periksa(rakit(p2, '2026-12-21')).join('\n'), /rumus TKP/);
+  for (const a of Object.keys(ASPEK_TKP)) assert.ok(ATURAN_TKP[a]?.skor5 && ATURAN_TKP[a]?.skor4 && ATURAN_TKP[a]?.kunci, a);
 });

@@ -1,4 +1,4 @@
-import type { Soal } from '@siapasn/inti';
+import { judulAspek, type Soal } from '@siapasn/inti';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
@@ -184,8 +184,9 @@ export default function Ujian() {
           {galatMuat && <Pesan>{galatMuat}</Pesan>}
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: JARAK.s, flexWrap: 'wrap' }}>
             <Judul tingkat={2} style={{ fontSize: 22 }}>Soal {idx + 1}</Judul>
-            <Teks kecil redup>dari {total} · {soal.subtes} · {soal.aspek}</Teks>
+            <Teks kecil redup>dari {total} · {soal.subtes}{soal.subtes === 'TKP' ? '' : ` · ${soal.aspek}`}</Teks>
           </View>
+          {soal.subtes === 'TKP' && soal.aspek ? <Judul tingkat={3}>{judulAspek(soal.aspek)}</Judul> : null}
           <Teks selectable>{soal.teks}</Teks>
           {soal.gambar && (
             <View style={{ gap: JARAK.s }}>
