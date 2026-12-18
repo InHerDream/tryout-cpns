@@ -460,18 +460,224 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
   .tabel-wadah tbody th span{display:inline;margin-left:.4rem}
   .tabel-wadah td::before{content:attr(data-l);display:block;font:600 .75rem var(--teks);color:var(--redup)}
 }
+
+/* ===== Desain contoh (Des 2026) =====
+   Mengikuti gambar contoh dari Arief: latar putih kebiruan, navy tua untuk judul, emas untuk aksi,
+   kartu putih melayang dengan bayangan lembut, ikon garis. Logo tetap lambang asli Pasti ASN.
+   Hapus blok ini dan kembalikan markup lama untuk kembali ke tampilan sebelumnya. */
+:root{
+  --kertas:#f4f6fa; --tinta:#17304d; --baja:#3f6c88; --redup:#55606f; --garis:#d5dce5; --bidang:#e8edf3;
+  --putih:#ffffff; --lembut:#eef2f7; --emas:#e0a94e; --emas-tua:#c98f2f; --di-emas:#17304d;
+  --emas-muda:#fbf1de; --ok:#1d7a4a; --ok-muda:#e6f4ec; --buruk:#b4482f; --buruk-muda:#fbebe6;
+}
+html[data-tema=gelap]{--kertas:#0d1726;--tinta:#e9eef4;--baja:#8fb3c6;--redup:#a9b4c2;--garis:#2a3b52;--bidang:#18283c;--putih:#132238;--lembut:#101d2f;--emas-muda:#2f2716;--ok-muda:#12301f;--buruk-muda:#3a1d17}
+body{background:var(--kertas)}
+.ik{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tombol.utama{background:linear-gradient(180deg,#e8b45c,var(--emas-tua));border:0;color:var(--di-emas);font-weight:700}
+.tombol.utama:hover{background:linear-gradient(180deg,#eebd68,#cf9534)}
+.tombol.kedua{border-color:var(--tinta);font-weight:700}
+.tombol .ik{width:20px;height:20px}
+.kepala .tombol.kedua{border-radius:12px;min-height:42px}
+.emas-teks{color:var(--emas-tua)}
+html[data-tema=gelap] .emas-teks{color:var(--emas)}
+.judul-tengah{text-align:center;display:grid;gap:.4rem;justify-items:center;margin-bottom:1.75rem}
+.judul-tengah h2{font-size:clamp(1.5rem,3vw,2rem)}
+.kartu{background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
+
+/* pembuka */
+.pembuka-baru{margin-top:1.25rem;border-radius:32px;background:linear-gradient(120deg,var(--putih) 0%,var(--putih) 45%,#e9f0f8 100%);box-shadow:var(--cincin),var(--bayang-2);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
+html[data-tema=gelap] .pembuka-baru{background:linear-gradient(120deg,#132238,#132238 45%,#16304d)}
+.pembuka-baru .isi{padding:clamp(1.75rem,4.5vw,3.5rem);display:grid;gap:1.25rem;align-content:center}
+.pembuka-baru h1{font-size:clamp(2.2rem,4.8vw,3.4rem);line-height:1.08;color:var(--tinta)}
+.pembuka-baru .isi>p{font-size:1.08rem;color:var(--redup);max-width:34em}
+.pembuka-baru .aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.pembuka-baru .aksi .tombol{min-height:52px;padding:.75rem 1.5rem}
+.trio{list-style:none;margin:.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.trio li{display:grid;gap:.35rem;font-size:.9rem;color:var(--redup);line-height:1.35}
+.trio .ik{width:30px;height:30px;color:var(--emas-tua)}
+.trio b{color:var(--tinta);font-weight:700;font-size:.95rem}
+.visual{position:relative;min-height:520px;background:radial-gradient(60% 55% at 62% 45%,rgba(224,169,78,.22),transparent 70%),radial-gradient(70% 70% at 80% 90%,rgba(63,108,136,.22),transparent 70%)}
+.visual .lambang-latar{position:absolute;right:-60px;top:-40px;width:340px;opacity:.07;pointer-events:none}
+.visual .hp{position:absolute;right:9%;top:50%;width:min(250px,48%);transform:translateY(-50%) rotate(4deg);border-radius:34px;padding:8px;background:#0f1f33;box-shadow:var(--bayang-3);animation:apung 7s ease-in-out infinite}
+.visual .hp img{border-radius:27px}
+.kartu-skor{position:absolute;left:6%;top:12%;width:min(270px,62%);padding:1.1rem 1.2rem;z-index:2;animation:apung 6s ease-in-out infinite;animation-delay:-2s}
+.kartu-skor .kecil{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem}
+.kartu-skor .kecil .ik{width:22px;height:22px;color:var(--emas-tua)}
+.skor-besar{font:800 2.3rem/1.1 var(--judul);margin:.35rem 0 .6rem;color:var(--tinta)}
+.skor-besar small{font-size:1.25rem;color:var(--redup);font-weight:700}
+.batang-baris{display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.6rem;font-size:.82rem;font-weight:700;margin-top:.45rem}
+.batang-baris span:last-child{color:var(--redup);font-variant-numeric:tabular-nums}
+.rel-mini{height:7px;border-radius:99px;background:var(--bidang);position:relative;overflow:visible}
+.rel-mini i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--tinta)}
+.rel-mini i.emas{background:var(--emas)}
+html[data-tema=gelap] .rel-mini i{background:#7fa6c2}
+html[data-tema=gelap] .rel-mini i.emas{background:var(--emas)}
+.rel-mini b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--buruk);border-radius:2px}
+.kartu-fokus{position:absolute;left:12%;bottom:10%;width:min(280px,64%);display:flex;gap:.75rem;align-items:center;padding:.95rem 1.1rem;background:var(--emas-muda);border-radius:18px;box-shadow:0 18px 32px -16px rgba(176,122,36,.55);z-index:2;animation:apung 6s ease-in-out infinite;animation-delay:-4s;font-size:.85rem;line-height:1.35;color:var(--redup)}
+.kartu-fokus b{display:block;color:var(--tinta);font-size:.95rem}
+.kartu-fokus .ik{width:34px;height:34px;color:var(--emas-tua)}
+.chip-skd{position:absolute;right:7%;top:8%;z-index:2;background:var(--putih);border-radius:999px;padding:.45rem .9rem;font-weight:700;font-size:.82rem;box-shadow:var(--cincin),var(--bayang-2);display:flex;gap:.45rem;align-items:center}
+.chip-skd .ik{width:18px;height:18px;color:var(--emas-tua)}
+.contoh-ket{position:absolute;right:1rem;bottom:.6rem;font-size:.75rem;color:var(--redup)}
+
+/* persiapan lengkap */
+.blok{padding:3.25rem 0 0}
+.tiga-angka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.5rem;max-width:900px;margin:0 auto}
+.tiga-angka div{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.4rem}
+.tiga-angka div+div{border-left:1px solid var(--garis)}
+.tiga-angka .ik{width:40px;height:40px;color:var(--emas-tua)}
+.tiga-angka b{display:block;font:800 1.45rem/1.1 var(--judul)}
+.tiga-angka span{font-size:.92rem;color:var(--redup)}
+
+/* fitur */
+.fitur3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.fitur3 article{display:flex;gap:1.1rem;padding:1.4rem 1.5rem;align-items:flex-start;transition:transform .2s ease,box-shadow .2s ease}
+.fitur3 article:hover{transform:translateY(-3px);box-shadow:var(--cincin),var(--bayang-2)}
+.fitur3 .ik{width:44px;height:44px;color:var(--emas-tua);stroke-width:1.6}
+.fitur3 h3{margin-bottom:.3rem}
+.fitur3 p{color:var(--redup);font-size:.95rem;line-height:1.5}
+.fitur-lain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.fitur-lain div{padding:1rem 1.15rem;background:var(--putih);border-radius:16px;box-shadow:var(--cincin),var(--bayang-1);font-size:.88rem;color:var(--redup);line-height:1.4}
+.fitur-lain b{display:block;color:var(--tinta);font-size:.95rem;margin-bottom:.15rem}
+
+/* coba soal + kalkulator */
+.dua-kartu{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.dua-kartu>div>h2{font-size:1.4rem}
+.dua-kartu .sub{color:var(--redup);font-size:.95rem;margin:.25rem 0 1rem}
+.kepala-ikon{display:flex;gap:.75rem;align-items:flex-start}
+.kepala-ikon .ik{width:34px;height:34px;color:var(--emas-tua);margin-top:.1rem}
+.coba{padding:1.25rem 1.35rem}
+.tab-mini{display:flex;gap:.4rem;margin-bottom:.9rem}
+.tab-mini button{font:700 .85rem var(--teks);padding:.45rem .9rem;border-radius:999px;border:0;background:var(--bidang);color:var(--tinta);cursor:pointer;min-height:36px}
+.tab-mini button[aria-selected=true]{background:var(--emas-muda);box-shadow:0 0 0 1.5px var(--emas)}
+.soal-teks{font-weight:600;margin-bottom:.8rem;line-height:1.5;white-space:pre-line}
+.pilihan{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.pilihan button{width:100%;text-align:left;display:grid;grid-template-columns:1.25rem 1.4rem 1fr;gap:.4rem;align-items:start;padding:.55rem .75rem;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--tinta);font:400 .93rem/1.45 var(--teks);cursor:pointer}
+.pilihan button:hover{background:var(--lembut)}
+.pilihan .bulat{width:1.05rem;height:1.05rem;margin-top:.15rem;border-radius:50%;border:1.5px solid var(--garis);display:block}
+.pilihan button[aria-checked=true]{background:var(--emas-muda);border-color:var(--emas)}
+.pilihan button[aria-checked=true] .bulat{border:5px solid var(--emas-tua)}
+.pilihan .hrf{font-weight:700}
+.pilihan .alasan{grid-column:3;font-size:.84rem;color:var(--redup);display:none}
+.coba.dibuka .pilihan .alasan{display:block}
+.coba.dibuka .pilihan button.benar{background:var(--ok-muda);border-color:var(--ok)}
+.coba.dibuka .pilihan button.benar .alasan{color:var(--ok)}
+.coba.dibuka .pilihan button.salah{background:var(--buruk-muda);border-color:var(--buruk)}
+.pilihan .nilai{font-weight:700;font-size:.78rem;margin-left:.35rem;padding:.05rem .45rem;border-radius:99px;background:var(--bidang);display:none}
+.coba.dibuka .pilihan .nilai{display:inline-block}
+.coba-kaki{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.coba-kaki .tombol{min-height:42px;padding:.5rem 1.1rem;font-size:.92rem;border-color:var(--emas-tua)}
+.ringkas{display:none;margin-top:.9rem;padding:.85rem 1rem;border-radius:14px;background:var(--lembut);font-size:.9rem;line-height:1.5}
+.coba.dibuka .ringkas{display:block}
+.kalk{padding:1.25rem 1.35rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:1rem;align-items:stretch}
+.kalk .masukan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-content:start}
+.kalk label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+.kalk label small{font-weight:400;color:var(--redup);font-size:.75rem}
+.kalk input{width:100%;font:600 1.05rem var(--teks);padding:.55rem .7rem;border-radius:12px;border:1.5px solid var(--garis);background:var(--putih);color:var(--tinta);min-height:46px}
+.kalk input:focus{border-color:var(--emas)}
+.kalk .per{grid-column:1/-1;display:grid;gap:.35rem;margin-top:.4rem;font-size:.85rem}
+.kalk .per div{display:flex;justify-content:space-between;gap:.5rem}
+.kalk .per .ya{color:var(--ok);font-weight:700}
+.kalk .per .kurang{color:var(--buruk);font-weight:700}
+.vonis-kotak{border-radius:18px;display:grid;place-items:center;align-content:center;gap:.35rem;text-align:center;padding:1rem;background:var(--buruk-muda);color:var(--buruk)}
+.vonis-kotak.lolos{background:var(--ok-muda);color:var(--ok)}
+.vonis-kotak .ik{width:44px;height:44px}
+.vonis-kotak b{font:800 1.35rem/1.15 var(--judul)}
+.vonis-kotak span{font-weight:600;font-size:.95rem}
+.vonis-kotak .total-kalk{color:var(--tinta);font-size:.85rem;font-weight:600;margin-top:.3rem}
+.kalk-catatan{font-size:.82rem;color:var(--redup);margin-top:.8rem}
+
+/* paket */
+.paket4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+.paket4 article{position:relative;padding:1.35rem 1.3rem;display:flex;flex-direction:column;gap:.75rem;transition:transform .2s ease,box-shadow .2s ease}
+.paket4 article:hover{transform:translateY(-4px);box-shadow:var(--cincin),var(--bayang-3)}
+.paket4 .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.paket4 .atas .ik{width:34px;height:34px;color:var(--emas-tua)}
+.lencana{font:700 .75rem var(--teks);padding:.25rem .65rem;border-radius:999px;background:var(--emas-muda);color:var(--di-emas);white-space:nowrap}
+html[data-tema=gelap] .lencana{color:var(--emas)}
+.lencana.hijau{background:var(--ok-muda);color:var(--ok)}
+.paket4 h3{font-size:1.1rem}
+.paket4 ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.88rem;color:var(--redup);flex:1}
+.paket4 li{display:grid;grid-template-columns:18px 1fr;gap:.45rem;line-height:1.4}
+.paket4 li .ik{width:18px;height:18px;color:var(--ok);margin-top:.1rem;stroke-width:2.4}
+.harga-baris{font:800 1.45rem var(--judul);color:var(--emas-tua)}
+html[data-tema=gelap] .harga-baris{color:var(--emas)}
+.harga-baris small{display:block;font:400 .8rem var(--teks);color:var(--redup)}
+.paket4 .tombol{width:100%;min-height:44px;padding:.55rem 1rem}
+.paket4 article.unggul{box-shadow:0 0 0 2px var(--emas),var(--bayang-2)}
+
+/* bagian lama yang tetap dipakai */
+section.bagian{padding:4rem 0}
+section.bagian.lembut{background:var(--lembut)}
+
+@media (max-width:980px){
+  .pembuka-baru{grid-template-columns:1fr}
+  .visual{min-height:460px}
+  .dua-kartu{grid-template-columns:1fr}
+  .paket4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fitur-lain{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .fitur3{grid-template-columns:1fr}
+  .tiga-angka{grid-template-columns:1fr}
+  .tiga-angka div+div{border-left:0;border-top:1px solid var(--garis)}
+  .kalk{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .pembuka-baru{border-radius:26px;margin-top:1rem}
+  .trio{grid-template-columns:1fr;gap:.7rem}
+  .trio li{grid-template-columns:30px 1fr;column-gap:.75rem}
+  .trio li .ik{grid-row:span 2}
+  .pembuka-baru .aksi .tombol{flex:1 1 100%}
+  .visual{min-height:430px}
+  .visual .hp{right:4%;width:46%}
+  .kartu-skor{left:4%;width:64%;top:6%;padding:.9rem 1rem}
+  .skor-besar{font-size:1.9rem}
+  .kartu-fokus{left:4%;bottom:6%;width:70%}
+  .chip-skd{display:none}
+  .paket4,.fitur-lain{grid-template-columns:1fr}
+  .kalk .masukan{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  .kalk input{padding:.5rem .55rem}
+}
+
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-layar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-tumpuk" viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+  <symbol id="i-grafik" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V10M15 20v-8M20 20V5"/></symbol>
+  <symbol id="i-dok" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/></symbol>
+  <symbol id="i-buku" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 3 4.5v14c5 0 7.5.5 9 2 1.5-1.5 4-2 9-2v-14c-5 0-7.5.5-9 2Z"/><path d="M12 6.5v14"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/><path d="m15 9 5-5M17 4h3v3"/></symbol>
+  <symbol id="i-kalkulator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h4"/></symbol>
+  <symbol id="i-hadiah" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10.5 5 7 4.5 7 6.5S10 8 12 8Zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8Z"/></symbol>
+  <symbol id="i-permata" viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9l3-5Z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></symbol>
+  <symbol id="i-cek" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cek-bulat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5.5-6"/></symbol>
+  <symbol id="i-silang-bulat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+  <symbol id="i-panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-lampu" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5h-6V20H4v-9.5Z"/></symbol>
+  <symbol id="i-paket" viewBox="0 0 24 24"><path d="M4 7.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7.5ZM3 4h18v3.5H3zM10 11h4"/></symbol>
+  <symbol id="i-pengguna" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></symbol>
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="i-bendera" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-kiri" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pensil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM14 6l4 4"/></symbol>
+</svg>
+
 <header>
   <div class="bungkus kepala">
     <a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="40" height="40">Pasti ASN</a>
     <nav aria-label="Navigasi utama">
-      <a href="#cpns-2026">CPNS 2026</a>
       <a href="#fitur">Fitur</a>
-      <a href="#contoh">Contoh pembahasan</a>
-      <a href="#cek-skor">Cek passing grade</a>
-      <a href="#harga">Harga</a>
+      <a href="#contoh">Contoh Soal</a>
+      <a href="#harga">Paket</a>
+      <a href="#cpns-2026">CPNS 2026</a>
       <a href="#faq">FAQ</a>
     </nav>
     <button class="tombol-tema" id="tombol-tema" type="button" aria-label="Pakai tema gelap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><g class="matahari"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
@@ -480,36 +686,146 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
 </header>
 
 <main>
-<div class="bungkus pembuka">
-  <div class="isi">
-    <span class="label">Tryout SKD CPNS 2026</span>
-    <h1>Setiap latihan membuatmu <span class="stabilo">selangkah lebih pasti</span> menuju ASN</h1>
-    <p class="redup">Kerjakan soal TWK, TIU, dan TKP berlevel HOTS dengan waktu berjalan seperti ujian CAT. Setelah selesai, kamu dapat skor per subtes, pembahasan untuk setiap pilihan jawaban, dan arahan subtes mana yang perlu dikejar. Sedikit demi sedikit, skormu naik.</p>
-    <div class="aksi">
-      <a class="tombol utama" href="/app/">Mulai tryout gratis</a>
-      <a class="tombol kedua" href="#cek-skor">Cek passing grade</a>
+<div class="bungkus">
+  <div class="pembuka-baru">
+    <div class="isi">
+      <h1>Selangkah Lebih Pasti Menuju <span class="emas-teks">ASN.</span></h1>
+      <p>Platform persiapan CPNS dengan simulasi CAT sesuai standar, kumpulan soal HOTS, pembahasan untuk setiap pilihan jawaban, dan analisis kelemahan agar latihanmu lebih terarah dan efektif.</p>
+      <div class="aksi">
+        <a class="tombol utama" href="/app/">Mulai Tryout Gratis <svg class="ik"><use href="#i-panah"/></svg></a>
+        <a class="tombol kedua" href="#harga">Lihat Paket</a>
+      </div>
+      <ul class="trio">
+        <li><svg class="ik"><use href="#i-layar"/></svg><b>Simulasi CAT</b>waktu berjalan seperti ujian</li>
+        <li><svg class="ik"><use href="#i-tumpuk"/></svg><b>Soal HOTS</b>dengan pembahasan tiap pilihan</li>
+        <li><svg class="ik"><use href="#i-grafik"/></svg><b>Analisis kelemahan</b>untuk fokus belajar</li>
+      </ul>
     </div>
-    <ul class="fakta">
-      <li>Paket pertama gratis</li>
-      <li>Bisa di HP dan laptop</li>
-      <li>Masuk dengan Google atau email</li>
-    </ul>
-  </div>
-  <div class="panggung">
-    <div class="ponsel"><img src="/aset/layar-hasil.jpg" width="720" height="1480" alt="Layar hasil tryout di aplikasi Pasti ASN: total skor dan batang skor TWK, TIU, TKP dengan garis ambang batas"></div>
-    <p class="melayang kiri" aria-hidden="true"><b>TIU kurang 5 poin</b>Kejar dulu subtes ini</p>
-    <p class="melayang kanan" aria-hidden="true"><b>Jebakan: info pengganggu</b>Muncul di 4 soalmu</p>
+    <div class="visual" aria-hidden="true">
+      <img class="lambang-latar" src="/aset/lambang.png" alt="" width="192" height="192">
+      <div class="hp"><img src="/aset/layar-hasil.jpg" width="720" height="1480" alt=""></div>
+      <p class="chip-skd"><svg class="ik"><use href="#i-kalender"/></svg><span id="chip-skd">SKD mulai 2 Feb 2027</span></p>
+      <div class="kartu kartu-skor">
+        <p class="kecil"><svg class="ik"><use href="#i-grafik"/></svg>Hasil Tryout Terakhir</p>
+        <p class="skor-besar">355 <small>/ 550</small></p>
+        <div class="batang-baris"><span>TWK</span><span class="rel-mini"><i style="width:63.3%"></i><b style="left:43.3%"></b></span><span>95 / 150</span></div>
+        <div class="batang-baris"><span>TIU</span><span class="rel-mini"><i class="emas" style="width:48.6%"></i><b style="left:45.7%"></b></span><span>85 / 175</span></div>
+        <div class="batang-baris"><span>TKP</span><span class="rel-mini"><i style="width:77.8%"></i><b style="left:73.8%"></b></span><span>175 / 225</span></div>
+      </div>
+      <div class="kartu-fokus"><svg class="ik"><use href="#i-target"/></svg><p><b>Fokus latihan: TIU</b>Selisihnya paling tipis dari ambang batas. Kejar numerik dan logika dulu.</p></div>
+      <p class="contoh-ket">Contoh tampilan hasil</p>
+    </div>
   </div>
 </div>
 
-<div class="bungkus">
-  <div class="angka-baris" role="list" aria-label="Isi Pasti ASN dalam angka">
-    <div role="listitem"><b>110</b><span>soal per paket, sesuai kisi-kisi</span></div>
-    <div role="listitem"><b>100</b><span>menit, waktu berjalan seperti CAT</span></div>
-    <div role="listitem"><b>15</b><span>paket tryout lengkap, plus 1 gratis</span></div>
-    <div role="listitem"><b>5</b><span>pilihan, semuanya dibahas</span></div>
+<section class="blok" aria-labelledby="judul-lengkap">
+  <div class="bungkus">
+    <div class="judul-tengah">
+      <h2 id="judul-lengkap">Persiapan Lengkap untuk SKD CPNS</h2>
+      <p class="redup">Latihan lebih terarah, terukur, dan sesuai kebutuhan seleksi CPNS.</p>
+    </div>
+    <div class="kartu tiga-angka" role="list">
+      <div role="listitem"><svg class="ik"><use href="#i-dok"/></svg><p><b>110 soal</b><span>dalam satu sesi tryout</span></p></div>
+      <div role="listitem"><svg class="ik"><use href="#i-stopwatch"/></svg><p><b>100 menit</b><span>durasi pengerjaan</span></p></div>
+      <div role="listitem"><svg class="ik"><use href="#i-tumpuk"/></svg><p><b>3 subtes</b><span>TWK, TIU, dan TKP</span></p></div>
+    </div>
   </div>
-</div>
+</section>
+
+<section class="blok" id="fitur" aria-labelledby="judul-fitur" style="scroll-margin-top:88px">
+  <div class="bungkus">
+    <div class="judul-tengah"><h2 id="judul-fitur">Fitur Unggulan Pasti ASN</h2></div>
+    <div class="fitur3">
+      <article class="kartu"><svg class="ik"><use href="#i-layar"/></svg><div><h3>Simulasi CAT</h3><p>Waktu dihitung dari server dan tetap berjalan walau aplikasi ditutup. Tandai soal ragu-ragu dan lompat ke nomor mana saja.</p></div></article>
+      <article class="kartu"><svg class="ik"><use href="#i-buku"/></svg><div><h3>Pembahasan mendalam</h3><p>Setiap pilihan dijelaskan, termasuk kenapa pilihan salah terlihat benar dan dasar aturannya untuk TWK.</p></div></article>
+      <article class="kartu"><svg class="ik"><use href="#i-grafik"/></svg><div><h3>Analisis kelemahan</h3><p>Kesalahanmu dikelompokkan: konsep, ketelitian, waktu, atau terkecoh pengecoh, lalu jadi rekomendasi latihan.</p></div></article>
+    </div>
+    <div class="fitur-lain">
+      <div><b>Jalur cepat TIU</b>Cara hitung lengkap dan cara singkat untuk soal numerik.</div>
+      <div><b>Rencana latihan 3 hari</b>Disusun dari subtes terlemah sesuai waktu belajarmu.</div>
+      <div><b>TIU figural bergambar</b>Serial gambar dan matriks digambar tajam di layar HP.</div>
+      <div><b>Riwayat dan perkembangan</b>Bandingkan skor dari tryout ke tryout.</div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="contoh" style="scroll-margin-top:88px">
+  <div class="bungkus dua-kartu">
+    <div>
+      <h2>Coba Contoh Soal</h2>
+      <p class="sub">Rasakan bagaimana kualitas soal di Pasti ASN. Pilih jawaban, lalu buka pembahasannya.</p>
+      <div class="kartu coba" id="coba">
+        <div class="tab-mini" role="tablist" aria-label="Pilih subtes contoh">
+          <button role="tab" id="coba-TWK" aria-selected="true" data-k="TWK">TWK</button>
+          <button role="tab" id="coba-TIU" aria-selected="false" data-k="TIU" tabindex="-1">TIU</button>
+          <button role="tab" id="coba-TKP" aria-selected="false" data-k="TKP" tabindex="-1">TKP</button>
+        </div>
+        <div role="tabpanel" aria-labelledby="coba-TWK" id="coba-panel">
+          <p class="soal-teks" id="coba-soal"></p>
+          <ul class="pilihan" id="coba-pilihan" role="radiogroup" aria-labelledby="coba-soal"></ul>
+          <div class="coba-kaki">
+            <button class="tombol kedua" type="button" id="coba-buka">Lihat Pembahasan <svg class="ik"><use href="#i-panah"/></svg></button>
+            <span class="redup" style="font-size:.85rem" id="coba-asal">Soal dari tryout gratis Pasti ASN</span>
+          </div>
+          <p class="ringkas" id="coba-ringkas"></p>
+        </div>
+      </div>
+    </div>
+    <div id="cek-skor" style="scroll-margin-top:88px">
+      <div class="kepala-ikon"><svg class="ik"><use href="#i-kalkulator"/></svg><div><h2>Kalkulator Nilai Lulus SKD</h2><p class="sub" style="margin-bottom:0">Hitung apakah skor tryout-mu sudah memenuhi ambang batas atau belum.</p></div></div>
+      <form class="kartu kalk" id="kalk" style="margin-top:1rem" onsubmit="return false">
+        <div class="masukan">
+          <label for="k-TWK">TWK<input id="k-TWK" type="number" inputmode="numeric" min="0" max="150" step="5" value="95"><small>maks 150</small></label>
+          <label for="k-TIU">TIU<input id="k-TIU" type="number" inputmode="numeric" min="0" max="175" step="5" value="85"><small>maks 175</small></label>
+          <label for="k-TKP">TKP<input id="k-TKP" type="number" inputmode="numeric" min="45" max="225" step="1" value="175"><small>maks 225</small></label>
+          <div class="per" id="k-per" aria-live="polite"></div>
+        </div>
+        <div class="vonis-kotak" id="k-vonis" aria-live="polite"></div>
+      </form>
+      <p class="kalk-catatan">Ambang batas formasi umum: TWK 65, TIU 80, TKP 166 (KepmenPANRB 674/2026). Harus lolos ketiganya. Jawaban salah atau kosong bernilai 0, tidak ada nilai minus.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="harga" style="scroll-margin-top:88px;padding-bottom:1rem">
+  <div class="bungkus">
+    <div class="judul-tengah">
+      <h2>Pilih Paket Sesuai Kebutuhanmu</h2>
+      <p class="redup">Mulai dari tryout gratis hingga paket lengkap persiapan SKD. Sekali bayar, tanpa tagihan otomatis.</p>
+    </div>
+    <div class="paket4">
+      <article class="kartu">
+        <div class="atas"><svg class="ik"><use href="#i-hadiah"/></svg><span class="lencana hijau">Gratis</span></div>
+        <h3>Tryout Gratis: Pengenalan SKD</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>1 kali tryout, 110 soal, 100 menit</li><li><svg class="ik"><use href="#i-cek"/></svg>30 TWK, 35 TIU, 45 TKP</li><li><svg class="ik"><use href="#i-cek"/></svg>Pembahasan dan diagnosis lengkap</li></ul>
+        <p class="harga-baris">Gratis</p>
+        <a class="tombol kedua" href="/app/">Coba Sekarang</a>
+      </article>
+      <article class="kartu">
+        <div class="atas"><svg class="ik"><use href="#i-dok"/></svg><span class="lencana">Satuan</span></div>
+        <h3>Satu Paket</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>110 soal, 100 menit</li><li><svg class="ik"><use href="#i-cek"/></svg>Sesuai kisi-kisi SKD 2026</li><li><svg class="ik"><use href="#i-cek"/></svg>Pilih bebas Paket 1 sampai 15</li></ul>
+        <p class="harga-baris">Rp19.000<small>per paket</small></p>
+        <a class="tombol kedua" href="/app/">Lihat Paket</a>
+      </article>
+      <article class="kartu">
+        <div class="atas"><svg class="ik"><use href="#i-tumpuk"/></svg><span class="lencana">Hemat Rp63.000</span></div>
+        <h3>Bundel 8 Paket</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>Paket 1–8 atau Paket 8–15</li><li><svg class="ik"><use href="#i-cek"/></svg>Dibanding beli satuan</li><li><svg class="ik"><use href="#i-cek"/></svg>Sudah punya satu bundel? Bundel lainnya Rp79.000</li></ul>
+        <p class="harga-baris">Rp89.000<small>8 paket</small></p>
+        <a class="tombol kedua" href="/app/">Pilih Bundel</a>
+      </article>
+      <article class="kartu unggul">
+        <div class="atas"><svg class="ik"><use href="#i-permata"/></svg><span class="lencana">Paling lengkap</span></div>
+        <h3>Intensif 3 Bulan</h3>
+        <ul><li><svg class="ik"><use href="#i-cek"/></svg>Semua 15 paket, milikmu selamanya</li><li><svg class="ik"><use href="#i-cek"/></svg>1 paket HOTS baru tiap hari, 50 soal dengan pembahasan</li><li><svg class="ik"><use href="#i-cek"/></svg>Paket harian yang terbit tetap milikmu</li><li><svg class="ik"><use href="#i-cek"/></svg>Tidak diperpanjang otomatis</li></ul>
+        <p class="harga-baris">Rp129.000<small>3 bulan</small></p>
+        <a class="tombol utama" href="/app/">Pilih Intensif <svg class="ik"><use href="#i-panah"/></svg></a>
+      </article>
+    </div>
+    <p class="catatan" style="text-align:center">Di web, bayar lewat Midtrans atau iPaymu (QRIS, e-wallet, virtual account) atau transfer bank. Di aplikasi Android dan iOS, pembayaran lewat Google Play atau App Store.</p>
+  </div>
+</section>
 
 <section class="bagian" id="cpns-2026" aria-labelledby="judul-2026">
   <div class="bungkus">
@@ -622,54 +938,6 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
   </div>
 </section>
 
-<section class="bagian" id="fitur">
-  <div class="bungkus">
-    <div class="kepala-bagian">
-      <span class="label">Fitur</span>
-      <h2>Bukan sekadar skor, tapi tahu harus belajar apa</h2>
-      <p class="redup">Setiap bagian dirancang untuk menjawab satu pertanyaan: subtes mana yang menahanmu, dan bagaimana memperbaikinya.</p>
-    </div>
-    <div class="kotak">
-      <article class="utama lebar">
-        <div class="ikon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
-        <h3>Simulasi seperti CAT</h3>
-        <p class="redup">Waktu dihitung dari server, jadi tetap berjalan walau aplikasi ditutup. Tandai soal ragu-ragu, lompat ke nomor mana saja, dan jawaban tersimpan setiap kali kamu memilih.</p>
-        <div class="mini"><span>30 TWK</span><span>35 TIU</span><span>45 TKP</span><span class="panas">100 menit</span></div>
-      </article>
-      <article class="lebar">
-        <div class="ikon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
-        <h3>Pembahasan tiap pilihan</h3>
-        <p class="redup">Bukan hanya kunci. Setiap pilihan salah dijelaskan kenapa terlihat benar dan di mana jebakannya, lengkap dengan dasar aturan untuk TWK.</p>
-      </article>
-      <article>
-        <div class="ikon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Jalur cepat TIU</h3>
-        <p class="redup">Cara hitung lengkap dan cara singkat supaya hemat waktu di soal numerik.</p>
-      </article>
-      <article>
-        <div class="ikon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg></div>
-        <h3>Diagnosis kelemahan</h3>
-        <p class="redup">Kesalahanmu dikelompokkan: konsep, ketelitian, waktu, atau terkecoh pengecoh.</p>
-      </article>
-      <article>
-        <div class="ikon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-        <h3>Rencana latihan 3 hari</h3>
-        <p class="redup">Isi waktu belajarmu per hari, lalu jadwal latihan disusun dari subtes terlemah.</p>
-      </article>
-      <article class="lebar">
-        <div class="ikon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M6.5 14 3 21h7zM14 14h7v7h-7z"/></svg></div>
-        <h3>TIU figural bergambar</h3>
-        <p class="redup">Serial gambar, analogi, dan penalaran matriks digambar tajam di layar HP, bukan foto buram.</p>
-      </article>
-      <article class="lebar">
-        <div class="ikon"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16v-4M11 16V8M16 16v-6"/></svg></div>
-        <h3>Riwayat dan perkembangan</h3>
-        <p class="redup">Bandingkan hasil dari tryout ke tryout dan lihat subtes mana yang sudah aman.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="bagian lembut">
   <div class="bungkus">
     <div class="kepala-bagian">
@@ -681,106 +949,6 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
       <li><h3>Kerjakan paket gratis</h3><p class="redup">Tryout pengenalan 110 soal dalam 100 menit untuk merasakan tingkat soal dan cara penilaiannya.</p></li>
       <li><h3>Kejar subtes terlemah</h3><p class="redup">Baca pembahasan, ikuti rencana latihan, lalu lanjut ke paket lengkap 110 soal.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class="bagian" id="contoh">
-  <div class="bungkus dua">
-    <div>
-      <div class="kepala-bagian" style="margin-bottom:0">
-        <span class="label">Contoh pembahasan</span>
-        <h2>Lihat sendiri seperti apa pembahasannya</h2>
-        <p class="redup">Tiga contoh dari paket gratis. Pilih subtes untuk melihat cara kami menjelaskan jawaban.</p>
-      </div>
-      <ul class="poin">
-        <li><span><b>TWK</b> menyebut dasar aturan dan kenapa pilihan lain keliru.</span></li>
-        <li><span><b>TIU</b> memberi jalur lengkap, jalur cepat, dan jebakan utama.</span></li>
-        <li><span><b>TKP</b> menunjukkan skor 1 sampai 5 tiap pilihan beserta polanya.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="tab-daftar" role="tablist" aria-label="Pilih subtes contoh">
-        <button role="tab" id="tab-twk" aria-controls="panel-twk" aria-selected="false" tabindex="-1">TWK</button>
-        <button role="tab" id="tab-tiu" aria-controls="panel-tiu" aria-selected="true">TIU</button>
-        <button role="tab" id="tab-tkp" aria-controls="panel-tkp" aria-selected="false" tabindex="-1">TKP</button>
-      </div>
-
-      <figure class="contoh" role="tabpanel" id="panel-twk" aria-labelledby="tab-twk">
-        <p class="redup" style="font-size:.88rem;font-weight:600">TWK, sejarah kebangsaan</p>
-        <p class="soal">Panitia acara Sumpah Pemuda di kantor mengusulkan bahasa daerah dilarang, karena menurutnya Sumpah Pemuda menegaskan bangsa Indonesia hanya mengaku satu bahasa. Pernyataan mana yang paling tepat?</p>
-        <ul class="opsi">
-          <li class="benar"><span class="huruf">A</span><span>Ikrar ketiga berbunyi menjunjung bahasa persatuan, jadi bahasa Indonesia mempersatukan tanpa melarang bahasa daerah.<small>Sesuai bunyi ikrar Kongres Pemuda II, 28 Oktober 1928.</small></span></li>
-          <li class="pilih"><span class="huruf">B</span><span>Usul itu tepat karena ikrar ketiga menyatakan bangsa Indonesia berbahasa satu.<small>Jawabanmu. Salah kutip yang sangat umum: ikrar ketiga memakai "menjunjung", bukan "mengaku".</small></span></li>
-          <li><span class="huruf">C</span><span>Sumpah Pemuda lahir pada Kongres Pemuda I tahun 1926.</span></li>
-        </ul>
-        <p class="diagnosis"><b>Jebakan: konsep keliru.</b> Ikrar pertama dan kedua memakai kata "mengaku", ikrar ketiga "menjunjung".</p>
-      </figure>
-
-      <figure class="contoh" role="tabpanel" id="panel-tiu" aria-labelledby="tab-tiu">
-        <p class="redup" style="font-size:.88rem;font-weight:600">TIU, soal cerita numerik</p>
-        <p class="soal">Diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Ongkir Rp25.000 gratis jika total setelah diskon minimal Rp400.000. Harga barang Rp500.000. Berapa yang dibayar?</p>
-        <ul class="opsi">
-          <li><span class="huruf">A</span><span>Rp350.000</span></li>
-          <li class="pilih"><span class="huruf">B</span><span>Rp360.000<small>Jawabanmu. Syarat gratis ongkir dicek dengan harga awal, padahal yang dipakai harga setelah diskon.</small></span></li>
-          <li class="benar"><span class="huruf">D</span><span>Rp385.000<small>Jalur cepat: 500.000 × 0,8 × 0,9 = 360.000. Kurang dari 400.000, jadi ongkir tetap dibayar.</small></span></li>
-        </ul>
-        <p class="diagnosis"><b>Jebakan: informasi pengganggu.</b> Baca ulang syarat di soal cerita sebelum menghitung langkah terakhir.</p>
-      </figure>
-
-      <figure class="contoh" role="tabpanel" id="panel-tkp" aria-labelledby="tab-tkp">
-        <p class="redup" style="font-size:.88rem;font-weight:600">TKP, pelayanan publik</p>
-        <p class="soal">Warga lansia datang sepuluh menit setelah loket tutup. Ia butuh legalisasi dokumen untuk pencairan pensiun besok pagi. Apa yang kamu lakukan?</p>
-        <ul class="opsi">
-          <li class="benar"><span class="huruf">E</span><span>Cek apakah ada layanan prioritas lansia dan minta izin atasan. Jika tidak ada, jadwalkan antrean pertama besok.<span class="skor">Skor 5</span><small>Mencari jalan yang sah dulu, lalu menyiapkan cadangan.</small></span></li>
-          <li><span class="huruf">B</span><span>Jadwalkan antrean pertama besok dan beri nomor kontak.<span class="skor">Skor 4</span></span></li>
-          <li class="pilih"><span class="huruf">C</span><span>Proses dokumennya di luar sistem tanpa sepengetahuan atasan.<span class="skor">Skor 1</span><small>Jawabanmu. Niatnya baik, tapi melanggar prosedur dan tidak akuntabel.</small></span></li>
-        </ul>
-        <p class="diagnosis"><b>Pola skor 5:</b> aturan tetap dipegang, solusi tetap dicari.</p>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="bagian lembut" id="cek-skor">
-  <div class="bungkus">
-    <div class="kepala-bagian">
-      <span class="label">Cek passing grade</span>
-      <h2>Sudah lolos ambang batas atau belum?</h2>
-      <p class="redup">Masukkan skor tryout terakhirmu. Ingat, kamu harus lolos di ketiga subtes, bukan hanya mengejar total yang tinggi.</p>
-    </div>
-    <div class="dua dua-rata">
-      <form class="lembar" id="cek-pg" aria-labelledby="judul-cek" onsubmit="return false">
-        <div class="lembar-kepala">
-          <h3 id="judul-cek">Skor tryout-mu</h3>
-          <span class="redup" style="font-size:.88rem">Geser atau ketik angkanya</span>
-        </div>
-        <div class="lembar-isi" id="daftar-subtes"></div>
-        <div class="hasil" aria-live="polite">
-          <div class="total"><span id="total">0</span> <small>/ 550</small></div>
-          <div class="vonis" id="vonis">Belum lolos</div>
-        </div>
-        <p class="saran redup" id="saran"></p>
-      </form>
-      <div style="display:grid;gap:1.75rem">
-        <div class="tabel-wadah">
-          <table>
-            <thead><tr><th scope="col">Subtes</th><th scope="col">Soal</th><th scope="col">Nilai per soal</th><th scope="col">Maks</th><th scope="col">Ambang</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">TWK<span>Wawasan Kebangsaan</span></th><td data-l="Soal">30</td><td data-l="Nilai per soal">Benar 5, salah 0</td><td data-l="Maks">150</td><td data-l="Ambang" class="ambang">65</td></tr>
-              <tr><th scope="row">TIU<span>Intelegensia Umum</span></th><td data-l="Soal">35</td><td data-l="Nilai per soal">Benar 5, salah 0</td><td data-l="Maks">175</td><td data-l="Ambang" class="ambang">80</td></tr>
-              <tr><th scope="row">TKP<span>Karakteristik Pribadi</span></th><td data-l="Soal">45</td><td data-l="Nilai per soal">1 sampai 5</td><td data-l="Maks">225</td><td data-l="Ambang" class="ambang">166</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td data-l="Soal">110</td><td data-l="Waktu">100 menit</td><td data-l="Maks">550</td><td data-l="Syarat">Lolos ketiganya</td></tr></tfoot>
-          </table>
-        </div>
-        <div class="aturan">
-          <div><h3>Tidak ada nilai minus</h3><p class="redup">Jawaban salah atau kosong bernilai 0, jadi isi semua soal sebelum waktu habis.</p></div>
-          <div><h3>Satu subtes gagal, SKD gagal</h3><p class="redup">Total tinggi tidak menolong kalau satu subtes masih di bawah ambang batas.</p></div>
-          <div><h3>Paket pendek tetap adil</h3><p class="redup">Paket dengan soal lebih sedikit memakai ambang yang disesuaikan secara proporsional.</p></div>
-        </div>
-      </div>
-    </div>
-    <p class="catatan">Jumlah soal, durasi, dan ambang batas mengacu pada KepmenPANRB Nomor 674 Tahun 2026 untuk formasi umum. Selalu cek ulang ketentuan terbaru di situs resmi BKN.</p>
   </div>
 </section>
 
@@ -808,44 +976,6 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
         <p class="redup">Pilih sendiri mau membuka pembahasan soal atau diagnosis kesalahan lebih dulu.</p>
       </li>
     </ol>
-  </div>
-</section>
-
-<section class="bagian lembut" id="harga">
-  <div class="bungkus">
-    <div class="kepala-bagian">
-      <span class="label">Harga</span>
-      <h2>Mulai gratis, pilih paket saat siap</h2>
-      <p class="redup">Sekali bayar, tanpa tagihan otomatis. Paket yang sudah kamu dapat bisa dikerjakan dan dibaca pembahasannya kapan saja.</p>
-    </div>
-    <div class="harga">
-      <article>
-        <h3>Tryout pengenalan</h3>
-        <p class="nominal">Gratis</p>
-        <ul><li>110 soal, 100 menit</li><li>30 TWK, 35 TIU, 45 TKP</li><li>Pembahasan dan diagnosis lengkap</li></ul>
-        <a class="tombol kedua" href="/app/">Coba sekarang</a>
-      </article>
-      <article>
-        <h3>Satu paket</h3>
-        <p class="nominal">Rp19.000 <small>/ paket</small></p>
-        <ul><li>110 soal, 100 menit</li><li>Sesuai kisi-kisi SKD 2026</li><li>Pilih bebas dari Paket 1 sampai 15</li></ul>
-        <a class="tombol kedua" href="/app/">Lihat paket</a>
-      </article>
-      <article>
-        <h3>Bundel 8 paket</h3>
-        <p class="nominal">Rp89.000 <small>/ 8 paket</small></p>
-        <ul><li>Paket 1–8 atau Paket 8–15</li><li>Hemat Rp63.000 dibanding beli satuan</li><li>Sudah punya satu bundel? Bundel lainnya cukup Rp79.000</li></ul>
-        <a class="tombol kedua" href="/app/">Pilih bundel</a>
-      </article>
-      <article class="unggul">
-        <span class="pita">Paling lengkap</span>
-        <h3>Intensif 3 bulan</h3>
-        <p class="nominal">Rp129.000 <small>/ 3 bulan</small></p>
-        <ul><li>Semua 15 paket, milikmu selamanya</li><li>1 paket HOTS baru setiap hari, 50 soal sulit dengan pembahasan</li><li>Paket harian yang sudah terbit tetap milikmu setelah masa habis</li><li>Tidak diperpanjang otomatis</li></ul>
-        <a class="tombol utama" href="/app/">Pilih Intensif</a>
-      </article>
-    </div>
-    <p class="catatan">Di web, bayar lewat Midtrans atau iPaymu (QRIS, e-wallet, virtual account) atau transfer bank. Di aplikasi Android dan iOS, pembayaran lewat Google Play atau App Store.</p>
   </div>
 </section>
 
@@ -894,20 +1024,6 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
 
 <script>
 (function(){
-  // Tab contoh pembahasan. Tanpa JavaScript, ketiga contoh tetap tampil berurutan.
-  var tab=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function pilih(t,fokus){
-    tab.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
-    if(fokus)t.focus();
-  }
-  tab.forEach(function(t,i){
-    t.addEventListener('click',function(){pilih(t);});
-    t.addEventListener('keydown',function(e){
-      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tab.length-1:null;
-      if(j===null)return;e.preventDefault();pilih(tab[(j+tab.length)%tab.length],true);
-    });
-  });
-  pilih(document.getElementById('tab-tiu'));
   // Tombol tema: bawaan terang, pilihan disimpan dan dipakai juga oleh aplikasi di /app.
   var tt=document.getElementById('tombol-tema'),akar=document.documentElement,meta=document.querySelector('meta[name=theme-color]');
   function tampil(){var g=akar.getAttribute('data-tema')==='gelap';tt.setAttribute('aria-pressed',g);tt.setAttribute('aria-label',g?'Pakai tema terang':'Pakai tema gelap');meta.content=g?'#0f1a29':'#f5f4ef';}
@@ -917,44 +1033,82 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
 </script>
 <script>
 (function(){
-  // Ambang batas dan skor maksimal sama dengan packages/inti/src/skor.js (AMBANG_RESMI).
-  var SUBTES=[
-    {k:"TWK",maks:150,ambang:65,min:0,langkah:5,awal:85},
-    {k:"TIU",maks:175,ambang:80,min:0,langkah:5,awal:75},
-    {k:"TKP",maks:225,ambang:166,min:45,langkah:1,awal:172}
-  ];
-  var wadah=document.getElementById("daftar-subtes");
-  SUBTES.forEach(function(s){
-    var d=document.createElement("div");d.className="subtes";
-    d.innerHTML='<div class="subtes-atas"><label for="angka-'+s.k+'">'+s.k+' <span class="ket">maks '+s.maks+', ambang '+s.ambang+'</span></label>'+
-      '<input class="angka" id="angka-'+s.k+'" type="number" inputmode="numeric" min="'+s.min+'" max="'+s.maks+'" step="'+s.langkah+'" value="'+s.awal+'"></div>'+
-      '<input type="range" id="geser-'+s.k+'" aria-label="Geser skor '+s.k+'" min="'+s.min+'" max="'+s.maks+'" step="'+s.langkah+'" value="'+s.awal+'">'+
-      '<div class="batang" aria-hidden="true"><div class="isi-batang"></div><div class="tanda" style="left:'+(s.ambang/s.maks*100)+'%"></div></div>'+
-      '<div class="status"><span class="redup">0</span><span class="st"></span><span class="redup">'+s.maks+'</span></div>';
-    wadah.appendChild(d);
-    s.angka=d.querySelector(".angka");s.geser=d.querySelector('input[type=range]');s.isi=d.querySelector(".isi-batang");s.st=d.querySelector(".st");
-    s.geser.addEventListener("input",function(){s.angka.value=s.geser.value;hitung();});
-    s.angka.addEventListener("input",function(){var v=Number(s.angka.value);if(!isNaN(v)){s.geser.value=Math.min(s.maks,Math.max(s.min,v));}hitung();});
-    s.angka.addEventListener("change",function(){var v=Math.round(Number(s.angka.value)||0);v=Math.min(s.maks,Math.max(s.min,v));s.angka.value=v;s.geser.value=v;hitung();});
-  });
-  function hitung(){
-    var total=0,kurang=[];
-    SUBTES.forEach(function(s){
-      var v=Math.min(s.maks,Math.max(0,Number(s.angka.value)||0));total+=v;
-      var lolos=v>=s.ambang;
-      s.isi.style.width=(v/s.maks*100)+"%";s.isi.classList.toggle("lolos",lolos);
-      s.st.className="st "+(lolos?"ya":"kurang");s.st.textContent=lolos?"Lolos":"Kurang "+(s.ambang-v);
-      if(!lolos)kurang.push(s.k);
+  // Coba contoh soal: tiga soal dari paket gratis (supabase/seed.sql), dengan pembahasan tiap pilihan.
+  var SOAL={"TWK": {"teks": "Anda menyiapkan surat undangan dinas untuk rapat evaluasi program. Atasan meminta kalimat isi surat ditulis sesuai kaidah bahasa Indonesia baku dan EYD, karena surat akan ditembuskan ke instansi lain.\nKalimat manakah yang paling tepat?", "kunci": "D", "opsi": [{"h": "A", "t": "Sehubungan dengan evaluasi program, maka kami mengundang Bapak/Ibu untuk menghadiri rapat pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "\"Sehubungan dengan ..., maka ...\" membuat kalimat tidak efektif karena konjungsi ganda.", "s": null}, {"h": "B", "t": "Berhubung karena adanya evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "\"Berhubung karena\" adalah pleonasme. Cukup salah satunya.", "s": null}, {"h": "C", "t": "Sehubungan dengan evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat yang mana akan dilaksanakan pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "\"Yang mana\" sebagai penghubung adalah pengaruh bahasa asing dan tidak baku.", "s": null}, {"h": "D", "t": "Sehubungan dengan evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat pada hari Senin, 9 Maret 2026, di ruang rapat lantai 2.", "a": "Kalimat paling ringkas dan tetap lengkap, tanpa konjungsi ganda, pleonasme, atau penghubung tidak baku.", "s": null}, {"h": "E", "t": "Sehubungan dengan evaluasi program, kami mengundang Bapak/Ibu untuk menghadiri rapat pada Hari Senin, 9 Maret 2026, di Ruang Rapat Lantai 2.", "a": "Huruf kapital pada \"Hari\", \"Ruang Rapat\", dan \"Lantai\" tidak tepat karena bukan nama diri.", "s": null}], "ringkas": "Pada soal kalimat baku, cari perbedaan kecil antar pilihan: konjungsi ganda, pleonasme, \"yang mana\", dan huruf kapital. Pilihan paling ringkas yang tetap lengkap biasanya benar."}, "TIU": {"teks": "Diketahui P = 35% dari 180, Q = 180% dari 35, dan R = 64% dari 98. Hubungan yang tepat antara P, Q, dan R adalah ....", "kunci": "E", "opsi": [{"h": "A", "t": "P > Q > R", "a": "Mengira 180% dari 35 lebih kecil daripada 35% dari 180 tanpa menghitung.", "s": null}, {"h": "B", "t": "P = Q < R", "a": "Menaksir 98 sebagai 100 sehingga R ≈ 64, padahal nilai sebenarnya 62,72.", "s": null}, {"h": "C", "t": "P < Q = R", "a": "Hanya membandingkan Q dan R secara kasar tanpa menyadari P = Q.", "s": null}, {"h": "D", "t": "Hubungan tidak dapat ditentukan", "a": "Mengira persentase dengan basis berbeda tidak bisa dibandingkan, padahal ketiganya bilangan pasti.", "s": null}, {"h": "E", "t": "P = Q > R", "a": "P = Q = 63, sedangkan R = 62,72.", "s": null}], "ringkas": "Jalur cepat: a% dari b selalu sama dengan b% dari a, jadi P = Q tanpa hitung. Untuk R: 64% dari 98 pasti sedikit kurang dari 64% dari 100 = 64. Bandingkan dengan 63: 64 − 0,64×2 = 62,72 < 63."}, "TKP": {"teks": "Anda menjadi anggota tim penilai seleksi promosi jabatan. Sehari sebelum pengumuman, sahabat Anda yang menjadi peserta meminta bocoran nilainya agar ia bisa \"menyiapkan mental\". Ia berjanji tidak akan memberi tahu siapa pun. Apa yang Anda lakukan?", "kunci": null, "opsi": [{"h": "A", "t": "Menolak dengan tegas sambil menjelaskan kewajiban menjaga kerahasiaan.", "a": "Tegas dan benar, tetapi kurang menjaga hubungan dan tidak memberi arahan.", "s": 4}, {"h": "B", "t": "Memberi tahu nilainya karena ia sahabat dan pengumuman tinggal sehari lagi.", "a": "Melanggar kerahasiaan dan keadilan seleksi.", "s": 1}, {"h": "C", "t": "Mengatakan bahwa Anda tidak tahu nilainya.", "a": "Menjaga rahasia, tetapi dengan berbohong.", "s": 3}, {"h": "D", "t": "Memberi gambaran umum tanpa menyebut angka.", "a": "Tetap membocorkan informasi.", "s": 2}, {"h": "E", "t": "Menolak dengan santun sambil menjelaskan kewajiban kerahasiaan, memberi dukungan moral, dan menyarankannya menunggu pengumuman resmi serta memakai mekanisme sanggah bila ada keberatan.", "a": "Menjaga kerahasiaan, jujur, peduli pada sahabat, dan menunjukkan jalur resmi.", "s": 5}], "ringkas": "Pola skor 5: Memegang aturan tanpa kompromi, tetapi disampaikan dengan empati dan disertai jalan keluar yang sah."}};
+  var kotak=document.getElementById('coba'),elSoal=document.getElementById('coba-soal'),
+      elPil=document.getElementById('coba-pilihan'),elRing=document.getElementById('coba-ringkas'),
+      tombolBuka=document.getElementById('coba-buka'),panel=document.getElementById('coba-panel');
+  var tab=[].slice.call(kotak.querySelectorAll('[role=tab]')),kini='TWK',pilihan=null;
+  function gambar(){
+    var s=SOAL[kini];pilihan=null;kotak.classList.remove('dibuka');
+    elSoal.textContent=s.teks;elPil.textContent='';
+    s.opsi.forEach(function(o){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.h=o.h;
+      var benar=s.kunci?o.h===s.kunci:o.s===5;if(benar)b.classList.add('benar');
+      var bl=document.createElement('span');bl.className='bulat';
+      var h=document.createElement('span');h.className='hrf';h.textContent=o.h+'.';
+      var t=document.createElement('span');t.textContent=o.t;
+      if(o.s){var n=document.createElement('span');n.className='nilai';n.textContent='Skor '+o.s;t.appendChild(n);}
+      b.appendChild(bl);b.appendChild(h);b.appendChild(t);
+      if(o.a){var a=document.createElement('span');a.className='alasan';a.textContent=o.a;b.appendChild(a);}
+      b.addEventListener('click',function(){
+        pilihan=o.h;[].forEach.call(elPil.querySelectorAll('button'),function(x){x.setAttribute('aria-checked',x===b);x.classList.remove('salah');});
+        if(kotak.classList.contains('dibuka'))tandai();
+      });
+      li.appendChild(b);elPil.appendChild(li);
     });
-    document.getElementById("total").textContent=total;
-    var vonis=document.getElementById("vonis"),saran=document.getElementById("saran");
-    vonis.textContent=kurang.length?"Belum lolos":"Lolos ambang batas";vonis.classList.toggle("lolos",!kurang.length);
-    saran.textContent=kurang.length
-      ? "Fokus latihan di "+kurang.join(" dan ")+". Satu subtes di bawah ambang batas sudah membuat SKD tidak lolos."
-      : "Ketiga subtes sudah di atas ambang batas. Peringkat ditentukan oleh total skor, jadi terus naikkan subtes terlemahmu.";
+    elRing.textContent=s.ringkas;
+    tombolBuka.firstChild.textContent='Lihat Pembahasan ';
+    panel.setAttribute('aria-labelledby','coba-'+kini);
   }
+  function tandai(){
+    var s=SOAL[kini];
+    [].forEach.call(elPil.querySelectorAll('button'),function(x){x.classList.toggle('salah',x.dataset.h===pilihan&&!x.classList.contains('benar')&&!!s.kunci);});
+  }
+  tombolBuka.addEventListener('click',function(){
+    var buka=!kotak.classList.contains('dibuka');kotak.classList.toggle('dibuka',buka);
+    tombolBuka.firstChild.textContent=buka?'Tutup Pembahasan ':'Lihat Pembahasan ';
+    if(buka)tandai();
+  });
+  function pilihTab(t,fokus){
+    tab.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});
+    kini=t.dataset.k;gambar();if(fokus)t.focus();
+  }
+  tab.forEach(function(t,i){
+    t.addEventListener('click',function(){pilihTab(t);});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(j===null)return;
+      e.preventDefault();pilihTab(tab[(j+tab.length)%tab.length],true);
+    });
+  });
+  gambar();
+
+  // Kalkulator nilai lulus. Ambang dan skor maksimal sama dengan packages/inti (AMBANG_RESMI).
+  var SUB=[{k:'TWK',maks:150,ambang:65,min:0},{k:'TIU',maks:175,ambang:80,min:0},{k:'TKP',maks:225,ambang:166,min:45}];
+  var per=document.getElementById('k-per'),vonis=document.getElementById('k-vonis');
+  function hitung(){
+    var total=0,kurang=[],baris=[];
+    SUB.forEach(function(s){
+      var v=Math.round(Number(document.getElementById('k-'+s.k).value)||0);v=Math.min(s.maks,Math.max(0,v));total+=v;
+      var ok=v>=s.ambang;if(!ok)kurang.push(s.k+' kurang '+(s.ambang-v));
+      baris.push('<div><span>'+s.k+' (ambang '+s.ambang+')</span><span class="'+(ok?'ya':'kurang')+'">'+(ok?'Lolos':'Kurang '+(s.ambang-v))+'</span></div>');
+    });
+    per.innerHTML=baris.join('');
+    var lolos=!kurang.length;vonis.classList.toggle('lolos',lolos);
+    vonis.innerHTML='<svg class="ik"><use href="#'+(lolos?'i-cek-bulat':'i-silang-bulat')+'"/></svg><b>'+(lolos?'Lulus':'Belum Lulus')+'</b><span>Ambang Batas</span><span class="total-kalk">Total '+total+' / 550</span>';
+  }
+  SUB.forEach(function(s){
+    var i=document.getElementById('k-'+s.k);
+    i.addEventListener('input',hitung);
+    i.addEventListener('change',function(){var v=Math.round(Number(i.value)||0);i.value=Math.min(s.maks,Math.max(s.min,v));hitung();});
+  });
   hitung();
-  document.getElementById("tahun").textContent=new Date().getFullYear();
+
+  // Hitung mundur kecil di pembuka.
+  var skd=new Date('2027-02-02T00:00:00+07:00'),chip=document.getElementById('chip-skd'),h=Math.ceil((skd-new Date())/864e5);
+  if(chip)chip.textContent=h>1?'SKD 2 Feb 2027, '+h+' hari lagi':h===1?'SKD mulai besok':'Jadwal SKD 2–21 Feb 2027';
+  document.getElementById('tahun').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
@@ -980,7 +1134,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100
 <script>
 (function(){
   // Bilah aksi di bawah layar HP: tampil setelah tombol di pembuka terlewati, sembunyi lagi di ajakan akhir.
-  var bar=document.getElementById('bar-bawah'),awal=document.querySelector('.pembuka .aksi'),akhir=document.querySelector('.ajakan');
+  var bar=document.getElementById('bar-bawah'),awal=document.querySelector('.pembuka-baru .aksi'),akhir=document.querySelector('.ajakan');
   if(!bar||!awal||!('IntersectionObserver' in window))return;
   var lewat=false,diAkhir=false;
   function atur(){var on=lewat&&!diAkhir;bar.classList.toggle('tampil',on);if(on)bar.removeAttribute('inert');else bar.setAttribute('inert','');}
