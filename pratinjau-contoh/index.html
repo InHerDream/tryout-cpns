@@ -486,10 +486,10 @@ html[data-tema=gelap] .emas-teks{color:var(--emas)}
 .kartu{background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1)}
 
 /* pembuka */
-.pembuka-baru{margin-top:1.25rem;border-radius:32px;background:linear-gradient(120deg,var(--putih) 0%,var(--putih) 45%,#e9f0f8 100%);box-shadow:var(--cincin),var(--bayang-2);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
+.pembuka-baru{margin-top:1.25rem;border-radius:32px;background:linear-gradient(120deg,var(--putih) 0%,var(--putih) 45%,#e9f0f8 100%);box-shadow:var(--cincin),var(--bayang-2);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}
 html[data-tema=gelap] .pembuka-baru{background:linear-gradient(120deg,#132238,#132238 45%,#16304d)}
 .pembuka-baru .isi{padding:clamp(1.75rem,4.5vw,3.5rem);display:grid;gap:1.25rem;align-content:center}
-.pembuka-baru h1{font-size:clamp(2.2rem,4.8vw,3.4rem);line-height:1.08;color:var(--tinta)}
+.pembuka-baru h1{font-size:clamp(2.1rem,4.4vw,3.15rem);line-height:1.08;color:var(--tinta)}
 .pembuka-baru .isi>p{font-size:1.08rem;color:var(--redup);max-width:34em}
 .pembuka-baru .aksi{display:flex;flex-wrap:wrap;gap:.75rem}
 .pembuka-baru .aksi .tombol{min-height:52px;padding:.75rem 1.5rem}
@@ -498,10 +498,9 @@ html[data-tema=gelap] .pembuka-baru{background:linear-gradient(120deg,#132238,#1
 .trio .ik{width:30px;height:30px;color:var(--emas-tua)}
 .trio b{color:var(--tinta);font-weight:700;font-size:.95rem}
 .visual{position:relative;min-height:520px;background:radial-gradient(60% 55% at 62% 45%,rgba(224,169,78,.22),transparent 70%),radial-gradient(70% 70% at 80% 90%,rgba(63,108,136,.22),transparent 70%)}
-.visual .lambang-latar{position:absolute;right:-60px;top:-40px;width:340px;opacity:.07;pointer-events:none}
-.visual .hp{position:absolute;right:9%;top:50%;width:min(250px,48%);transform:translateY(-50%) rotate(4deg);border-radius:34px;padding:8px;background:#0f1f33;box-shadow:var(--bayang-3);animation:apung 7s ease-in-out infinite}
+.visual .hp{position:absolute;right:9%;top:7%;width:min(240px,44%);rotate:4deg;border-radius:34px;padding:8px;background:#0f1f33;box-shadow:var(--bayang-3);animation:apung 7s ease-in-out infinite}
 .visual .hp img{border-radius:27px}
-.kartu-skor{position:absolute;left:6%;top:12%;width:min(270px,62%);padding:1.1rem 1.2rem;z-index:2;animation:apung 6s ease-in-out infinite;animation-delay:-2s}
+.kartu-skor{position:absolute;left:5%;top:15%;width:min(270px,62%);padding:1.1rem 1.2rem;z-index:2;animation:apung 6s ease-in-out infinite;animation-delay:-2s}
 .kartu-skor .kecil{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem}
 .kartu-skor .kecil .ik{width:22px;height:22px;color:var(--emas-tua)}
 .skor-besar{font:800 2.3rem/1.1 var(--judul);margin:.35rem 0 .6rem;color:var(--tinta)}
@@ -613,7 +612,7 @@ section.bagian.lembut{background:var(--lembut)}
 
 @media (max-width:980px){
   .pembuka-baru{grid-template-columns:1fr}
-  .visual{min-height:460px}
+  .visual{min-height:520px}
   .dua-kartu{grid-template-columns:1fr}
   .paket4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fitur-lain{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -631,7 +630,7 @@ section.bagian.lembut{background:var(--lembut)}
   .trio li .ik{grid-row:span 2}
   .pembuka-baru .aksi .tombol{flex:1 1 100%}
   .visual{min-height:430px}
-  .visual .hp{right:4%;width:46%}
+  .visual .hp{right:5%;width:48%;top:9%}
   .kartu-skor{left:4%;width:64%;top:6%;padding:.9rem 1rem}
   .skor-besar{font-size:1.9rem}
   .kartu-fokus{left:4%;bottom:6%;width:70%}
@@ -703,7 +702,6 @@ section.bagian.lembut{background:var(--lembut)}
       </ul>
     </div>
     <div class="visual" aria-hidden="true">
-      <img class="lambang-latar" src="aset/lambang.png" alt="" width="192" height="192">
       <div class="hp"><img src="aset/layar-hasil.jpg" width="720" height="1480" alt=""></div>
       <p class="chip-skd"><svg class="ik"><use href="#i-kalender"/></svg><span id="chip-skd">SKD mulai 2 Feb 2027</span></p>
       <div class="kartu kartu-skor">
