@@ -437,3 +437,9 @@ content_path = "./supabase/templates/kode-masuk.html"
 
 [functions.iap-verifikasi]
 verify_jwt = true
+
+[functions.doku-buat]
+verify_jwt = true
+
+[functions.doku-notifikasi]
+verify_jwt = false

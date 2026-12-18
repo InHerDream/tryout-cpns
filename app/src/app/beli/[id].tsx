@@ -17,7 +17,7 @@ export default function BeliPaket() {
   const router = useRouter();
   const { w } = useTema();
   const { sesi } = useSesi();
-  const [sibuk, setSibuk] = useState<'' | 'midtrans' | 'transfer' | 'unggah'>('');
+  const [sibuk, setSibuk] = useState<'' | 'doku' | 'transfer' | 'unggah'>('');
   const [galat, setGalat] = useState('');
   const [info, setInfo] = useState('');
   const muat = useMuat(async () => {
@@ -42,9 +42,9 @@ export default function BeliPaket() {
   const transferAktif = beli.find((b) => b.metode === 'transfer' && ['menunggu', 'menunggu_konfirmasi', 'ditolak'].includes(b.status));
 
   async function bayarOnline() {
-    setSibuk('midtrans'); setGalat(''); setInfo('');
+    setSibuk('doku'); setGalat(''); setInfo('');
     try {
-      const r = await api.bayarMidtrans(id);
+      const r = await api.bayarDoku(id);
       if (Platform.OS === 'web') window.location.assign(r.redirect_url);
       else { await WebBrowser.openBrowserAsync(r.redirect_url); muat.ulangi(); }
     } catch (e) { setGalat(pesanGalat(e)); } finally { setSibuk(''); }
@@ -100,8 +100,8 @@ export default function BeliPaket() {
         <>
           {paket.dijual && <Kartu>
             <Judul tingkat={2}>Bayar online</Judul>
-            <Teks redup>QRIS, e-wallet, virtual account bank, atau kartu lewat Midtrans. Paket terbuka otomatis setelah pembayaran berhasil.</Teks>
-            <Tombol label="Bayar online" onPress={bayarOnline} memuat={sibuk === 'midtrans'} nonaktif={!!sibuk} />
+            <Teks redup>Pilih metode pembayaran yang tersedia di DOKU Checkout. Paket terbuka otomatis setelah pembayaran berhasil.</Teks>
+            <Tombol label="Bayar online" onPress={bayarOnline} memuat={sibuk === 'doku'} nonaktif={!!sibuk} />
           </Kartu>}
 
           <Kartu>

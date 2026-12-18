@@ -41,7 +41,7 @@ export interface Percobaan {
   waktu: Record<string, number>; hasil: Hasil | null;
 }
 export interface Pembelian {
-  id: string; user_id: string; paket_id: string; jumlah: number; metode: 'midtrans' | 'transfer' | 'appstore' | 'playstore';
+  id: string; user_id: string; paket_id: string; jumlah: number; metode: 'doku' | 'midtrans' | 'transfer' | 'appstore' | 'playstore';
   status: 'menunggu' | 'menunggu_konfirmasi' | 'lunas' | 'ditolak' | 'kedaluwarsa' | 'gagal';
   order_id: string; bukti_path: string | null; catatan_admin: string | null; dibuat: string; diubah: string;
 }
@@ -53,7 +53,7 @@ export interface IsiPercobaan {
 export interface Rekening { bank: string; nomor: string; atas_nama: string }
 
 export const NAMA_METODE: Record<Pembelian['metode'], string> = {
-  midtrans: 'Bayar online', transfer: 'Transfer manual', appstore: 'App Store', playstore: 'Google Play',
+  doku: 'DOKU', midtrans: 'Bayar online', transfer: 'Transfer manual', appstore: 'App Store', playstore: 'Google Play',
 };
 
 // Memanggil Edge Function dan mengubah respons galat menjadi pesan dari server.
@@ -139,6 +139,8 @@ export const api = {
   buatPembelian: (paket: string, metode: 'transfer' | 'midtrans') =>
     rpc<Pembelian>('buat_pembelian', { p_paket: paket, p_metode: metode }),
   kirimBukti: (id: string, path: string) => rpc<Pembelian>('kirim_bukti_transfer', { p_pembelian: id, p_path: path }),
+  bayarDoku: (paket: string) => fungsi<{ order_id: string; redirect_url: string }>(
+    'doku-buat', { paket_id: paket }, 'DOKU belum tersedia. Gunakan transfer manual.'),
   bayarMidtrans: (paket: string) => fungsi<{ order_id: string; token: string; redirect_url: string }>(
     'midtrans-buat', { paket_id: paket }, 'Pembayaran online sedang tidak tersedia. Gunakan transfer manual.'),
   verifikasiToko: (body: { platform: 'ios' | 'android'; paket_id: string; produk?: string; transaksi?: string; token?: string }) =>
