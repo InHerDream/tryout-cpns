@@ -3,7 +3,8 @@ import { View, useWindowDimensions } from 'react-native';
 import { SUBTES, type Subtes } from '@siapasn/inti';
 import { DaftarRiwayat } from '@/komponen/DaftarRiwayat';
 import { GrafikSubtes } from '@/komponen/GrafikSkor';
-import { Judul, Kartu, Layar, Memuat, Pesan, Teks, Tombol } from '@/komponen/ui';
+import { Ikon, type NamaIkon } from '@/komponen/Ikon';
+import { Judul, Kartu, Layar, Memuat, Pesan, Teks, Tombol, UbinIkon } from '@/komponen/ui';
 import { api } from '@/lib/api';
 import { JARAK, useTema } from '@/lib/tema';
 import { useMuat } from '@/lib/useMuat';
@@ -44,15 +45,18 @@ export default function Progres() {
       {hasil.length > 0 && (
         <>
           <View style={{ flexDirection: 'row', gap: JARAK.m, flexWrap: 'wrap' }}>
-            <Statistik angka={String(hasil.length)} label="tryout selesai" />
-            <Statistik angka={`${terbaik}%`} label="skor total terbaik" />
-            <Statistik angka={String(lolos)} label="lolos ketiga subtes" />
+            <Statistik ikon="centang" angka={String(hasil.length)} label="tryout selesai" />
+            <Statistik ikon="piala" angka={`${terbaik}%`} label="skor total terbaik" />
+            <Statistik ikon="bintang" angka={String(lolos)} label="lolos ketiga subtes" />
           </View>
           {lemah && (
-            <View style={{ borderLeftWidth: 4, borderColor: w.emas, paddingLeft: JARAK.m, gap: 2 }}>
-              <Teks tebal>Fokus berikutnya: {lemah}</Teks>
-              <Teks redup>Di tryout terakhirmu, selisih {lemah} terhadap ambang batas paling tipis. Buka pembahasannya dan latih subtes ini lebih dulu.</Teks>
-            </View>
+            <Kartu nada="emas" style={{ flexDirection: 'row', gap: JARAK.m, alignItems: 'flex-start' }}>
+              <UbinIkon nada="lembut"><Ikon nama="target" warna={w.emasTua} ukuran={22} /></UbinIkon>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Teks tebal>Fokus berikutnya: {lemah}</Teks>
+                <Teks redup>Di tryout terakhirmu, selisih {lemah} terhadap ambang batas paling tipis. Buka pembahasannya dan latih subtes ini lebih dulu.</Teks>
+              </View>
+            </Kartu>
           )}
           <Kartu>
             <Judul tingkat={2}>Skor per subtes</Judul>
@@ -66,19 +70,22 @@ export default function Progres() {
       {!!data?.length && (
         <>
           <Judul tingkat={2} style={{ marginTop: JARAK.s }}>Riwayat tryout</Judul>
-          <DaftarRiwayat data={data} />
+          <View style={{ gap: JARAK.m }}><DaftarRiwayat data={data} /></View>
         </>
       )}
     </Layar>
   );
 }
 
-function Statistik({ angka, label }: { angka: string; label: string }) {
+function Statistik({ angka, label, ikon }: { angka: string; label: string; ikon: NamaIkon }) {
   const { w } = useTema();
   return (
-    <View style={{ flexGrow: 1, flexBasis: 90, borderWidth: 1, borderColor: w.garis, backgroundColor: w.lembar, borderRadius: 8, padding: JARAK.m, gap: 2 }}>
-      <Judul style={{ fontSize: 28, lineHeight: 34 }}>{angka}</Judul>
-      <Teks kecil redup>{label}</Teks>
-    </View>
+    <Kartu style={{ flexGrow: 1, flexBasis: 96, gap: JARAK.s, padding: JARAK.m + 2 }}>
+      <UbinIkon ukuran={36}><Ikon nama={ikon} warna={w.emasTua} ukuran={19} /></UbinIkon>
+      <View>
+        <Judul style={{ fontSize: 26, lineHeight: 32 }}>{angka}</Judul>
+        <Teks kecil redup>{label}</Teks>
+      </View>
+    </Kartu>
   );
 }
