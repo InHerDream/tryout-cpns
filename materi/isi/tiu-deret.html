@@ -1,0 +1,220 @@
+<!--meta {"judul":"Deret Angka dan Huruf","judulPendek":"Deret","ringkas":"Menemukan pola deret angka dan huruf: bertingkat, selang-seling, pangkat, penjumlahan suku, dan perkalian, dengan urutan cek cepat lima langkah.","kelompok":"Numerik","bobot":"Muncul ±4 soal per paket"} -->
+<p class="lead">Soal deret memberimu beberapa suku, lalu bertanya suku berikutnya atau suku yang hilang. Polanya tidak banyak: hampir semua soal SKD masuk ke enam jenis yang dibahas di halaman ini. Kalau kamu punya <b>urutan cek yang tetap</b>, kamu tidak perlu menebak. Kamu cukup mencoba satu per satu sampai pola terkunci, biasanya dalam 30 sampai 45 detik.</p>
+
+<h2>Enam jenis deret di SKD</h2>
+<p>Bank soal Pasti ASN membagi soal deret ke enam jenis yang muncul hampir sama sering. Kenali cirinya dari bentuk angkanya.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Jenis</th><th>Ciri yang terlihat</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><b>Bertingkat</b></td><td>Naik terus, selisihnya tidak tetap tetapi selisihnya berpola</td><td>4, 6, 10, 16, 24, ...</td></tr>
+<tr><td><b>Campuran / selang-seling</b></td><td>Naik turun tidak wajar, seperti dua deret dicampur</td><td>2, 30, 4, 27, 8, 24, ...</td></tr>
+<tr><td><b>Huruf</b></td><td>Suku berupa huruf</td><td>A, C, F, J, O, ...</td></tr>
+<tr><td><b>Pangkat</b></td><td>Angka dekat kuadrat (1, 4, 9, 16, ...) atau kubik (1, 8, 27, 64, ...)</td><td>2, 5, 10, 17, 26, ...</td></tr>
+<tr><td><b>Penjumlahan suku</b></td><td>Suku = jumlah dua (atau tiga) suku sebelumnya, kadang ditambah konstanta</td><td>1, 2, 3, 5, 8, 13, ...</td></tr>
+<tr><td><b>Perkalian</b></td><td>Tumbuh cepat, hampir berlipat</td><td>3, 5, 9, 17, 33, ...</td></tr>
+</tbody></table></div>
+
+<h2>Teori dan rumus tiap jenis</h2>
+
+<h3>1. Deret aritmetika dan deret bertingkat</h3>
+<div class="kotak rumus"><h3>Rumus inti</h3>
+<ul>
+<li><b>Aritmetika (tingkat satu):</b> selisih tetap <code>b</code>. Suku ke-n: <code>Un = a + (n − 1)b</code>.</li>
+<li><b>Geometri:</b> rasio tetap <code>r</code>. Suku ke-n: <code>Un = a × r^(n − 1)</code>.</li>
+<li><b>Bertingkat dua:</b> selisih tingkat satu berubah, tetapi <mark>selisih dari selisih</mark> tetap. Lanjutkan dari baris paling bawah ke atas.</li>
+<li><b>Bertingkat tiga:</b> sama, tapi baru tetap di baris ketiga. Jarang, tetapi pernah muncul.</li>
+</ul></div>
+<figure class="diagram">
+<svg viewBox="0 0 560 170" width="560" role="img" aria-label="Diagram selisih bertingkat dari deret 4, 6, 10, 16, 24">
+<g font-family="sans-serif" font-size="15" fill="currentColor" text-anchor="middle">
+<text x="20" y="30" text-anchor="start" font-size="12">Deret</text>
+<text x="110" y="30" font-weight="bold">4</text><text x="190" y="30" font-weight="bold">6</text><text x="270" y="30" font-weight="bold">10</text><text x="350" y="30" font-weight="bold">16</text><text x="430" y="30" font-weight="bold">24</text>
+<rect x="490" y="10" width="50" height="28" rx="6" fill="#e2ae56" fill-opacity=".45" stroke="currentColor"/><text x="515" y="30" font-weight="bold">34</text>
+<text x="20" y="85" text-anchor="start" font-size="12">Selisih 1</text>
+<text x="150" y="85">+2</text><text x="230" y="85">+4</text><text x="310" y="85">+6</text><text x="390" y="85">+8</text>
+<text x="475" y="85" fill="#b2473e" font-weight="bold">+10</text>
+<text x="20" y="140" text-anchor="start" font-size="12">Selisih 2</text>
+<text x="190" y="140">+2</text><text x="270" y="140">+2</text><text x="350" y="140">+2</text>
+<text x="432" y="140" fill="#b2473e" font-weight="bold">+2</text>
+<g stroke="currentColor" stroke-opacity=".5"><line x1="115" y1="40" x2="145" y2="70"/><line x1="185" y1="40" x2="155" y2="70"/><line x1="395" y1="95" x2="425" y2="125"/><line x1="470" y1="95" x2="440" y2="125"/></g>
+</g></svg>
+<figcaption>Baris paling bawah tetap (+2). Tambahkan dari bawah: selisih berikutnya 8 + 2 = 10, suku berikutnya 24 + 10 = 34.</figcaption>
+</figure>
+
+<h3>2. Deret campuran (selang-seling)</h3>
+<p>Dua deret berbeda ditulis bergantian: suku ke-1, 3, 5, ... membentuk deret pertama, suku ke-2, 4, 6, ... membentuk deret kedua. Kadang ada juga tiga deret yang bergantian (suku 1, 4, 7, ...). Tandai suku ganjil dan genap dengan warna atau garis bawah, lalu cari pola masing-masing secara terpisah.</p>
+<div class="kotak inti"><h3>Tentukan dulu posisi suku yang ditanya</h3>
+<p>Jika deret berhenti di suku ke-6 dan ditanya dua suku berikutnya, berarti yang ditanya suku ke-7 (milik deret ganjil) lalu suku ke-8 (milik deret genap). Banyak pengecoh berisi <mark>angka yang benar tetapi urutannya tertukar</mark>.</p></div>
+
+<h3>3. Deret huruf</h3>
+<p>Ubah setiap huruf menjadi nomor urutnya, kerjakan sebagai deret angka, lalu ubah kembali ke huruf.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr></thead>
+<tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td><td><b>5</b></td><td>6</td><td>7</td><td>8</td><td>9</td><td><b>10</b></td><td>11</td><td>12</td><td>13</td></tr></tbody>
+<thead><tr><th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th></tr></thead>
+<tbody><tr><td>14</td><td><b>15</b></td><td>16</td><td>17</td><td>18</td><td>19</td><td><b>20</b></td><td>21</td><td>22</td><td>23</td><td>24</td><td><b>25</b></td><td>26</td></tr></tbody>
+</table></div>
+<div class="kotak ingat"><h3>Patokan yang wajib hafal</h3>
+<ul>
+<li><b>E = 5, J = 10, O = 15, T = 20, Y = 25.</b> Huruf lain dihitung maju atau mundur dari patokan terdekat. Contoh: R = T − 2 = 18.</li>
+<li>Huruf ke-13 adalah M. Paruh kedua alfabet dimulai dari N = 14.</li>
+<li><b>Lewat Z kembali ke A:</b> jika hasilnya lebih dari 26, kurangi 26. Contoh: 31 − 26 = 5 = E.</li>
+<li><b>Urutan terbalik:</b> nomor dari belakang = 27 − nomor dari depan. Z = 1 dari belakang, karena 27 − 26 = 1.</li>
+</ul></div>
+
+<h3>4. Deret pangkat</h3>
+<p>Hafalkan dua daftar ini. Begitu kamu melihat angka yang "dekat" dengan salah satunya, pola pangkat langsung terlihat.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+<tbody>
+<tr><td><b>n²</b></td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td><td>121</td><td>144</td></tr>
+<tr><td><b>n³</b></td><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1000</td><td></td><td></td></tr>
+<tr><td><b>2ⁿ</b></td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td><td></td><td></td></tr>
+</tbody></table></div>
+<div class="kotak tips"><h3>Sidik jari pola pangkat dari selisihnya</h3>
+<ul>
+<li>Selisih <b>3, 5, 7, 9, ...</b> (ganjil berurutan) berarti deretnya kuadrat plus konstanta: 2, 5, 10, 17, 26 adalah n² + 1.</li>
+<li>Selisih <b>7, 19, 37, 61, ...</b> berarti deretnya kubik plus konstanta: 3, 10, 29, 66 adalah n³ + 2.</li>
+<li>Selisih <b>1, 4, 9, 16, ...</b> (selisihnya sendiri kuadrat) adalah deret bertingkat dengan selisih kuadrat.</li>
+</ul></div>
+
+<h3>5. Deret penjumlahan suku (Fibonacci dan variasinya)</h3>
+<div class="kotak rumus"><h3>Bentuk yang muncul</h3>
+<ul>
+<li><b>Fibonacci murni:</b> <code>Un = Un−1 + Un−2</code>. Contoh: 2, 3, 5, 8, 13, 21.</li>
+<li><b>Plus konstanta:</b> <code>Un = Un−1 + Un−2 + k</code>. Contoh: 1, 2, 4, 7, 12, 20 (ditambah 1).</li>
+<li><b>Tribonacci:</b> jumlah tiga suku sebelumnya. Contoh: 1, 1, 2, 4, 7, 13, 24.</li>
+</ul></div>
+<p>Cirinya: selisih antar suku tidak berpola rapi, tetapi selisihnya ternyata sama dengan suku-suku sebelumnya. Contoh 2, 3, 5, 8, 13: selisihnya 1, 2, 3, 5, persis deret itu sendiri.</p>
+
+<h3>6. Deret perkalian (kali lalu tambah/kurang)</h3>
+<div class="kotak rumus"><h3>Bentuk yang muncul</h3>
+<ul>
+<li><b>Kali tetap lalu tambah tetap:</b> <code>Un = p × Un−1 + q</code>. Contoh ×2 + 1: 3, 7, 15, 31, 63.</li>
+<li><b>Kali bertambah:</b> ×1, ×2, ×3, ×4, ... Contoh: 2, 2, 4, 12, 48.</li>
+<li><b>Kali dan tambah bergantian:</b> ×2, +3, ×2, +3, ... Contoh: 1, 2, 5, 10, 13, 26.</li>
+</ul></div>
+<p>Cirinya: suku tumbuh hampir berlipat. Coba bagi suku dengan suku sebelumnya. Jika hasilnya hampir selalu sama (misalnya sedikit di atas 2 atau sedikit di bawah 3), itu tanda "dikali lalu ditambah/dikurangi".</p>
+
+<h2>Urutan cek cepat lima langkah</h2>
+<p>Jangan menebak pola secara acak. Jalankan cek ini berurutan dan berhenti begitu pola terkunci.</p>
+<ol class="langkah">
+<li><b>Huruf? Ubah ke angka dulu.</b> Tulis nomor urut di bawah setiap huruf.</li>
+<li><b>Selisih.</b> Tulis selisih tingkat satu. Tetap? Selesai. Berpola? Cek selisih tingkat dua (bertingkat). Selisih ganjil berurutan atau 7, 19, 37? Curigai pangkat.</li>
+<li><b>Rasio.</b> Jika suku tumbuh cepat, bagi suku dengan suku sebelumnya. Rasio tetap berarti geometri. Rasio "hampir tetap" berarti kali lalu tambah/kurang.</li>
+<li><b>Selang-seling.</b> Jika deret naik turun tidak wajar, pisahkan suku ganjil dan genap.</li>
+<li><b>Jumlah suku.</b> Jika belum juga ketemu, jumlahkan dua suku berurutan lalu bandingkan dengan suku berikutnya. Selisih tetap dari hasil penjumlahan itu adalah konstantanya.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Tulis seluruh baris selisih (bahkan sampai tingkat dua), temukan pola yang berlaku untuk <b>semua</b> suku yang diketahui, lalu lanjutkan dari baris bawah ke atas. Cocokkan dengan setiap suku sebelum memilih.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Lihat bentuk angkanya dulu: dekat kuadrat atau kubik? Naik turun? Tumbuh berlipat? Bentuk ini langsung menunjuk ke langkah 2, 3, atau 4 tanpa mencoba semuanya. Lalu pakai opsi: hitung satu suku saja dan cari yang cocok.</p></div>
+</div>
+<div class="kotak tips"><h3>Uji pola pada semua suku</h3>
+<p>Pola yang hanya cocok untuk tiga suku pertama bukan pola. Sebelum memilih jawaban, cek pola pada suku terakhir yang diketahui. Ini mencegah jebakan "pola sebagian".</p></div>
+
+<h2>Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Suku berikutnya dari deret 7, 10, 16, 25, 37, ... adalah ....</p>
+<ol class="opsi"><li>49</li><li>50</li><li>52</li><li>55</li><li>64</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: C.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Selisih tingkat satu: 3, 6, 9, 12. Selisih tingkat dua: 3, 3, 3. Selisih berikutnya 12 + 3 = 15, sehingga suku berikutnya 37 + 15 = 52.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Selisihnya kelipatan 3 (3, 6, 9, 12), jadi berikutnya 15. 37 + 15 = 52.</p></div>
+</div>
+<p>Kenapa A salah: 49 memakai selisih terakhir (12) lagi. D menambah pertambahan selisih dua kali (37 + 18).</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Dua suku berikutnya dari deret 3, 20, 6, 17, 12, 14, 24, ..., ... adalah ....</p>
+<ol class="opsi"><li>48, 11</li><li>11, 48</li><li>11, 36</li><li>21, 48</li><li>8, 48</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Suku ganjil (ke-1, 3, 5, 7): 3, 6, 12, 24, dikali 2. Suku genap (ke-2, 4, 6): 20, 17, 14, dikurangi 3. Deret berhenti di suku ke-7, jadi suku ke-8 milik deret genap: 14 − 3 = 11. Suku ke-9 milik deret ganjil: 24 × 2 = 48.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Naik turun tidak wajar, langsung pisahkan. Suku terakhir yang diketahui milik deret ganjil, jadi jawaban dimulai dari deret genap.</p></div>
+</div>
+<p>Kenapa A salah: angkanya benar, tetapi urutannya tertukar. C menganggap deret ganjil bertambah 12 tetap.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Dua huruf berikutnya dari deret C, E, I, O, W, ..., ... adalah ....</p>
+<ol class="opsi"><li>E, M</li><li>S, G</li><li>G, R</li><li>G, S</li><li>F, S</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Ubah ke angka: 3, 5, 9, 15, 23. Selisih: 2, 4, 6, 8, bertambah 2. Selisih berikutnya 10 dan 12. 23 + 10 = 33, lewat Z sehingga 33 − 26 = 7 = G. 33 + 12 = 45, 45 − 26 = 19 = S.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>W = 23 (Y − 2). Tambah 10: tiga langkah sampai Z, tujuh langkah lagi dari awal alfabet, G. G = 7, tambah 12 = 19 = S (T − 1).</p></div>
+</div>
+<p>Kenapa A salah: memakai selisih 8 berulang (W + 8 = E, E + 8 = M). B urutannya tertukar. C salah hitung satu langkah.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Suku berikutnya dari deret 2, 3, 6, 10, 17, 28, ... adalah ....</p>
+<ol class="opsi"><li>45</li><li>46</li><li>39</li><li>47</li><li>56</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Selisih: 1, 3, 4, 7, 11, tidak bertingkat rapi. Coba jumlah dua suku: 2 + 3 = 5, suku berikutnya 6 (lebih 1). 3 + 6 = 9, suku berikutnya 10 (lebih 1). 6 + 10 + 1 = 17, 10 + 17 + 1 = 28. Pola: jumlah dua suku sebelumnya ditambah 1. Maka 17 + 28 + 1 = 46.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Selisih 1, 3, 4, 7, 11 terlihat seperti Fibonacci (3 + 4 = 7, 4 + 7 = 11). Langsung cek "jumlah dua suku + k".</p></div>
+</div>
+<p>Kenapa A salah: menjumlahkan dua suku tanpa konstanta tambahan. C memakai selisih terakhir lagi.</p>
+</details></div>
+
+<h2>Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Lima pengecoh di soal deret</h3>
+<ul>
+<li><b>Salah hitung:</b> jebakan terbanyak. Opsi selisih 1 dari jawaban benar (misalnya 51 atau 53 untuk jawaban 52). Hitung ulang penjumlahan terakhir.</li>
+<li><b>Pola sebagian:</b> memakai selisih terakhir lagi, padahal selisihnya bertambah. Atau menjumlahkan dua suku tanpa konstanta. Atau hanya bagian perkalian dari pola "kali lalu tambah".</li>
+<li><b>Konsep keliru:</b> menganggap lompatan huruf tetap, atau mengambil rata-rata dua suku tetangga untuk suku yang hilang. Rata-rata hanya benar untuk deret aritmetika.</li>
+<li><b>Salah urutan:</b> dua suku yang benar tetapi ditulis tertukar, atau melompat satu suku. Selalu tentukan suku ke berapa yang ditanya.</li>
+<li><b>Salah tanda:</b> deret menurun dikira naik, atau huruf dihitung mundur padahal maju.</li>
+</ul></div>
+
+<h2>Latihan</h2>
+<div class="latihan" data-kunci="C">
+<p class="soal">Suku berikutnya dari deret 5, 6, 10, 19, 35, 60, ... adalah ....</p>
+<ol class="opsi"><li>85</li><li>92</li><li>96</li><li>97</li><li>109</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: selisih 1, 4, 9, 16, 25 adalah kuadrat 1² sampai 5². Selisih berikutnya 6² = 36, jadi 60 + 36 = 96. Jalur tercepat: selisihnya "angka kuadrat", langsung ambil kuadrat berikutnya. Kenapa A salah: memakai selisih terakhir (25) lagi.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Dua suku berikutnya dari deret 50, 4, 45, 8, 40, 16, ..., ... adalah ....</p>
+<ol class="opsi"><li>35, 32</li><li>32, 35</li><li>35, 24</li><li>36, 32</li><li>30, 32</li></ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: suku ganjil 50, 45, 40 berkurang 5, berikutnya 35. Suku genap 4, 8, 16 dikali 2, berikutnya 32. Suku ke-7 milik deret ganjil, jadi 35 lalu 32. Jalur tercepat: pisahkan, lalu ingat suku terakhir yang diketahui (16) milik deret genap. Kenapa B salah: urutan tertukar. C menganggap deret genap bertambah 8 tetap.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Huruf berikutnya dari deret B, D, G, K, P, ... adalah ....</p>
+<ol class="opsi"><li>U</li><li>W</li><li>T</li><li>R</li><li>V</li></ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: B, D, G, K, P = 2, 4, 7, 11, 16. Lompatan 2, 3, 4, 5, berikutnya 6. 16 + 6 = 22 = V. Jalur tercepat: P = 16 (O + 1), tambah 6 = 22, yaitu T + 2 = V. Kenapa A salah: lompatan dianggap tetap 5.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Suku berikutnya dari deret 1, 4, 5, 9, 14, 23, ... adalah ....</p>
+<ol class="opsi"><li>38</li><li>37</li><li>32</li><li>46</li><li>28</li></ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: 1 + 4 = 5, 4 + 5 = 9, 5 + 9 = 14, 9 + 14 = 23. Fibonacci murni, jadi 14 + 23 = 37. Jalur tercepat: selisih 3, 1, 4, 5, 9 tidak rapi, langsung cek jumlah dua suku. Kenapa A salah: menambahkan konstanta yang tidak ada. C memakai selisih terakhir (9) lagi.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Suku berikutnya dari deret 2, 5, 14, 41, 122, ... adalah ....</p>
+<ol class="opsi"><li>366</li><li>244</li><li>363</li><li>365</li><li>203</li></ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: 2 × 3 − 1 = 5, 5 × 3 − 1 = 14, 14 × 3 − 1 = 41, 41 × 3 − 1 = 122. Maka 122 × 3 − 1 = 365. Jalur tercepat: rasio 122 ÷ 41 hampir 3, jadi cek "×3 lalu kurang sesuatu". Kenapa A salah: hanya bagian perkalian dari pola. E memakai selisih (27, 81) secara keliru: 122 + 81 = 203.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Suku berikutnya dari deret 2, 9, 28, 65, 126, ... adalah ....</p>
+<ol class="opsi"><li>216</li><li>211</li><li>218</li><li>343</li><li>217</li></ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: 1³ + 1 = 2, 2³ + 1 = 9, 3³ + 1 = 28, 4³ + 1 = 65, 5³ + 1 = 126. Suku berikutnya 6³ + 1 = 217. Jalur tercepat: 28, 65, 126 masing-masing lebih 1 dari 27, 64, 125. Kenapa A salah: lupa konstanta +1. D memakai 7³, melompat satu suku.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Suku yang hilang dari deret 4, 7, 13, 25, ..., 97 adalah ....</p>
+<ol class="opsi"><li>61</li><li>50</li><li>49</li><li>46</li><li>37</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: 4 × 2 − 1 = 7, 7 × 2 − 1 = 13, 13 × 2 − 1 = 25, 25 × 2 − 1 = 49, lalu 49 × 2 − 1 = 97 (cocok dengan suku terakhir). Jalur tercepat: selisih 3, 6, 12 berlipat, jadi selisih berikutnya 24: 25 + 24 = 49, dan 49 + 48 = 97. Kenapa A salah: rata-rata 25 dan 97 hanya benar untuk deret aritmetika. E memakai selisih 12 lagi.</p></div></div>
+
+<h2>Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Urutan cek: huruf → angka, selisih (tingkat 1, lalu 2), rasio, selang-seling, jumlah suku.</li>
+<li>Patokan huruf: E 5, J 10, O 15, T 20, Y 25. Lewat 26, kurangi 26.</li>
+<li>Selisih ganjil 3, 5, 7, ... → kuadrat. Selisih 7, 19, 37, 61 → kubik. Hafal n² sampai 12² dan n³ sampai 10³.</li>
+<li>Naik turun tidak wajar → pisahkan suku ganjil dan genap. Tentukan suku ke berapa yang ditanya.</li>
+<li>Selisih mirip deretnya sendiri → Fibonacci. Hasil jumlah meleset tetap → ada konstanta.</li>
+<li>Tumbuh hampir berlipat → "kali lalu tambah/kurang".</li>
+<li>Uji pola sampai suku terakhir. Waspadai opsi selisih terakhir diulang dan urutan tertukar.</li>
+</ul></div>
