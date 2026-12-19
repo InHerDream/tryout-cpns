@@ -1,0 +1,334 @@
+<!--meta {"judul":"Penalaran Analitis: Urutan, Jadwal, dan Posisi","judulPendek":"Penalaran analitis","ringkas":"Menyusun urutan antrean, jadwal piket, dan posisi duduk dari beberapa ketentuan. Teknik grid, simbol syarat, uji opsi, dan beda pasti benar vs mungkin benar.","kelompok":"Verbal","bobot":"Muncul ±4 soal per paket"} -->
+<p class="lead">Soal penalaran analitis memberimu beberapa orang, beberapa posisi (nomor antrean, giliran presentasi, hari piket), dan sederet ketentuan. Tugasmu menyusun puzzle itu. Soal ini tidak butuh rumus, tetapi butuh <b>urutan kerja yang rapi</b>: gambar grid, tulis syarat dalam simbol, mulai dari syarat yang paling mengunci. Dengan cara itu, satu soal selesai dalam 60 sampai 90 detik.</p>
+
+<h2>Bentuk soal penalaran analitis</h2>
+<p>Di bank soal Pasti ASN, hampir semua soal analitis berbentuk <b>susunan berjajar</b>: enam orang mengisi enam posisi berurutan, satu orang satu posisi. Konteksnya berganti-ganti, tetapi strukturnya sama.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Konteks di soal</th><th>Posisinya</th><th>Arti "sebelum"</th></tr></thead>
+<tbody>
+<tr><td>Antrean loket</td><td>Nomor antrean 1 sampai 6</td><td>"Di depan" = nomor lebih kecil</td></tr>
+<tr><td>Giliran presentasi</td><td>Giliran ke-1 sampai ke-6</td><td>Tampil lebih dulu</td></tr>
+<tr><td>Jadwal piket</td><td>Senin sampai Sabtu</td><td>Hari lebih awal</td></tr>
+</tbody></table></div>
+<p>Dua bentuk lain kadang muncul di ujian SKD: <b>duduk melingkar</b> (meja bundar) dan <b>penugasan</b> (mencocokkan orang dengan tugas dan hari). Keduanya dibahas singkat di bawah, dengan alat yang sama: grid.</p>
+<div class="kotak ingat"><h3>Satu prinsip untuk semua soal</h3>
+<p>Setiap ketentuan adalah <b>pagar</b>. Jawaban benar adalah susunan yang lolos <mark>semua</mark> pagar. Lolos empat dari lima pagar tetap salah. Hampir setiap pengecoh di bank soal dibuat dengan cara ini: melanggar tepat satu ketentuan saja.</p></div>
+
+<h2>Langkah 1: tulis ketentuan dalam simbol</h2>
+<p>Kalimat ketentuan panjang dan mudah terbaca keliru. Ubah setiap kalimat menjadi simbol pendek di kertas buram. Pakai huruf depan nama.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Kalimat di soal</th><th>Simbol</th><th>Artinya di grid</th></tr></thead>
+<tbody>
+<tr><td>Rudi mendapat giliran ke-3</td><td><code>R = 3</code></td><td>Posisi pasti. Langsung isi.</td></tr>
+<tr><td>Joko tepat di depan Hana / Andi tepat sehari sebelum Kartika</td><td><code>JH</code> (blok)</td><td>Dua kotak menempel, urutan tetap.</td></tr>
+<tr><td>Di antara Rina dan Citra ada tepat satu orang</td><td><code>R _ C</code> atau <code>C _ R</code></td><td>Jarak tepat 2 posisi, arah bebas.</td></tr>
+<tr><td>Putri di posisi pertama atau terakhir</td><td><code>P ∈ {1, 6}</code></td><td>Hanya dua kemungkinan.</td></tr>
+<tr><td>Wahyu tampil sebelum Rudi</td><td><code>W &lt; R</code></td><td>W di kiri R, jarak bebas.</td></tr>
+<tr><td>Eko dan Tono tidak berurutan langsung</td><td><code>E ≠≠ T</code> (tidak menempel)</td><td>Tidak boleh di kotak bersebelahan.</td></tr>
+<tr><td>Rina tidak mendapat nomor 5</td><td><code>R ≠ 5</code></td><td>Coret satu kotak untuk R.</td></tr>
+</tbody></table></div>
+<div class="kotak jebakan"><h3>Hati-hati dengan tiga pasang kata ini</h3>
+<ul>
+<li><b>"Sebelum" vs "tepat sebelum".</b> "Sebelum" boleh berjarak. "Tepat sebelum" harus menempel.</li>
+<li><b>"Tidak berurutan langsung" tidak mengatur siapa duluan.</b> E bisa di kiri atau kanan T, asal tidak menempel.</li>
+<li><b>"Di antara X dan Y ada tepat satu orang"</b> tidak menyebut arah. X bisa di kiri atau di kanan.</li>
+</ul></div>
+
+<h2>Langkah 2: urutkan ketentuan dari yang paling mengikat</h2>
+<p>Jangan memakai ketentuan sesuai urutan nomor di soal. Pakai sesuai <b>kekuatannya</b>. Ketentuan kuat mengunci posisi, ketentuan lemah hanya menyaring.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Urutan pakai</th><th>Jenis ketentuan</th><th>Kenapa</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><b>Syarat tambahan di pertanyaan</b> ("Jika Tari di giliran ke-4, ...")</td><td>Berlaku hanya untuk soal itu, dan paling sering dilupakan.</td></tr>
+<tr><td>1</td><td>Posisi pasti (<code>R = 3</code>)</td><td>Satu kotak langsung terisi.</td></tr>
+<tr><td>2</td><td>Blok "tepat sebelum" (<code>JH</code>)</td><td>Dua orang bergerak sebagai satu kesatuan. Pilihan tempatnya sedikit.</td></tr>
+<tr><td>3</td><td>Jarak tetap (<code>R _ C</code>)</td><td>Pasangan posisinya terbatas.</td></tr>
+<tr><td>4</td><td>Pilihan terbatas (<code>P ∈ {1, 6}</code>)</td><td>Paling banyak dua cabang.</td></tr>
+<tr><td>5</td><td>Sebelum/sesudah (<code>W &lt; R</code>)</td><td>Menyaring, jarang mengunci sendirian.</td></tr>
+<tr><td>6</td><td>Tidak menempel, larangan posisi</td><td>Paling longgar. Dipakai terakhir untuk mencoret.</td></tr>
+</tbody></table></div>
+<div class="kotak tips"><h3>Gabungkan ketentuan yang berbagi nama</h3>
+<p>Jika dua ketentuan menyebut orang yang sama, satukan. Contoh: "A sebelum B" dan "B tepat sebelum C" menjadi <code>A … B C</code>. Satu rangkaian lebih mudah ditempatkan daripada dua ketentuan terpisah.</p></div>
+
+<h2>Langkah 3: gambar grid dan isi</h2>
+<p>Gambar enam kotak berjajar. Isi yang pasti, lalu tulis kemungkinan di bawah kotak yang belum pasti. Bila sebuah ketentuan bercabang dua (misalnya <code>P ∈ {1, 6}</code>), coba satu cabang; bila menabrak ketentuan lain, cabang itu gugur dan cabang lain pasti benar.</p>
+<figure class="diagram">
+<svg viewBox="0 0 620 200" width="620" role="img" aria-label="Grid enam kotak hari Senin sampai Sabtu. Kamis berisi Irfan, Sabtu berisi Gilang, Senin sampai Rabu berisi blok Hana Kirana dan satu orang lain.">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<text x="10" y="22" font-weight="bold">Grid piket (contoh dibahas 2)</text>
+<g stroke="currentColor" stroke-width="2">
+<rect x="10" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="111" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="212" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="313" y="60" width="95" height="56" rx="8" fill="#e2ae56" fill-opacity=".45"/>
+<rect x="414" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="515" y="60" width="95" height="56" rx="8" fill="#2f7d4f" fill-opacity=".3"/>
+</g>
+<text x="57" y="50" text-anchor="middle">Senin</text><text x="158" y="50" text-anchor="middle">Selasa</text><text x="259" y="50" text-anchor="middle">Rabu</text><text x="360" y="50" text-anchor="middle">Kamis</text><text x="461" y="50" text-anchor="middle">Jumat</text><text x="562" y="50" text-anchor="middle">Sabtu</text>
+<text x="360" y="94" text-anchor="middle" font-weight="bold" font-size="16">Irfan</text>
+<text x="562" y="94" text-anchor="middle" font-weight="bold" font-size="16">Gilang</text>
+<text x="461" y="94" text-anchor="middle" font-size="12">J / L</text>
+<text x="158" y="140" text-anchor="middle" font-size="12">blok H K di Senin–Rabu</text>
+<path d="M20 126 H298" stroke="#b2473e" stroke-width="2" fill="none"/>
+<text x="360" y="140" text-anchor="middle" font-size="12">syarat pasti</text>
+<text x="562" y="140" text-anchor="middle" font-size="12">hasil coba cabang</text>
+<text x="10" y="180" font-size="12">Gilang ∈ {Senin, Sabtu}. Cabang Senin gugur (Joko dan Lina terpaksa menempel), jadi Gilang pasti Sabtu.</text>
+</g></svg>
+<figcaption>Isi kotak pasti lebih dulu (Irfan), lalu uji cabang (Gilang). Kotak sisa tinggal sedikit kemungkinan.</figcaption>
+</figure>
+
+<h2>"Pasti benar", "mungkin benar", dan "tidak mungkin"</h2>
+<p>Banyak soal tidak menanyakan satu susunan, tetapi menanyakan pernyataan. Kata kerja di pertanyaan menentukan cara kerjamu.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Pertanyaan</th><th>Arti</th><th>Cara cepat</th></tr></thead>
+<tbody>
+<tr><td><b>Pasti benar</b></td><td>Benar di <mark>semua</mark> susunan yang sah</td><td>Cari dua susunan sah yang berbeda. Coret opsi yang gagal di salah satunya.</td></tr>
+<tr><td><b>Mungkin benar / dapat benar</b></td><td>Benar di <mark>minimal satu</mark> susunan sah</td><td>Cukup temukan satu susunan sah yang membuat opsi itu benar.</td></tr>
+<tr><td><b>Tidak mungkin / pasti salah</b></td><td>Salah di semua susunan sah</td><td>Cari opsi yang menabrak ketentuan, apa pun susunannya.</td></tr>
+<tr><td><b>Dapat benar, KECUALI</b></td><td>Empat opsi mungkin benar, satu tidak mungkin</td><td>Sama dengan "tidak mungkin".</td></tr>
+</tbody></table></div>
+<div class="kotak inti"><h3>Jebakan utama soal analitis</h3>
+<p>Opsi "mungkin benar" diletakkan di soal "pasti benar". Kamu menyusun satu susunan sah, melihat opsi itu benar di susunanmu, lalu memilihnya. Padahal di susunan sah yang lain opsi itu salah. <b>Satu susunan contoh tidak cukup untuk "pasti".</b> Bukti terkuat untuk "pasti" adalah alasan: "posisi ini terkunci karena ketentuan X dan Y".</p></div>
+
+<h2>Pola soal yang sering muncul</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Pola</th><th>Kalimat pertanyaan</th><th>Strategi</th></tr></thead>
+<tbody>
+<tr><td><b>1. Uji opsi susunan</b></td><td>"Manakah urutan berikut yang memenuhi semua ketentuan?"</td><td>Jangan menyusun sendiri. Ambil satu ketentuan, cek ke kelima opsi, coret yang melanggar. Ulangi.</td></tr>
+<tr><td><b>2. Syarat tambahan</b></td><td>"Jika X di posisi 4, siapakah yang di posisi 6?"</td><td>Masukkan syarat "jika" ke grid lebih dulu, lalu ketentuan kuat. Biasanya posisi yang ditanya langsung terkunci.</td></tr>
+<tr><td><b>3. Pernyataan pasti benar</b></td><td>"Pernyataan manakah yang pasti benar?"</td><td>Gabungkan ketentuan menjadi rangkaian, cari posisi yang terkunci, atau uji dua susunan sah.</td></tr>
+<tr><td><b>4. Slot sisa</b></td><td>Tiga posisi awal sudah terkunci, tiga orang sisa dengan syarat "tidak berurutan"</td><td>Tiga kotak berurutan + dua orang tidak boleh menempel = keduanya di ujung, orang ketiga di tengah.</td></tr>
+</tbody></table></div>
+
+<h2>Cara menjawab langkah demi langkah</h2>
+<ol class="langkah">
+<li><b>Baca pertanyaannya dulu.</b> Cari kata "jika" (syarat tambahan) dan kata "pasti/mungkin/tidak mungkin".</li>
+<li><b>Ubah ketentuan ke simbol</b> dan gambar grid enam kotak.</li>
+<li><b>Isi dari yang paling mengikat:</b> syarat tambahan, posisi pasti, blok, jarak tetap, pilihan terbatas.</li>
+<li><b>Bercabang bila perlu.</b> Coba satu cabang. Kalau menabrak ketentuan, cabang lain yang benar.</li>
+<li><b>Untuk soal uji opsi,</b> centang ketentuan satu per satu ke semua opsi. Jangan berhenti setelah satu opsi tampak cocok; pastikan empat opsi lain gugur.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Susun semua susunan yang sah (biasanya 2 sampai 8), lalu cek setiap opsi terhadap semuanya. Paling aman, tetapi bisa memakan 3 menit.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Pakai ketentuan terkuat lebih dulu. Untuk uji opsi: dua ketentuan termudah biasanya sudah mencoret tiga opsi. Untuk "pasti benar": cari posisi yang terkunci oleh rangkaian ketentuan, lalu cocokkan dengan opsi.</p></div>
+</div>
+
+<h2>Bonus: duduk melingkar dan penugasan</h2>
+<h3>Duduk melingkar</h3>
+<p>Di meja bundar tidak ada "posisi pertama". Supaya tidak bingung, <b>tetapkan satu orang di kursi 1</b> (biasanya orang yang paling banyak disebut), lalu beri nomor kursi searah jarum jam. Pada meja 6 kursi, "berhadapan" berarti selisih 3 kursi, dan "bersebelahan" berarti selisih 1 (kursi 6 bersebelahan dengan kursi 1).</p>
+<figure class="diagram">
+<svg viewBox="0 0 260 230" width="260" role="img" aria-label="Meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam. Kursi 1 dan 4 berhadapan.">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<circle cx="130" cy="110" r="58" fill="#e2ae56" fill-opacity=".25" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor" stroke-width="2" fill="#3c6fa5" fill-opacity=".15">
+<circle cx="130" cy="28" r="16"/><circle cx="201" cy="69" r="16"/><circle cx="201" cy="151" r="16"/>
+<circle cx="130" cy="192" r="16"/><circle cx="59" cy="151" r="16"/><circle cx="59" cy="69" r="16"/>
+</g>
+<text x="130" y="33" text-anchor="middle" font-weight="bold">1</text><text x="201" y="74" text-anchor="middle" font-weight="bold">2</text><text x="201" y="156" text-anchor="middle" font-weight="bold">3</text>
+<text x="130" y="197" text-anchor="middle" font-weight="bold">4</text><text x="59" y="156" text-anchor="middle" font-weight="bold">5</text><text x="59" y="74" text-anchor="middle" font-weight="bold">6</text>
+<path d="M130 46 V174" stroke="#b2473e" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="138" y="115" font-size="11">berhadapan</text>
+<text x="130" y="225" text-anchor="middle" font-size="11">nomor searah jarum jam</text>
+</g></svg>
+<figcaption>Kursi 1 berhadapan dengan 4, kursi 2 dengan 5, kursi 3 dengan 6.</figcaption>
+</figure>
+<div class="kotak tips"><h3>Kanan atau kiri?</h3>
+<p>Bila soal tidak menyebut kanan/kiri, susunan dan bayangan cerminnya sama-sama sah. Jawaban tentang "berhadapan" atau "bersebelahan" tetap sama di keduanya, jadi kamu tidak perlu memusingkan arah.</p></div>
+<h3>Penugasan (tabel silang)</h3>
+<p>Bila setiap orang dipasangkan dengan satu tugas dan satu hari, buat tabel: baris = orang, kolom = tugas atau hari. Beri ✗ untuk yang dilarang, ✓ untuk yang pasti. Satu baris yang tinggal satu kotak kosong otomatis ✓, dan kolom itu tertutup untuk orang lain.</p>
+
+<h2>Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Enam pegawai, yaitu Ani, Bayu, Citra, Dedi, Eka, dan Fajar, mendapat giliran presentasi ke-1 sampai ke-6, satu orang setiap giliran. Ketentuannya:
+1. Dedi mendapat giliran ke-2.
+2. Bayu tampil tepat sebelum Eka.
+3. Ani dan Fajar tidak tampil berurutan langsung.
+4. Citra tidak mendapat giliran ke-6.
+Manakah urutan berikut yang memenuhi semua ketentuan?</p>
+<ol class="opsi">
+<li>Dedi – Citra – Ani – Bayu – Eka – Fajar</li>
+<li>Citra – Dedi – Ani – Eka – Bayu – Fajar</li>
+<li>Citra – Dedi – Bayu – Eka – Ani – Fajar</li>
+<li>Citra – Dedi – Ani – Bayu – Eka – Fajar</li>
+<li>Ani – Dedi – Bayu – Eka – Fajar – Citra</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Cek setiap opsi terhadap keempat ketentuan. A: Dedi di giliran ke-1 (melanggar 1). B: Eka sebelum Bayu (melanggar 2). C: Ani ke-5 dan Fajar ke-6 menempel (melanggar 3). E: Citra di giliran ke-6 (melanggar 4). D lolos semua: Dedi ke-2, Bayu–Eka menempel, Ani ke-3 dan Fajar ke-6 berjauhan, Citra ke-1.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Ketentuan 1 (posisi pasti) mencoret A. Ketentuan 4 mencoret E. Ketentuan 2 (blok BE) mencoret B. Sisa C dan D, cukup cek ketentuan 3: C gugur.</p></div>
+</div>
+<p>Perhatikan: setiap pengecoh hanya melanggar <b>satu</b> ketentuan. Kalau kamu berhenti mengecek setelah tiga ketentuan, C dan D tampak sama-sama benar.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Enam pegawai, yaitu Gilang, Hana, Irfan, Joko, Kirana, dan Lina, dijadwalkan piket Senin sampai Sabtu, satu orang setiap hari. Ketentuannya:
+1. Irfan piket hari Kamis.
+2. Hana piket lebih awal daripada Irfan.
+3. Joko dan Lina tidak piket pada hari berurutan.
+4. Gilang piket pada hari pertama atau terakhir.
+5. Kirana piket tepat sehari setelah Hana.
+Jika Joko piket hari Senin, siapakah yang piket hari Jumat?</p>
+<ol class="opsi">
+<li>Kirana</li>
+<li>Lina</li>
+<li>Gilang</li>
+<li>Hana</li>
+<li>Joko</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Simbol: I = Kamis, H &lt; I, J ≠≠ L, G ∈ {Senin, Sabtu}, blok HK. Blok HK harus sebelum Kamis, jadi di Senin–Selasa atau Selasa–Rabu. Syarat tambahan: Joko Senin. Maka Gilang tidak bisa Senin, jadi Gilang Sabtu. Blok HK tidak bisa di Senin, jadi HK = Selasa–Rabu. Sisa satu hari: Jumat, untuk Lina. Cek: Joko (Senin) dan Lina (Jumat) tidak berurutan. Sah. Susunan: Joko – Hana – Kirana – Irfan – Lina – Gilang.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Isi syarat "jika" dulu (Joko Senin), lalu posisi pasti (Irfan Kamis). Gilang terdorong ke Sabtu, blok HK terdorong ke Selasa–Rabu. Kotak Jumat tinggal untuk satu orang: Lina.</p></div>
+</div>
+<p>Kenapa Gilang menggoda: Gilang memang terkunci di hari terakhir, tetapi yang ditanya Jumat, bukan Sabtu. Teliti nama hari di pertanyaan. Kirana dan Hana tidak mungkin di Jumat karena blok HK harus sebelum Kamis. Joko sudah di Senin.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Enam pegawai, yaitu Tomi, Umi, Vina, Wawan, Yudi, dan Zaki, mendapat giliran presentasi ke-1 sampai ke-6. Ketentuannya:
+1. Vina tampil tepat sebelum Wawan.
+2. Umi mendapat giliran ke-3.
+3. Zaki tampil lebih awal daripada Umi.
+4. Tomi dan Yudi tidak tampil berurutan langsung.
+5. Wawan tidak mendapat giliran ke-6.
+Pernyataan manakah yang pasti benar?</p>
+<ol class="opsi">
+<li>Tomi mendapat giliran ke-6.</li>
+<li>Yudi mendapat giliran ke-1.</li>
+<li>Zaki mendapat giliran ke-2.</li>
+<li>Vina mendapat giliran ke-5.</li>
+<li>Wawan mendapat giliran ke-5.</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: E.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Blok VW butuh dua kotak menempel yang tidak memakai giliran ke-3: (1,2), (4,5), atau (5,6). Jika VW di (1,2), Zaki tidak punya tempat sebelum Umi, gugur. Jika VW di (5,6), Wawan di giliran ke-6, melanggar ketentuan 5. Jadi VW pasti di (4,5): <b>Wawan pasti ke-5</b>. Sisa kotak 1, 2, 6 untuk Zaki, Tomi, Yudi. Zaki di 1 atau 2. Tomi dan Yudi tidak boleh sama-sama di 1 dan 2 (menempel), jadi salah satu di 6. Ada empat susunan sah, misalnya Zaki – Tomi – Umi – Vina – Wawan – Yudi dan Yudi – Zaki – Umi – Vina – Wawan – Tomi.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Tempatkan blok lebih dulu karena pilihannya paling sedikit. Dua dari tiga tempat gugur oleh ketentuan lain, jadi blok VW terkunci di 4–5. Opsi E langsung terbukti tanpa menyusun seluruh urutan.</p></div>
+</div>
+<p>A, B, dan C hanya <b>mungkin</b> benar: masing-masing benar di sebagian susunan sah, salah di susunan lain. D tidak mungkin karena Vina pasti di giliran ke-4.</p>
+</details></div>
+
+<h2>Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Lima pengecoh di soal analitis</h3>
+<ul>
+<li><b>Pola sebagian (paling sering):</b> opsi susunan yang lolos hampir semua ketentuan, tetapi melanggar satu. Obatnya: centang semua ketentuan untuk setiap opsi yang tersisa.</li>
+<li><b>Generalisasi:</b> opsi "mungkin benar" dipasang di soal "pasti benar". Benar di satu contoh susunan, tidak di semua.</li>
+<li><b>Salah urutan:</b> membalik arah "tepat sebelum" (menulis HJ padahal JH), atau membaca "sebelum" sebagai "tepat sebelum".</li>
+<li><b>Syarat "jika" dilupakan:</b> opsi berisi orang yang bisa menempati posisi itu kalau syarat tambahan diabaikan.</li>
+<li><b>Konsep keliru:</b> menganggap "tidak berurutan" juga berarti "X sebelum Y", atau lupa bahwa jarak "tepat satu orang di antara" bisa ke dua arah.</li>
+</ul></div>
+
+<h2>Latihan</h2>
+<div class="latihan" data-kunci="C">
+<p class="soal">Enam warga, yaitu Arif, Bella, Cahya, Doni, Elsa, dan Farid, mengantre di loket dari nomor 1 sampai 6. Ketentuannya:
+1. Elsa mendapat nomor 4.
+2. Arif mengantre tepat di depan Bella.
+3. Di antara Cahya dan Doni terdapat tepat satu orang.
+4. Farid tidak mendapat nomor 1.
+Manakah urutan antrean yang memenuhi semua ketentuan (dari nomor 1 ke nomor 6)?</p>
+<ol class="opsi">
+<li>Cahya – Farid – Doni – Arif – Bella – Elsa</li>
+<li>Doni – Farid – Cahya – Elsa – Bella – Arif</li>
+<li>Arif – Bella – Doni – Elsa – Cahya – Farid</li>
+<li>Doni – Arif – Bella – Elsa – Cahya – Farid</li>
+<li>Farid – Arif – Bella – Elsa – Cahya – Doni</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: C lolos semua. Elsa nomor 4, Arif (1) tepat di depan Bella (2), Doni (3) dan Cahya (5) berjarak satu orang, Farid nomor 6. Jalur tercepat: ketentuan 1 mencoret A (Elsa nomor 6). Ketentuan 2 mencoret B (Bella di depan Arif). Ketentuan 3 mencoret D (Doni nomor 1 dan Cahya nomor 5 berjarak tiga orang, bukan satu) dan E (Cahya nomor 5 dan Doni nomor 6 menempel). E juga melanggar ketentuan 4 karena Farid nomor 1.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Enam pegawai, yaitu Galih, Heni, Indra, Jihan, Kevin, dan Lusi, dijadwalkan piket Senin sampai Sabtu, satu orang setiap hari. Ketentuannya:
+1. Heni piket hari Rabu.
+2. Kevin piket lebih awal daripada Heni.
+3. Indra dan Jihan tidak piket pada hari berurutan.
+4. Lusi piket pada hari pertama atau terakhir.
+5. Galih piket lebih awal daripada Jihan.
+Jika Galih piket hari Jumat, siapakah yang piket hari Senin?</p>
+<ol class="opsi">
+<li>Lusi</li>
+<li>Kevin</li>
+<li>Indra</li>
+<li>Jihan</li>
+<li>Galih</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: Galih Jumat dan Jihan harus setelah Galih, jadi Jihan Sabtu. Lusi harus di hari pertama atau terakhir; Sabtu sudah terisi, jadi Lusi Senin. Sisa Selasa dan Kamis untuk Kevin dan Indra; Kevin harus sebelum Rabu, jadi Kevin Selasa, Indra Kamis. Cek: Indra (Kamis) dan Jihan (Sabtu) tidak berurutan. Susunan: Lusi – Kevin – Heni – Indra – Galih – Jihan. Jalur tercepat: syarat "jika" mendorong Jihan ke Sabtu, lalu Lusi terdorong ke Senin. Kenapa B dan C menggoda: tanpa syarat "jika", Kevin atau Indra memang bisa piket Senin.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Enam pegawai, yaitu Mira, Nico, Oscar, Putu, Rosa, dan Sinta, mendapat giliran presentasi ke-1 sampai ke-6. Ketentuannya:
+1. Mira tampil lebih awal daripada Oscar.
+2. Putu tampil tepat sebelum Rosa.
+3. Sinta mendapat giliran ke-4.
+4. Nico dan Oscar tidak tampil berurutan langsung.
+5. Mira tidak mendapat giliran ke-1.
+Pernyataan manakah yang pasti benar?</p>
+<ol class="opsi">
+<li>Oscar mendapat giliran ke-6.</li>
+<li>Nico mendapat giliran ke-1.</li>
+<li>Mira tampil lebih awal daripada Putu.</li>
+<li>Oscar mendapat giliran ke-2.</li>
+<li>Nico tampil lebih awal daripada Oscar.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: Mira paling awal ke-2, jadi Oscar paling awal ke-3, dan Oscar bukan ke-4 (Sinta). Jika Oscar ke-3: Mira ke-2, Nico tidak boleh di 2 atau 4, jadi Nico ke-1 (blok PR di 5–6). Jika Oscar ke-5: kotak 6 tidak bisa diisi siapa pun (Nico menempel Oscar, Mira harus sebelum Oscar, blok PR terhalang), gugur. Jika Oscar ke-6: Nico tidak boleh ke-5, jadi Nico di 1–3. Ada tiga susunan sah: Nico – Mira – Oscar – Sinta – Putu – Rosa, Nico – Putu – Rosa – Sinta – Mira – Oscar, dan Putu – Rosa – Nico – Sinta – Mira – Oscar. Di ketiganya Nico selalu sebelum Oscar. Jalur tercepat: uji opsi pada dua susunan sah yang berbeda; A, B, C gugur di salah satunya. D tidak mungkin karena Oscar paling awal ke-3.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Enam pegawai, yaitu Bima, Cici, Dewi, Erik, Fani, dan Gani, dijadwalkan piket Senin sampai Sabtu, satu orang setiap hari. Ketentuannya:
+1. Dewi piket hari Rabu.
+2. Cici piket tepat sehari sebelum Dewi.
+3. Bima piket lebih awal daripada Cici.
+4. Erik piket lebih awal daripada Gani.
+5. Erik dan Gani tidak piket pada hari berurutan.
+Siapakah yang piket hari Jumat?</p>
+<ol class="opsi">
+<li>Erik</li>
+<li>Fani</li>
+<li>Gani</li>
+<li>Bima</li>
+<li>Cici</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: Dewi Rabu, Cici Selasa, Bima harus sebelum Cici, jadi Bima Senin. Tiga hari pertama terkunci. Sisa Kamis, Jumat, Sabtu untuk Erik, Fani, Gani. Erik dan Gani tidak boleh menempel, jadi mereka di Kamis dan Sabtu; Erik lebih awal, jadi Erik Kamis dan Gani Sabtu. Fani di Jumat. Jalur tercepat: tiga slot berurutan + dua orang yang tidak boleh menempel = keduanya di ujung, orang ketiga di tengah. Kenapa A menggoda: hanya memakai "Erik sebelum Gani" tanpa "tidak berurutan".</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Enam orang, yaitu Hasan, Ira, Joni, Kiki, Lala, dan Maman, duduk mengelilingi meja bundar dengan enam kursi yang berjarak sama. Ketentuannya:
+1. Hasan duduk berhadapan dengan Ira.
+2. Joni duduk di sebelah Hasan.
+3. Kiki tidak duduk di sebelah Ira.
+4. Lala duduk di sebelah Kiki.
+5. Maman tidak duduk di sebelah Hasan.
+Siapakah yang duduk berhadapan dengan Joni?</p>
+<ol class="opsi">
+<li>Hasan</li>
+<li>Ira</li>
+<li>Kiki</li>
+<li>Lala</li>
+<li>Maman</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: tetapkan Hasan di kursi 1, maka Ira di kursi 4. Tetangga Hasan adalah kursi 2 dan 6; tetangga Ira adalah kursi 3 dan 5. Joni di salah satu tetangga Hasan, misalnya kursi 2. Kursi 6 juga tetangga Hasan, jadi bukan untuk Maman; Kiki tidak boleh di 3 atau 5 (tetangga Ira). Maka Kiki di kursi 6. Lala harus di sebelah Kiki: kursi 5 (kursi 1 sudah Hasan). Maman di kursi 3. Joni (kursi 2) berhadapan dengan kursi 5, yaitu Lala. Jika Joni di kursi 6, hasilnya bayangan cermin dan Joni tetap berhadapan dengan Lala. Jalur tercepat: Kiki adalah satu-satunya yang bisa mengisi kursi tetangga Hasan yang tersisa.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Tiga petugas, yaitu Rani, Sigit, dan Tia, masing-masing menangani satu layanan berbeda (KTP, KK, atau akta kelahiran) pada satu hari berbeda (Senin, Selasa, atau Rabu). Ketentuannya:
+1. Rani tidak menangani KTP dan tidak bertugas hari Senin.
+2. Petugas layanan KK bertugas hari Selasa.
+3. Sigit bertugas hari Rabu.
+4. Tia tidak menangani akta kelahiran.
+Pernyataan yang benar adalah ....</p>
+<ol class="opsi">
+<li>Sigit menangani KK.</li>
+<li>Rani menangani akta kelahiran pada hari Selasa.</li>
+<li>Tia menangani KTP pada hari Senin.</li>
+<li>Tia menangani KK pada hari Selasa.</li>
+<li>Rani bertugas hari Rabu.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: buat tabel silang. Sigit Rabu. Rani bukan Senin, jadi Rani Selasa, Tia Senin. Petugas KK bertugas Selasa, jadi Rani menangani KK. Tia bukan akta, jadi Tia KTP, Sigit akta. Hasil: Rani KK Selasa, Sigit akta Rabu, Tia KTP Senin. Jalur tercepat: kunci kolom hari lebih dulu (dua ketentuan langsung menyebut hari), lalu ketentuan 2 menghubungkan hari ke layanan. A salah karena Sigit bertugas Rabu, bukan Selasa. B salah karena layanan hari Selasa pasti KK. D salah karena Tia bertugas Senin.</p></div></div>
+
+<h2>Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Baca pertanyaan dulu: ada "jika"? Ditanya "pasti", "mungkin", atau "tidak mungkin"?</li>
+<li>Ubah ketentuan ke simbol: <code>R = 3</code>, blok <code>JH</code>, <code>R _ C</code>, <code>P ∈ {1, 6}</code>, <code>W &lt; R</code>, <code>E ≠≠ T</code>.</li>
+<li>Urutan pakai: syarat "jika" → posisi pasti → blok → jarak tetap → pilihan terbatas → sebelum/sesudah → larangan.</li>
+<li>"Sebelum" boleh berjarak, "tepat sebelum" harus menempel. "Tidak berurutan" tidak mengatur siapa duluan.</li>
+<li>Uji opsi susunan: satu ketentuan dicek ke semua opsi, lalu ketentuan berikutnya. Setiap pengecoh melanggar satu ketentuan saja.</li>
+<li>Pasti benar = benar di semua susunan sah. Satu contoh susunan tidak cukup.</li>
+<li>Tiga slot berurutan + dua orang tidak boleh menempel = dua orang itu di ujung.</li>
+<li>Melingkar: tetapkan satu orang di kursi 1; meja 6 kursi, berhadapan = selisih 3. Penugasan: tabel silang ✓/✗.</li>
+</ul></div>

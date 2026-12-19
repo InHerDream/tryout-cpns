@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berhitung Cepat, Perbandingan, dan Persentase | Materi SKD Pasti ASN</title>
+<meta name="description" content="Pecahan, desimal, akar, pangkat, trik perkalian, sudut jam, perbandingan senilai dan berbalik nilai, persentase, diskon bertingkat, untung rugi, dan bunga.">
+<link rel="canonical" href="https://pastiasn.id/materi/tiu-berhitung-persentase/">
+<meta property="og:title" content="Berhitung Cepat, Perbandingan, dan Persentase | Materi SKD Pasti ASN">
+<meta property="og:description" content="Pecahan, desimal, akar, pangkat, trik perkalian, sudut jam, perbandingan senilai dan berbalik nilai, persentase, diskon bertingkat, untung rugi, dan bunga.">
+<meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
+<meta name="theme-color" content="#f5f4ef">
+<script>try{if(localStorage.getItem("pasti-asn:tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap")}catch(e){}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--kertas:#f5f4ef;--putih:#fffdf8;--tinta:#2a4b6a;--redup:#5a6472;--garis:#c9d1da;--bidang:#e3e8ee;--emas:#e2ae56;--emas-muda:#fbefd9;--hijau:#2f7d4f;--hijau-muda:#e1f1e6;--merah:#b2473e;--merah-muda:#f8e3e0;--biru-muda:#e4edf6;--ungu:#6b4fa0;--ungu-muda:#ece6f6;--judul:"Nunito",system-ui,sans-serif;--teks:"Hanken Grotesk",system-ui,sans-serif;--bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);--bayang-2:0 2px 4px rgba(28,53,82,.05),0 18px 40px -16px rgba(28,53,82,.28);--cincin:0 0 0 1px rgba(42,75,106,.07)}
+html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--putih:#132238;--tinta:#e9eef4;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--emas-muda:#3a3020;--hijau:#7fd19c;--hijau-muda:#163626;--merah:#f0948b;--merah-muda:#3d1f1d;--biru-muda:#1b2d45;--ungu:#c3aef0;--ungu-muda:#2a2342;--bayang-1:0 1px 2px rgba(0,0,0,.3),0 8px 18px -8px rgba(0,0,0,.55);--bayang-2:0 2px 4px rgba(0,0,0,.3),0 20px 40px -14px rgba(0,0,0,.7);--cincin:0 0 0 1px rgba(233,238,244,.07)}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1.0625rem/1.7 var(--teks)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--judul);line-height:1.25;margin:0}
+.lebar{width:min(1180px,100% - 1.5rem);margin-inline:auto}
+/* kepala */
+.kepala{position:sticky;top:0;z-index:5;padding:.75rem 0 0;pointer-events:none}
+.pil{pointer-events:auto;width:min(1180px,100% - 1.5rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.4rem .45rem .4rem 1.05rem;border-radius:999px;background:color-mix(in srgb,var(--putih) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.merek{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.2rem var(--judul)}
+.merek img{width:36px;height:36px}
+.kanan{display:flex;align-items:center;gap:.4rem}
+.tautan{text-decoration:none;font-weight:600;padding:.5rem .8rem;border-radius:999px}
+.tautan:hover{background:var(--bidang)}
+.tema{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.tema:hover{background:var(--bidang)}
+.masuk{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--tinta);color:var(--kertas);font-weight:600;font-size:.97rem;text-decoration:none}
+@media (max-width:520px){.tautan{display:none}.masuk{padding:.4rem .8rem}}
+/* tata halaman */
+.tata{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.5rem;margin-block:1.5rem 2rem;align-items:start}
+@media (max-width:999px){.tata{grid-template-columns:1fr;gap:.75rem}}
+.samping{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1);padding:.9rem 1rem}
+@media (max-width:999px){.samping{position:static;max-height:none}}
+.menu-materi summary{cursor:pointer;font:800 1rem var(--judul);list-style:none;display:flex;justify-content:space-between}
+.menu-materi summary::after{content:"▾"}
+.menu-materi[open] summary::after{content:"▴"}
+.grup{margin-top:.9rem}
+.grup-judul{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--redup)}
+.grup ul{list-style:none;margin:.3rem 0 0;padding:0}
+.grup a{display:block;padding:.3rem .6rem;border-radius:10px;text-decoration:none;font-size:.95rem;line-height:1.35}
+.grup a:hover{background:var(--bidang)}
+.grup a[aria-current]{background:var(--tinta);color:var(--kertas);font-weight:600}
+.lembar{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.25rem,4.5vw,3rem);min-width:0}
+.remah{font-size:.9rem;color:var(--redup)}
+.remah span{margin-inline:.25rem}
+.label{display:inline-block;margin:.9rem 0 0;padding:.15rem .7rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.04em;background:var(--bidang)}
+.label.twk{background:#f6dfdc;color:#8a2f27}
+.label.tiu{background:#dce8f6;color:#1f4f86}
+.label.tkp{background:#dff0e3;color:#255e3a}
+.label.dasar{background:var(--emas-muda);color:#7a5413}
+html[data-tema=gelap] .label.twk{background:#43221f;color:#f3b4ad}
+html[data-tema=gelap] .label.tiu{background:#1d3352;color:#a9c9f0}
+html[data-tema=gelap] .label.tkp{background:#1a3a26;color:#9edcb2}
+html[data-tema=gelap] .label.dasar{color:#f0cf93}
+.lembar h1{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.5rem);margin-top:.5rem}
+.ringkas-atas{font-size:1.15rem;color:var(--redup);margin:.6rem 0 0}
+.info{font-size:.9rem;color:var(--redup);margin:.4rem 0 0}
+.daftar-isi{margin-top:1.5rem;padding:1rem 1.25rem;border-radius:16px;border:1px dashed var(--garis)}
+.daftar-isi p{margin:0;font-weight:600;font-size:.9rem}
+.daftar-isi ol{margin:.4rem 0 0;padding-left:1.2rem;columns:2;column-gap:2rem;font-size:.95rem}
+@media (max-width:640px){.daftar-isi ol{columns:1}}
+/* isi */
+.isi{margin-top:1rem}
+.isi h2{font-weight:800;font-size:clamp(1.35rem,3vw,1.6rem);margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--garis)}
+.isi h3{font-weight:800;font-size:1.15rem;margin-top:1.6rem}
+.isi h4{font-weight:800;font-size:1rem;margin-top:1rem}
+.isi p,.isi ul,.isi ol,.isi table{margin:.75rem 0 0}
+.isi ul,.isi ol{padding-left:1.3rem}
+.isi li+li{margin-top:.3rem}
+.isi code,.isi .rumus-baris{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.93em;background:var(--bidang);padding:.05rem .35rem;border-radius:6px}
+.isi .lead{font-size:1.12rem}
+.isi mark{background:var(--emas-muda);color:inherit;padding:0 .2rem;border-radius:4px}
+.tabel-bungkus{overflow-x:auto}
+.isi table{width:100%;border-collapse:collapse;font-size:.96rem}
+.isi th,.isi td{text-align:left;vertical-align:top;padding:.6rem .6rem;border-bottom:1px solid var(--garis)}
+.isi th{font-weight:600;background:var(--bidang)}
+.isi thead th:first-child{border-top-left-radius:10px}
+.isi thead th:last-child{border-top-right-radius:10px}
+/* kotak */
+.kotak{margin-top:1.25rem;padding:1rem 1.25rem;border-radius:16px;background:var(--bidang);border-left:5px solid var(--tinta)}
+.kotak>h3,.kotak>h4{margin-top:0;font-size:1.02rem;display:flex;gap:.5rem;align-items:center}
+.kotak>:first-child{margin-top:0}
+.kotak.inti{background:var(--biru-muda);border-color:#3c6fa5}
+.kotak.inti>h3::before{content:"💡"}
+.kotak.rumus{background:var(--emas-muda);border-color:var(--emas)}
+.kotak.rumus>h3::before{content:"🧮"}
+.kotak.jebakan{background:var(--merah-muda);border-color:var(--merah)}
+.kotak.jebakan>h3::before{content:"⚠️"}
+.kotak.tips{background:var(--hijau-muda);border-color:var(--hijau)}
+.kotak.tips>h3::before{content:"⚡"}
+.kotak.ingat{background:var(--ungu-muda);border-color:var(--ungu)}
+.kotak.ingat>h3::before{content:"📌"}
+.kotak.ringkas{background:var(--putih);border:2px solid var(--tinta);border-left-width:5px}
+.kotak.ringkas>h3::before{content:"✅"}
+/* dua jalur */
+.duajalur{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+@media (max-width:700px){.duajalur{grid-template-columns:1fr}}
+.jalur{border-radius:16px;padding:1rem 1.15rem;border:1.5px solid var(--garis)}
+.jalur>h4{margin:0 0 .3rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
+.jalur.lengkap>h4::before{content:"🧭 "}
+.jalur.cepat{border-color:var(--emas);background:var(--emas-muda)}
+.jalur.cepat>h4::before{content:"⚡ "}
+.jalur>:nth-child(2){margin-top:0}
+/* contoh soal & latihan */
+.contoh,.latihan{margin-top:1.4rem;border-radius:18px;padding:1.1rem 1.25rem;border:1.5px solid var(--garis);background:var(--kertas)}
+.contoh::before,.latihan::before{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.contoh::before{content:"Contoh dibahas";background:var(--bidang)}
+.latihan::before{content:"Latihan · klik jawabanmu";background:var(--tinta);color:var(--kertas)}
+.contoh .soal,.latihan .soal{margin-top:.2rem;font-weight:600;white-space:pre-line}
+.contoh ol.opsi{list-style:upper-alpha}
+.latihan ol.opsi{list-style:none;padding:0;display:grid;gap:.5rem}
+.latihan ol.opsi li+li{margin-top:0}
+.pilih{width:100%;display:flex;gap:.75rem;align-items:flex-start;text-align:left;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--garis);background:var(--putih);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.pilih:hover:not(:disabled){border-color:var(--tinta)}
+.pilih:disabled{cursor:default}
+.pilih .huruf{flex:none;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:var(--bidang);font-weight:600;font-size:.9rem}
+.pilih .teks-opsi{flex:1}
+.pilih .skor{flex:none;font-weight:600;font-size:.85rem;padding:.1rem .55rem;border-radius:999px;background:var(--bidang)}
+.pilih.benar{border-color:var(--hijau);background:var(--hijau-muda)}
+.pilih.benar .huruf{background:var(--hijau);color:#fff}
+.pilih.salah{border-color:var(--merah);background:var(--merah-muda)}
+.pilih.salah .huruf{background:var(--merah);color:#fff}
+.pilih.dipilih{border-color:var(--emas);background:var(--emas-muda)}
+.hasil{font-weight:600;margin:.75rem 0 0}
+.hasil:empty{display:none}
+.hasil.ok{color:var(--hijau)}
+.hasil.kurang{color:var(--merah)}
+.penjelasan{display:none;margin-top:.6rem;padding:.9rem 1rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis)}
+.penjelasan.tampil{display:block}
+.penjelasan>:first-child{margin-top:0}
+.ulang{display:none;margin-top:.75rem;border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-size:.92rem;cursor:pointer;padding:.3rem 0}
+.latihan.terjawab .ulang{display:inline-block}
+details.bahas{margin-top:.8rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis);padding:.6rem 1rem}
+details.bahas summary{cursor:pointer;font-weight:600}
+details.bahas[open] summary{margin-bottom:.4rem}
+/* diagram */
+figure.diagram{margin:1.25rem 0 0;padding:1rem;border-radius:16px;background:var(--putih);border:1px solid var(--garis);text-align:center;overflow-x:auto}
+figure.diagram svg{max-width:100%;height:auto;color:var(--tinta)}
+figure.diagram figcaption{font-size:.9rem;color:var(--redup);margin-top:.5rem}
+.langkah{counter-reset:l;list-style:none;padding-left:0!important}
+.langkah>li{counter-increment:l;position:relative;padding-left:2.4rem}
+.langkah>li::before{content:counter(l);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--tinta);color:var(--kertas);display:grid;place-items:center;font-weight:600;font-size:.85rem}
+/* ajakan & navigasi */
+.ajak{margin-top:2.5rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.25rem 1.4rem;border-radius:20px;background:var(--tinta);color:var(--kertas)}
+.ajak p{margin:0}
+.ajak-judul{font:800 1.15rem var(--judul)}
+.tombol{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.3rem;border-radius:999px;background:var(--emas);color:#1d2a38;font-weight:600;text-decoration:none}
+.lanjut{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.lanjut a{display:block;padding:.9rem 1.1rem;border-radius:16px;border:1.5px solid var(--garis);text-decoration:none;font-weight:600;line-height:1.35}
+.lanjut a:hover{border-color:var(--tinta)}
+.lanjut a span{display:block;font-size:.8rem;font-weight:400;color:var(--redup)}
+.lanjut .sesudah{text-align:right}
+@media (max-width:560px){.lanjut{grid-template-columns:1fr}.lanjut .sesudah{text-align:left}}
+/* indeks */
+.indeks{margin-block:1.5rem 3rem}
+.pembuka{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.5rem,5vw,3.25rem)}
+.pembuka h1{font-weight:800;font-size:clamp(2rem,5.5vw,3.2rem);margin-top:.6rem;max-width:18ch}
+.pembuka>p{max-width:62ch;font-size:1.12rem}
+.angka{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.25rem}
+.angka b{display:block;font:800 2rem var(--judul)}
+.angka span{color:var(--redup);font-size:.92rem}
+.grup-indeks{margin-top:2.25rem}
+.grup-indeks h2{font-weight:800;font-size:1.45rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.grup-indeks h2 .label{margin:0}
+.kartu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.kartu{display:flex;flex-direction:column;gap:.4rem;padding:1.15rem 1.25rem;border-radius:20px;background:var(--putih);box-shadow:var(--cincin),var(--bayang-1);text-decoration:none;transition:transform .15s}
+.kartu:hover{transform:translateY(-2px)}
+.kartu-judul{font:800 1.1rem/1.3 var(--judul)}
+.kartu-isi{color:var(--redup);font-size:.95rem;line-height:1.5;flex:1}
+.kartu-info{font-size:.82rem;font-weight:600}
+.kaki{padding:1rem 0 2.5rem;color:var(--redup);font-size:.93rem}
+.kaki p{margin:.5rem 0 0;max-width:80ch}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}}
+</style>
+</head>
+<body>
+<header class="kepala"><div class="pil"><a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="36" height="36">Pasti ASN</a><nav class="kanan"><a class="tautan" href="/materi/">Materi</a><button class="tema" type="button" aria-label="Ganti tema terang atau gelap"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="masuk" href="/app/">Coba tryout</a></nav></div></header>
+<div class="tata lebar">
+<aside class="samping" aria-label="Semua materi"><details class="menu-materi"><summary>Semua materi</summary><div class="grup"><p class="grup-judul">Mulai di sini</p><ul><li><a href="/materi/strategi-skd/">Strategi SKD</a></li></ul></div><div class="grup"><p class="grup-judul">TWK: Tes Wawasan Kebangsaan</p><ul><li><a href="/materi/twk-nasionalisme/">Nasionalisme</a></li><li><a href="/materi/twk-integritas/">Integritas</a></li><li><a href="/materi/twk-bela-negara/">Bela Negara</a></li><li><a href="/materi/twk-empat-konsensus/">Empat Konsensus</a></li><li><a href="/materi/twk-bahasa-indonesia/">Bahasa Indonesia</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Verbal</p><ul><li><a href="/materi/tiu-silogisme/">Silogisme</a></li><li><a href="/materi/tiu-penalaran-analitis/">Penalaran analitis</a></li><li><a href="/materi/tiu-penalaran-induktif/">Penalaran induktif</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Numerik</p><ul><li><a href="/materi/tiu-deret/">Deret</a></li><li><a href="/materi/tiu-berhitung-persentase/" aria-current="page">Berhitung &amp; Persentase</a></li><li><a href="/materi/tiu-perbandingan-kuantitatif/">Perbandingan kuantitatif</a></li><li><a href="/materi/tiu-soal-cerita/">Soal Cerita</a></li><li><a href="/materi/tiu-himpunan-peluang/">Himpunan &amp; Peluang</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Figural</p><ul><li><a href="/materi/tiu-analogi-gambar/">Analogi gambar</a></li><li><a href="/materi/tiu-serial-gambar/">Serial gambar</a></li><li><a href="/materi/tiu-matriks-gambar/">Matriks gambar</a></li></ul></div><div class="grup"><p class="grup-judul">TKP: Tes Karakteristik Pribadi</p><ul><li><a href="/materi/tkp-pelayanan-publik/">Pelayanan Publik</a></li><li><a href="/materi/tkp-jejaring-kerja/">Jejaring Kerja</a></li><li><a href="/materi/tkp-sosial-budaya/">Sosial Budaya</a></li><li><a href="/materi/tkp-teknologi-informasi/">Teknologi informasi</a></li><li><a href="/materi/tkp-profesionalisme/">Profesionalisme</a></li><li><a href="/materi/tkp-antiradikalisme/">Antiradikalisme</a></li></ul></div></details></aside>
+<main class="lembar">
+<nav class="remah" aria-label="Lokasi"><a href="/materi/">Materi</a> <span>›</span> TIU Numerik</nav>
+<p class="label tiu">TIU · Numerik</p>
+<h1>Berhitung Cepat, Perbandingan, dan Persentase</h1>
+<p class="ringkas-atas">Pecahan, desimal, akar, pangkat, trik perkalian, sudut jam, perbandingan senilai dan berbalik nilai, persentase, diskon bertingkat, untung rugi, dan bunga.</p>
+<p class="info">± 13 menit baca · Muncul ±4 soal per paket</p>
+<nav class="daftar-isi" aria-label="Daftar isi"><p>Di halaman ini</p><ol><li><a href="#b1">Padanan pecahan, desimal, dan persen</a></li><li><a href="#b2">Akar, pangkat, dan trik perkalian</a></li><li><a href="#b3">Perbandingan</a></li><li><a href="#b4">Persentase: selalu tanya &quot;persen dari apa?&quot;</a></li><li><a href="#b5">Cara menjawab</a></li><li><a href="#b6">Contoh dibahas</a></li><li><a href="#b7">Jebakan yang sering muncul</a></li><li><a href="#b8">Latihan</a></li><li><a href="#b9">Ringkasan satu layar</a></li></ol></nav>
+<article class="isi">
+<p class="lead">Soal berhitung SKD jarang sulit secara konsep. Yang membuat peserta kehilangan poin adalah <b>waktu</b> dan <b>salah basis</b>. Halaman ini membekalimu dua hal: padanan angka yang membuat hitungan selesai di kepala, dan aturan "persen dari apa" yang membuatmu tidak terkecoh. Soalnya terbagi dua: berhitung sederhana (operasi campuran, akar, pangkat, sudut jam) serta perbandingan dan persentase.</p>
+
+<h2 id="b1">Padanan pecahan, desimal, dan persen</h2>
+<p>Hampir semua soal operasi campuran memakai angka "ramah" yang bisa langsung diubah ke pecahan sederhana. Hafalkan tabel ini, maka 0,375 × 64 menjadi 3/8 × 64 = 24 tanpa coretan panjang.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Pecahan</th><th>Desimal</th><th>Persen</th><th>Pecahan</th><th>Desimal</th><th>Persen</th></tr></thead>
+<tbody>
+<tr><td>1/2</td><td>0,5</td><td>50%</td><td>1/8</td><td>0,125</td><td>12,5%</td></tr>
+<tr><td>1/4</td><td>0,25</td><td>25%</td><td>3/8</td><td>0,375</td><td>37,5%</td></tr>
+<tr><td>3/4</td><td>0,75</td><td>75%</td><td>5/8</td><td>0,625</td><td>62,5%</td></tr>
+<tr><td>1/5</td><td>0,2</td><td>20%</td><td>7/8</td><td>0,875</td><td>87,5%</td></tr>
+<tr><td>1/3</td><td>0,333...</td><td>33⅓%</td><td>1/6</td><td>0,1666...</td><td>16⅔%</td></tr>
+<tr><td>2/3</td><td>0,666...</td><td>66⅔%</td><td>1/20</td><td>0,05</td><td>5%</td></tr>
+</tbody></table></div>
+<div class="kotak rumus"><h3>Urutan operasi (wajib)</h3>
+<p>Kurung dulu, lalu pangkat dan akar, lalu kali dan bagi (dari kiri), terakhir tambah dan kurang (dari kiri). Hitung setiap suku terpisah, tulis hasilnya, baru gabungkan dengan tanda masing-masing.</p></div>
+
+<h2 id="b2">Akar, pangkat, dan trik perkalian</h2>
+<div class="kotak rumus"><h3>Aturan pangkat dan akar</h3>
+<ul>
+<li><code>aᵐ × aⁿ = aᵐ⁺ⁿ</code>, <code>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</code>, <code>(aᵐ)ⁿ = aᵐⁿ</code>, <code>a⁰ = 1</code>, <code>a⁻ⁿ = 1/aⁿ</code>.</li>
+<li><code>√(a × b) = √a × √b</code>. Contoh: √72 = √36 × √2 = 6√2.</li>
+<li><code>a^(1/2) = √a</code>, <code>a^(1/3) = ∛a</code>. Contoh: 27^(2/3) = (∛27)² = 9.</li>
+</ul></div>
+<div class="kotak tips"><h3>Menebak akar kuadrat bilangan besar</h3>
+<p>Contoh √1.296. <b>Langkah 1:</b> buang dua digit terakhir, sisa 12. Kuadrat terbesar yang ≤ 12 adalah 9 = 3², jadi puluhannya 3. <b>Langkah 2:</b> angka satuan 6 hanya muncul dari 4² = 16 atau 6² = 36, jadi calonnya 34 atau 36. <b>Langkah 3:</b> 35² = 1.225 &lt; 1.296, jadi pilih yang lebih besar: 36.</p></div>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Trik</th><th>Cara</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>Kali 5</td><td>Bagi 2, lalu kali 10</td><td>46 × 5 = 23 × 10 = 230</td></tr>
+<tr><td>Kali 25</td><td>Bagi 4, lalu kali 100</td><td>48 × 25 = 12 × 100 = 1.200</td></tr>
+<tr><td>Kali 11 (dua digit)</td><td>Tulis digit depan dan belakang, sisipkan jumlah keduanya</td><td>53 × 11 = 5(5+3)3 = 583</td></tr>
+<tr><td>Kali 99</td><td>Kali 100, kurangi angka itu</td><td>37 × 99 = 3.700 − 37 = 3.663</td></tr>
+<tr><td>Kuadrat berakhiran 5</td><td>Digit depan × (digit depan + 1), tempel 25</td><td>45² = (4 × 5) lalu 25 = 2.025</td></tr>
+<tr><td>Selisih kuadrat</td><td><code>a² − b² = (a + b)(a − b)</code></td><td>53² − 47² = 100 × 6 = 600</td></tr>
+</tbody></table></div>
+
+<h3>Sudut jarum jam</h3>
+<p>Jarum menit bergerak 6° per menit. Jarum jam bergerak 30° per jam <b>dan 0,5° per menit</b>. Banyak peserta lupa bagian kedua.</p>
+<div class="kotak rumus"><h3>Rumus sudut jam</h3>
+<p><code>Sudut = |30 × jam − 5,5 × menit|</code>. Jika hasilnya lebih dari 180°, sudut terkecilnya 360° dikurangi hasil itu.</p></div>
+
+<h2 id="b3">Perbandingan</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Jenis</th><th>Ciri</th><th>Rumus</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><b>Senilai</b></td><td>Satu naik, yang lain ikut naik</td><td><code>a₁/b₁ = a₂/b₂</code></td><td>Banyak rim kertas dan harganya</td></tr>
+<tr><td><b>Berbalik nilai</b></td><td>Satu naik, yang lain turun</td><td><code>a₁ × b₁ = a₂ × b₂</code></td><td>Banyak pekerja dan lama pekerjaan</td></tr>
+</tbody></table></div>
+<div class="kotak inti"><h3>Perbandingan berantai: samakan suku tengah</h3>
+<p>A : B = 2 : 3 dan B : C = 4 : 5. B muncul di dua perbandingan dengan angka berbeda (3 dan 4). Samakan B memakai KPK 3 dan 4 = 12: A : B = 8 : 12, B : C = 12 : 15. Jadi <mark>A : B : C = 8 : 12 : 15</mark>. Baru setelah itu bagi total.</p></div>
+<div class="kotak inti"><h3>Perbandingan umur</h3>
+<p>Misalkan umur sekarang <code>ak</code> dan <code>bk</code>. "n tahun lalu" berarti kurangi n pada <b>kedua</b> orang, "n tahun lagi" berarti tambah n pada keduanya. Selisih umur dua orang tidak pernah berubah. Cara cepat: uji pilihan. Umur sekarang harus kelipatan angka perbandingannya.</p></div>
+
+<h2 id="b4">Persentase: selalu tanya "persen dari apa?"</h2>
+<div class="kotak rumus"><h3>Rumus inti persentase</h3>
+<ul>
+<li><b>Bagian = persen × basis.</b> Perubahan persen = (baru − lama) ÷ <b>lama</b> × 100%.</li>
+<li><b>Faktor pengali:</b> naik p% artinya × (1 + p/100). Turun p% artinya × (1 − p/100).</li>
+<li><b>Perubahan berturut-turut dikalikan</b>, tidak dijumlahkan. Naik 25% lalu turun 20%: 1,25 × 0,8 = 1, jadi tidak berubah.</li>
+<li><b>Diskon bertingkat</b> 30% + 20% = 0,7 × 0,8 = 0,56 dari harga, jadi diskon total 44%, bukan 50%.</li>
+</ul></div>
+<div class="kotak rumus"><h3>Untung dan rugi</h3>
+<ul>
+<li>Persen untung/rugi <b>selalu dihitung dari harga beli</b> (modal).</li>
+<li>Harga jual = harga beli × (1 + untung%) atau × (1 − rugi%).</li>
+<li>Mencari harga beli dari harga jual: <code>beli = jual ÷ (1 + untung%)</code>. Jangan dikurangi untung% dari harga jual.</li>
+<li>Dua barang dijual dengan harga sama, satu untung p% dan satu rugi p%: hasil gabungannya <mark>selalu rugi</mark>.</li>
+</ul></div>
+<div class="kotak rumus"><h3>Bunga tunggal dan pajak bunga</h3>
+<p><code>Bunga = modal × bunga per tahun × (bulan/12)</code>. Pajak dipotong <b>dari bunganya saja</b>, bukan dari modal. Bunga bersih = bunga × (1 − pajak%). Perhatikan satuan waktu: bunga per tahun, waktu sering dalam bulan.</p></div>
+<div class="kotak inti"><h3>Kelompok yang tidak berubah</h3>
+<p>Soal "persentase laki-laki 60%, lalu masuk 30 pegawai perempuan, persentase laki-laki menjadi 45%". Kuncinya: <b>banyak laki-laki tetap</b>. Tulis 0,6N = 0,45(N + 30), lalu selesaikan. Atau uji pilihan.</p></div>
+
+<h2 id="b5">Cara menjawab</h2>
+<ol class="langkah">
+<li><b>Baca kalimat tanya paling akhir.</b> Siapa (orang mana), kapan (sekarang atau dulu), sebelum atau sesudah perubahan.</li>
+<li><b>Ubah angka ke bentuk ramah</b>: persen ke pecahan, perubahan ke faktor pengali.</li>
+<li><b>Tentukan basis atau besaran tetap</b>: harga beli, harga sebelum naik, kelompok yang tidak berubah, selisih umur.</li>
+<li><b>Hitung per suku, lalu gabungkan.</b> Periksa tanda setiap suku.</li>
+<li><b>Uji pilihan bila persamaannya panjang.</b> Coba opsi tengah dulu, lalu naik atau turun.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Misalkan nilai awal 100 (untuk persentase) atau variabel k (untuk perbandingan). Susun persamaan dari setiap kalimat soal, selesaikan, lalu cocokkan dengan yang ditanya.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kalikan faktor (1,2 × 0,8 = 0,96), pakai padanan pecahan (37,5% = 3/8), dan uji pilihan dengan syarat kelipatan. Satu opsi biasanya langsung cocok.</p></div>
+</div>
+
+<h2 id="b6">Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Hasil dari 37,5% × 64 + 0,125 × 72 − 3/4 × 28 adalah ....</p>
+<ol class="opsi"><li>33</li><li>54</li><li>−12</li><li>12</li><li>21</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>37,5% × 64 = 0,375 × 64 = 24. 0,125 × 72 = 9. 3/4 × 28 = 21. Hasil: 24 + 9 − 21 = 12.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>37,5% = 3/8, jadi 64 ÷ 8 × 3 = 24. 0,125 = 1/8, jadi 72 ÷ 8 = 9. 28 ÷ 4 × 3 = 21. Semua di kepala.</p></div>
+</div>
+<p>Kenapa A salah: suku terakhir terlewat. B mengubah tanda kurang menjadi tambah.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Sudut terkecil yang dibentuk jarum jam dan jarum menit pada pukul 08.20 adalah ....</p>
+<ol class="opsi"><li>130°</li><li>120°</li><li>230°</li><li>140°</li><li>110°</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: A.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Jarum menit di 20 × 6° = 120°. Jarum jam di 8 × 30° + 20 × 0,5° = 250°. Selisih 130°, kurang dari 180°, jadi itulah sudut terkecil.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>|30 × 8 − 5,5 × 20| = |240 − 110| = 130°.</p></div>
+</div>
+<p>Kenapa B salah: lupa jarum jam bergeser 0,5° per menit (jarum jam dianggap tepat di angka 8). C adalah sudut besar, bukan sudut terkecil.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Anggaran Rp210 juta dibagi ke Bidang A, B, dan C. Perbandingan A : B = 2 : 3 dan B : C = 4 : 5. Anggaran Bidang C adalah ....</p>
+<ol class="opsi"><li>Rp105 juta</li><li>Rp72 juta</li><li>Rp48 juta</li><li>Rp75 juta</li><li>Rp90 juta</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: E.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Samakan B (KPK 3 dan 4 = 12): A : B : C = 8 : 12 : 15, total 35 bagian. Satu bagian = 210 ÷ 35 = 6 juta. C = 15 × 6 = Rp90 juta.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kalikan silang: A : B : C = (2 × 4) : (3 × 4) : (3 × 5) = 8 : 12 : 15. C = 15/35 × 210 = 90.</p></div>
+</div>
+<p>Kenapa A salah: menggabungkan 2 : 3 dan 5 tanpa menyamakan suku tengah (2 : 3 : 5). B adalah anggaran Bidang B.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Sebuah koperasi pegawai menjual dua printer dengan harga masing-masing Rp600.000. Printer pertama untung 20%, printer kedua rugi 20%. Secara keseluruhan koperasi ....</p>
+<ol class="opsi"><li>impas</li><li>rugi Rp50.000</li><li>untung Rp50.000</li><li>rugi Rp48.000</li><li>rugi Rp100.000</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Harga beli printer 1 = 600.000 ÷ 1,2 = 500.000. Harga beli printer 2 = 600.000 ÷ 0,8 = 750.000. Total beli 1.250.000, total jual 1.200.000. Rugi Rp50.000.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Harga jual sama, untung p% dan rugi p%: pasti rugi. Tinggal hitung dua harga beli.</p></div>
+</div>
+<p>Kenapa A salah: persentasenya sama tetapi basisnya berbeda (500.000 dan 750.000), jadi tidak saling meniadakan.</p>
+</details></div>
+
+<h2 id="b7">Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Enam pengecoh di soal berhitung</h3>
+<ul>
+<li><b>Salah hitung:</b> jebakan paling banyak. Salah menggeser koma persen atau salah mengubah pecahan.</li>
+<li><b>Salah tanda:</b> tanda operasi terakhir terlewat atau berubah dari kurang menjadi tambah. Juga "10 tahun lalu" dihitung sebagai tambah.</li>
+<li><b>Konsep keliru:</b> mengurangkan persentase langsung (naik 25% turun 20% dianggap naik 5%), atau persentase untung dihitung dari harga jual.</li>
+<li><b>Informasi pengganggu:</b> opsi berisi angka benar untuk orang lain, waktu lain, atau keadaan sesudah, padahal yang ditanya sebelum.</li>
+<li><b>Pola sebagian:</b> bunga benar tetapi pajak terlewat, jarum jam tanpa pergeseran 0,5° per menit, perbandingan berantai tanpa menyamakan suku tengah.</li>
+<li><b>Tampak normatif:</b> jawaban "impas" atau "tidak berubah" yang terdengar adil padahal hitungannya tidak demikian. Hitung dulu, jangan menebak dari kesan.</li>
+</ul></div>
+
+<h2 id="b8">Latihan</h2>
+<div class="latihan" data-kunci="B">
+<p class="soal">Hasil dari √1.296 + 15² − 2³ × 7 adalah ....</p>
+<ol class="opsi"><li>261</li><li>205</li><li>213</li><li>1.771</li><li>197</li></ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: √1.296 = 36, 15² = 225, 2³ × 7 = 8 × 7 = 56. Hasil 36 + 225 − 56 = 205. Jalur tercepat: pakai trik tebak akar (puluhan 3, satuan 4 atau 6, pilih 36). Kenapa A salah: suku terakhir terlewat. D menjumlahkan dulu lalu mengalikan (melanggar urutan operasi): (261 − 8) × 7.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Pekerjaan input data arsip dapat diselesaikan 12 petugas dalam 15 hari. Jika dikerjakan 18 petugas dengan kecepatan kerja yang sama, pekerjaan selesai dalam ....</p>
+<ol class="opsi"><li>22,5 hari</li><li>12 hari</li><li>9 hari</li><li>10 hari</li><li>20 hari</li></ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: berbalik nilai, 12 × 15 = 18 × t, t = 180 ÷ 18 = 10 hari. Jalur tercepat: petugas jadi 1,5 kali, waktu jadi 15 ÷ 1,5 = 10. Kenapa A salah: memakai perbandingan senilai (lebih banyak petugas malah lebih lama, tidak masuk akal).</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Perbandingan umur Dina dan Eko saat ini 3 : 5. Enam tahun yang lalu, perbandingan umur mereka 1 : 2. Umur Dina saat ini adalah ....</p>
+<ol class="opsi"><li>18 tahun</li><li>30 tahun</li><li>12 tahun</li><li>24 tahun</li><li>36 tahun</li></ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: Dina 3k, Eko 5k. (3k − 6) : (5k − 6) = 1 : 2, maka 6k − 12 = 5k − 6, k = 6. Dina = 18 tahun. Jalur tercepat: umur Dina kelipatan 3. Coba 18: Eko 30, enam tahun lalu 12 : 24 = 1 : 2. Cocok. Kenapa B salah: itu umur Eko. C adalah umur Dina enam tahun lalu. D menambah 6 tahun, padahal kejadiannya di masa lalu.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Di sebuah kantor kecamatan, 60% pegawainya laki-laki. Setelah 30 pegawai perempuan baru bergabung (tidak ada yang keluar), persentase pegawai laki-laki menjadi 45%. Jumlah pegawai sebelum penambahan adalah ....</p>
+<ol class="opsi"><li>120 orang</li><li>60 orang</li><li>90 orang</li><li>54 orang</li><li>200 orang</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: laki-laki tetap, 0,6N = 0,45(N + 30). 0,15N = 13,5, N = 90. Jalur tercepat: uji pilihan. 60% × 90 = 54 laki-laki, 54 ÷ 120 = 45%. Cocok. Kenapa A salah: itu jumlah sesudah penambahan. D adalah banyak pegawai laki-laki.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Seorang pegawai menabung Rp6.000.000 dengan bunga tunggal 8% per tahun. Pajak bunga 20%. Bunga bersih yang ia terima setelah 6 bulan adalah ....</p>
+<ol class="opsi"><li>Rp240.000</li><li>Rp384.000</li><li>Rp48.000</li><li>Rp6.192.000</li><li>Rp192.000</li></ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: bunga kotor = 6.000.000 × 8% × 6/12 = 240.000. Pajak 20% × 240.000 = 48.000. Bunga bersih 192.000. Jalur tercepat: 6.000.000 × 0,08 × 0,8 × 0,5 = 192.000. Kenapa A salah: pajak terlewat. B memakai waktu satu tahun. C adalah pajaknya. D adalah saldo akhir, bukan bunga bersih.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Sebuah lemari arsip dijual seharga Rp345.000 dan penjual memperoleh untung 15%. Harga beli lemari itu adalah ....</p>
+<ol class="opsi"><li>Rp293.250</li><li>Rp300.000</li><li>Rp396.750</li><li>Rp51.750</li><li>Rp310.500</li></ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: jual = beli × 1,15, jadi beli = 345.000 ÷ 1,15 = 300.000. Jalur tercepat: uji pilihan, 300.000 × 1,15 = 345.000. Kenapa A salah: mengurangi 15% dari harga jual, padahal untung dihitung dari harga beli. C menambah 15%. D hanya besar 15% dari harga jual.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Harga sebuah kursi kerja Rp450.000. Toko memberi diskon 30%, lalu diskon tambahan 20% dari harga setelah diskon pertama. Harga yang dibayar adalah ....</p>
+<ol class="opsi"><li>Rp225.000</li><li>Rp315.000</li><li>Rp198.000</li><li>Rp252.000</li><li>Rp360.000</li></ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: 450.000 × 0,7 = 315.000, lalu 315.000 × 0,8 = 252.000. Jalur tercepat: 0,7 × 0,8 = 0,56, dan 0,56 × 450.000 = 252.000. Kenapa A salah: diskon dijumlah menjadi 50%. B hanya diskon pertama. C menganggap diskon totalnya 56%, padahal 0,56 adalah sisa harga.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Sudut terkecil antara jarum jam dan jarum menit pada pukul 02.30 adalah ....</p>
+<ol class="opsi"><li>120°</li><li>90°</li><li>105°</li><li>255°</li><li>115°</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: jarum menit 30 × 6° = 180°. Jarum jam 2 × 30° + 30 × 0,5° = 75°. Selisih 105°. Jalur tercepat: |60 − 165| = 105°. Kenapa A salah: jarum jam dianggap diam di angka 2. D adalah sudut besarnya.</p></div></div>
+
+<h2 id="b9">Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>12,5% = 1/8, 37,5% = 3/8, 62,5% = 5/8, 87,5% = 7/8, 33⅓% = 1/3.</li>
+<li>Urutan operasi: kurung, pangkat/akar, kali/bagi, tambah/kurang. Hitung per suku, cek tanda.</li>
+<li>Sudut jam = |30 × jam − 5,5 × menit|, lebih dari 180° → 360° dikurangi.</li>
+<li>Senilai: bagi sama. Berbalik nilai: kali sama. Berantai: samakan suku tengah dengan KPK.</li>
+<li>Umur: n tahun lalu kurangi keduanya. Uji pilihan dengan syarat kelipatan.</li>
+<li>Perubahan berturut-turut dikalikan. Diskon 30% + 20% = 44%, bukan 50%.</li>
+<li>Untung/rugi dari harga beli. Beli = jual ÷ (1 + untung%). Jual sama, untung p% rugi p% → pasti rugi.</li>
+<li>Bunga = modal × % × bulan/12. Pajak hanya dari bunga.</li>
+<li>Cari besaran yang tetap. Baca ulang: siapa, kapan, sebelum atau sesudah.</li>
+</ul></div>
+</article>
+<div class="ajak"><div><p class="ajak-judul">Sudah paham? Uji dirimu dengan soal waktu nyata.</p><p>Kerjakan tryout SKD lengkap 110 soal, lalu lihat diagnosis subtes yang perlu dikejar.</p></div><a class="tombol" href="/app/">Mulai tryout</a></div>
+<nav class="lanjut" aria-label="Materi sebelum dan sesudah">
+<a class="sebelum" href="/materi/tiu-deret/"><span>Sebelumnya</span>Deret Angka dan Huruf</a>
+<a class="sesudah" href="/materi/tiu-perbandingan-kuantitatif/"><span>Berikutnya</span>Perbandingan Kuantitatif: Membandingkan P, Q, dan R</a>
+</nav>
+</main>
+</div><footer class="kaki"><div class="lebar">
+<p>Materi ini disusun tim Pasti ASN sebagai bahan belajar mandiri SKD CPNS. Pasti ASN adalah layanan latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Rujukan pasal dan aturan selalu cek ulang di sumber resmi.</p>
+<p><a href="/">Beranda</a> · <a href="/materi/">Materi Belajar</a> · <a href="/app/">Tryout</a> · <a href="/faq">FAQ</a> · <a href="/privasi">Kebijakan Privasi</a> · <a href="/kontak">Kontak</a></p>
+</div></footer>
+<script>(function(){
+var akar=document.documentElement;
+var t=document.querySelector('.tema');
+if(t)t.addEventListener('click',function(){var g=akar.getAttribute('data-tema')==='gelap';if(g)akar.removeAttribute('data-tema');else akar.setAttribute('data-tema','gelap');try{localStorage.setItem('pasti-asn:tema',g?'terang':'gelap')}catch(e){}});
+var m=document.querySelector('.menu-materi');
+if(m&&window.matchMedia('(min-width:1000px)').matches)m.open=true;
+var huruf='ABCDE';
+document.querySelectorAll('.latihan').forEach(function(l){
+  var kunci=l.getAttribute('data-kunci');
+  var skor={};
+  (l.getAttribute('data-skor')||'').split(',').forEach(function(p){var a=p.split(':');if(a.length===2)skor[a[0].trim()]=+a[1]});
+  var adaSkor=Object.keys(skor).length>0;
+  var pj=l.querySelector('.penjelasan');
+  var hasil=document.createElement('p');hasil.className='hasil';hasil.setAttribute('role','status');
+  if(pj)pj.parentNode.insertBefore(hasil,pj);else l.appendChild(hasil);
+  var tombol=[];
+  l.querySelectorAll('ol.opsi > li').forEach(function(li,i){
+    var h=huruf[i];
+    var b=document.createElement('button');b.type='button';b.className='pilih';
+    b.innerHTML='<span class="huruf">'+h+'</span><span class="teks-opsi">'+li.innerHTML+'</span>';
+    li.innerHTML='';li.appendChild(b);tombol.push({b:b,h:h});
+    b.addEventListener('click',function(){
+      if(l.classList.contains('terjawab'))return;
+      l.classList.add('terjawab');
+      tombol.forEach(function(x){
+        x.b.disabled=true;
+        if(adaSkor){var s=document.createElement('span');s.className='skor';s.textContent=skor[x.h];x.b.appendChild(s);if(skor[x.h]===5)x.b.classList.add('benar');}
+        else if(x.h===kunci)x.b.classList.add('benar');
+      });
+      if(adaSkor){var s5=skor[h]===5;b.classList.add(s5?'benar':'dipilih');hasil.textContent=s5?'Tepat, skor 5. Itu pilihan terbaik.':'Pilihanmu bernilai '+skor[h]+'. Pilihan skor 5 ditandai hijau.';hasil.className='hasil '+(s5?'ok':'kurang');}
+      else{var ok=h===kunci;if(!ok)b.classList.add('salah');hasil.textContent=ok?'Benar! Jawabannya '+kunci+'.':'Belum tepat. Jawaban benar: '+kunci+'.';hasil.className='hasil '+(ok?'ok':'kurang');}
+      if(pj)pj.classList.add('tampil');
+    });
+  });
+  var ulang=document.createElement('button');ulang.type='button';ulang.className='ulang';ulang.textContent='Coba lagi';
+  ulang.addEventListener('click',function(){l.classList.remove('terjawab');hasil.textContent='';hasil.className='hasil';if(pj)pj.classList.remove('tampil');tombol.forEach(function(x){x.b.disabled=false;x.b.classList.remove('benar','salah','dipilih');var s=x.b.querySelector('.skor');if(s)s.remove();});});
+  l.appendChild(ulang);
+});
+})();
+</script>
+</body>
+</html>
