@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.contoh
+!app/.env.produksi
+supabase/functions/.env.uji
+supabase/.temp/
+supabase/.branches/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+supabase/harian/kirim/
