@@ -13,7 +13,7 @@ import { useMuat } from '@/lib/useMuat';
 const nadaStatus = (s: Pembelian['status']) => (s === 'lunas' ? 'ok' : s === 'ditolak' || s === 'gagal' || s === 'kedaluwarsa' ? 'buruk' : 'netral');
 
 export default function BeliPaket() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, doku: dariDoku } = useLocalSearchParams<{ id: string; doku?: string }>();
   const router = useRouter();
   const { w } = useTema();
   const { sesi } = useSesi();
@@ -41,6 +41,9 @@ export default function BeliPaket() {
   const { paket, dimiliki, beli, rekening, harga, syarat, masa, dokuAktif } = muat.data!;
   if (!paket) return <Layar><Pesan jenis="info">Paket tidak ditemukan.</Pesan></Layar>;
   const transferAktif = beli.find((b) => b.metode === 'transfer' && ['menunggu', 'menunggu_konfirmasi', 'ditolak'].includes(b.status));
+  // Tagihan DOKU yang belum lunas. Status hanya berubah lewat notifikasi DOKU ke server, bukan dari halaman ini.
+  const dokuMenunggu = beli.find((b) => b.metode === 'doku' && b.status === 'menunggu');
+  const kembaliDariDoku = dariDoku === 'kembali';
 
   async function bayarOnline() {
     setSibuk('doku'); setGalat(''); setInfo('');
@@ -94,6 +97,10 @@ export default function BeliPaket() {
           <Tombol label="Buka paket" onPress={() => router.replace({ pathname: '/paket/[id]', params: { id } })} />
         </View>
       )}
+      {kembaliDariDoku && dimiliki && <Pesan jenis="ok">Pembayaran DOKU berhasil dan paket sudah terbuka.</Pesan>}
+      {kembaliDariDoku && !dimiliki && dokuMenunggu && (
+        <Pesan jenis="info">Kami sedang menunggu konfirmasi pembayaran dari DOKU. Biasanya hanya beberapa detik sampai beberapa menit. Tekan Perbarui status di bawah untuk melihat hasilnya. Bila belum membayar, kamu bisa melanjutkan pembayaran.</Pesan>
+      )}
       {galat && <Pesan>{galat}</Pesan>}
       {info && <Pesan jenis="ok">{info}</Pesan>}
 
@@ -104,7 +111,7 @@ export default function BeliPaket() {
             {dokuAktif ? (
               <>
                 <Teks redup>Pilih QRIS atau metode lain yang tersedia di DOKU Checkout. Paket terbuka setelah pembayaran terverifikasi.</Teks>
-                <Tombol label="Bayar dengan DOKU" onPress={bayarOnline} memuat={sibuk === 'doku'} nonaktif={!!sibuk} />
+                <Tombol label={dokuMenunggu ? 'Lanjutkan pembayaran DOKU' : 'Bayar dengan DOKU'} onPress={bayarOnline} memuat={sibuk === 'doku'} nonaktif={!!sibuk} />
               </>
             ) : <Teks redup>Pembayaran online belum tersedia. Silakan gunakan transfer manual.</Teks>}
           </Kartu>}
