@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { type ReactNode } from 'react';
@@ -22,6 +23,21 @@ export default function Akun() {
   const [sandi, setSandi] = useState('');
   const [sandi2, setSandi2] = useState('');
   const [pesanSandi, setPesanSandi] = useState<{ jenis: 'ok' | 'galat'; teks: string } | null>(null);
+  const router = useRouter();
+  const [kode, setKode] = useState('');
+  const [hasilKode, setHasilKode] = useState<{ jenis: 'ok' | 'galat' | 'info'; teks: string; berhasil?: boolean } | null>(null);
+
+  async function tukarKode() {
+    const k = kode.replace(/[^A-Za-z0-9]/g, '');
+    if (k.length < 8) { setHasilKode({ jenis: 'galat', teks: 'Masukkan kode promo lengkap, contoh: PASTI-ABCD-2345.' }); return; }
+    setSibuk('kode');
+    setHasilKode(null);
+    try {
+      const r = await api.tukarKodePromo(kode);
+      setHasilKode({ jenis: r.status === 'berhasil' ? 'ok' : r.status === 'sudah_punya' ? 'info' : 'galat', teks: r.pesan, berhasil: r.status === 'berhasil' || r.status === 'sudah_punya' });
+      if (r.status === 'berhasil') setKode('');
+    } catch (e) { setHasilKode({ jenis: 'galat', teks: pesanGalat(e) }); } finally { setSibuk(''); }
+  }
 
   async function simpanSandi() {
     if (sandi.length < 8) { setPesanSandi({ jenis: 'galat', teks: 'Password minimal 8 karakter.' }); return; }
@@ -76,6 +92,20 @@ export default function Akun() {
         <Isian label="Nama panggilan" value={nama} onChangeText={setNama} placeholder="Nama Anda" autoComplete="name" maxLength={60} />
         <Tombol label="Simpan nama" jenis="kedua" onPress={simpanNama} memuat={sibuk === 'nama'} style={{ alignSelf: 'flex-start' }} />
       </Bagian>
+
+      {/* Hanya di web: aturan App Store dan Google Play melarang kode buka-konten di luar sistem toko.
+          Paket hasil penukaran tetap terbuka di aplikasi karena aksesnya tersimpan di akun. */}
+      {Platform.OS === 'web' && (
+        <Bagian ikon="bintang" judul="Kode promo" keterangan="Punya kode promo? Masukkan di sini untuk membuka paket gratis. Setiap kode hanya bisa dipakai satu kali.">
+          <Isian label="Kode promo" value={kode} onChangeText={(t) => setKode(t.toUpperCase())} placeholder="PASTI-XXXX-XXXX"
+            autoCapitalize="characters" autoCorrect={false} autoComplete="off" maxLength={24} onSubmitEditing={tukarKode} />
+          {hasilKode && <Pesan jenis={hasilKode.jenis}>{hasilKode.teks}</Pesan>}
+          <View style={{ flexDirection: 'row', gap: JARAK.s, flexWrap: 'wrap' }}>
+            <Tombol label="Tukar kode" jenis="kedua" onPress={tukarKode} memuat={sibuk === 'kode'} />
+            {hasilKode?.berhasil && <Tombol label="Lihat paket saya" jenis="utama" onPress={() => router.push('/paket')} />}
+          </View>
+        </Bagian>
+      )}
 
       <Bagian ikon="palet" judul="Tampilan">
         <View style={{ flexDirection: 'row', gap: 4, padding: 4, borderRadius: RADIUS.pil, backgroundColor: w.lembut }} accessibilityRole="radiogroup" accessibilityLabel="Tema tampilan">

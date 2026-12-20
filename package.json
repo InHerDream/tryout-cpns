@@ -10,7 +10,7 @@
     "test:db": "node --test supabase/tests/*.test.mjs",
     "env:uji": "node supabase/skrip/buat-env-uji.mjs",
     "build:situs": "node skrip/bangun-situs.mjs",
-    "test:sql": "psql \"$DB_URL\" -v ON_ERROR_STOP=1 -f supabase/tests/sql/harga_intensif.sql",
+    "test:sql": "psql \"$DB_URL\" -v ON_ERROR_STOP=1 -f supabase/tests/sql/harga_intensif.sql -f supabase/tests/sql/kode_promo.sql",
     "harian:bangun": "node harian/bangun.mjs",
     "materi:bangun": "node skrip/bangun-materi.mjs"
   },
