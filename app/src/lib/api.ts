@@ -50,6 +50,10 @@ export interface IsiPercobaan {
   paket: Pick<Paket, 'id' | 'judul' | 'catatan' | 'durasi_detik'>;
   soal: Soal[];
 }
+export interface HasilPromo {
+  status: 'berhasil' | 'tidak_valid' | 'sudah_dipakai' | 'kedaluwarsa' | 'sudah_punya' | 'terlalu_banyak';
+  pesan: string; paket_id?: string;
+}
 export interface Rekening { bank: string; nomor: string; atas_nama: string }
 
 export const NAMA_METODE: Record<Pembelian['metode'], string> = {
@@ -152,6 +156,8 @@ export const api = {
     if (error) throw error;
     return (data?.nilai ?? null) as Rekening | null;
   },
+  /** Tukar kode promo sekali pakai. Kegagalan biasa (kode salah, sudah dipakai) datang sebagai status, bukan galat. */
+  tukarKodePromo: (kode: string) => rpc<HasilPromo>('tukar_kode_promo', { p_kode: kode }),
   hapusAkun: () => rpc<void>('hapus_akun_saya'),
 };
 
