@@ -543,7 +543,7 @@ html[data-tema=gelap] .hero-foto .sorot::after{opacity:.55}
       <span class="label">Seleksi CPNS 2026</span>
       <h2 id="judul-2026"><span class="stabilo">154.052 formasi</span> dibuka di 24 instansi pusat</h2>
       <p class="redup">Formasi tahun ini difokuskan pada program prioritas: kehutanan, kesehatan, pendidikan, statistik, penegakan hukum, dan ketahanan pangan. Semua pelamar tetap harus lolos SKD lebih dulu, dengan ambang batas yang sama di semua instansi.</p>
-      <p class="status-daftar" id="status-daftar">Pendaftaran di SSCASN dibuka sampai 21 Desember 2026</p>
+      <p class="status-daftar" id="status-daftar">Pendaftaran di SSCASN dibuka sampai 27 Desember 2026</p>
     </div>
 
     <div class="seleksi-atas">
@@ -566,7 +566,7 @@ html[data-tema=gelap] .hero-foto .sorot::after{opacity:.55}
       <div class="panel">
         <div class="panel-judul"><h3>Lini masa seleksi</h3><small>jadwal resmi BKN</small></div>
         <ol class="lini" id="lini">
-          <li data-mulai="2026-11-27" data-selesai="2026-12-21"><div class="tahap"><b>Pendaftaran</b><span>27 Nov – 21 Des 2026</span></div></li>
+          <li data-mulai="2026-11-27" data-selesai="2026-12-27"><div class="tahap"><b>Pendaftaran</b><span>27 Nov – 27 Des 2026</span></div></li>
           <li data-mulai="2026-11-27" data-selesai="2027-01-04"><div class="tahap"><b>Seleksi administrasi</b><span>sampai 4 Jan 2027</span></div></li>
           <li data-mulai="2027-01-05" data-selesai="2027-01-16"><div class="tahap"><b>Hasil administrasi dan sanggah</b><span>5 – 16 Jan 2027</span></div></li>
           <li data-mulai="2027-01-17" data-selesai="2027-02-21"><div class="tahap"><b>SKD (TWK, TIU, TKP)</b><span>2 – 21 Feb 2027</span></div></li>
@@ -988,9 +988,9 @@ html[data-tema=gelap] .hero-foto .sorot::after{opacity:.55}
   // Status pendaftaran dan lini masa CPNS 2026 dihitung dari tanggal hari ini (WIB).
   var HARI=864e5,kini=new Date();
   function tgl(s,akhir){return new Date(s+(akhir?'T23:59:59':'T00:00:00')+'+07:00');}
-  var tutup=tgl('2026-12-21',true),st=document.getElementById('status-daftar');
-  if(kini>tutup){st.textContent='Pendaftaran CPNS 2026 sudah ditutup 21 Desember 2026';st.classList.add('tutup');}
-  else{var n=Math.ceil((tutup-kini)/HARI);st.textContent=n<=1?'Pendaftaran di SSCASN ditutup hari ini, 21 Desember 2026':'Pendaftaran di SSCASN ditutup 21 Desember 2026, tinggal '+n+' hari';}
+  var tutup=tgl('2026-12-27',true),st=document.getElementById('status-daftar');
+  if(kini>tutup){st.textContent='Pendaftaran CPNS 2026 sudah ditutup 27 Desember 2026';st.classList.add('tutup');}
+  else{var n=Math.ceil((tutup-kini)/HARI);st.textContent=n<=1?'Pendaftaran di SSCASN ditutup hari ini, 27 Desember 2026':'Pendaftaran di SSCASN ditutup 27 Desember 2026, tinggal '+n+' hari';}
   var kiniDitandai=false;
   [].forEach.call(document.querySelectorAll('#lini li'),function(li){
     var a=tgl(li.dataset.mulai),b=tgl(li.dataset.selesai,true);
