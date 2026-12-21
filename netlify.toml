@@ -1,0 +1,25 @@
+# Situs pastiasn.id di Netlify: halaman depan di /, aplikasi web (peserta + panel admin) di /app.
+[build]
+  command = "npm run build:situs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Alamat /app tanpa garis miring diarahkan ke /app/
+[[redirects]]
+  from = "/app"
+  to = "/app/"
+  status = 301
+
+# Semua halaman aplikasi (mis. /app/paket/123) dilayani oleh index.html aplikasi.
+# File yang benar-benar ada (JS, gambar) tetap dilayani apa adanya.
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
+
+[[headers]]
+  for = "/app/_expo/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

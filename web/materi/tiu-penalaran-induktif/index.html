@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penalaran Induktif: Menilai Kesimpulan dari Data | Materi SKD Pasti ASN</title>
+<meta name="description" content="Menarik kesimpulan yang kuat dari data, memperkuat dan memperlemah argumen, generalisasi, analogi, serta membedakan korelasi dari sebab-akibat.">
+<link rel="canonical" href="https://pastiasn.id/materi/tiu-penalaran-induktif/">
+<meta property="og:title" content="Penalaran Induktif: Menilai Kesimpulan dari Data | Materi SKD Pasti ASN">
+<meta property="og:description" content="Menarik kesimpulan yang kuat dari data, memperkuat dan memperlemah argumen, generalisasi, analogi, serta membedakan korelasi dari sebab-akibat.">
+<meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
+<meta name="theme-color" content="#f5f4ef">
+<script>try{if(localStorage.getItem("pasti-asn:tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap")}catch(e){}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--kertas:#f5f4ef;--putih:#fffdf8;--tinta:#2a4b6a;--redup:#5a6472;--garis:#c9d1da;--bidang:#e3e8ee;--emas:#e2ae56;--emas-muda:#fbefd9;--hijau:#2f7d4f;--hijau-muda:#e1f1e6;--merah:#b2473e;--merah-muda:#f8e3e0;--biru-muda:#e4edf6;--ungu:#6b4fa0;--ungu-muda:#ece6f6;--judul:"Nunito",system-ui,sans-serif;--teks:"Hanken Grotesk",system-ui,sans-serif;--bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);--bayang-2:0 2px 4px rgba(28,53,82,.05),0 18px 40px -16px rgba(28,53,82,.28);--cincin:0 0 0 1px rgba(42,75,106,.07)}
+html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--putih:#132238;--tinta:#e9eef4;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--emas-muda:#3a3020;--hijau:#7fd19c;--hijau-muda:#163626;--merah:#f0948b;--merah-muda:#3d1f1d;--biru-muda:#1b2d45;--ungu:#c3aef0;--ungu-muda:#2a2342;--bayang-1:0 1px 2px rgba(0,0,0,.3),0 8px 18px -8px rgba(0,0,0,.55);--bayang-2:0 2px 4px rgba(0,0,0,.3),0 20px 40px -14px rgba(0,0,0,.7);--cincin:0 0 0 1px rgba(233,238,244,.07)}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1.0625rem/1.7 var(--teks)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--judul);line-height:1.25;margin:0}
+.lebar{width:min(1180px,100% - 1.5rem);margin-inline:auto}
+/* kepala */
+.kepala{position:sticky;top:0;z-index:5;padding:.75rem 0 0;pointer-events:none}
+.pil{pointer-events:auto;width:min(1180px,100% - 1.5rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.4rem .45rem .4rem 1.05rem;border-radius:999px;background:color-mix(in srgb,var(--putih) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.merek{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.2rem var(--judul)}
+.merek img{width:36px;height:36px}
+.kanan{display:flex;align-items:center;gap:.4rem}
+.tautan{text-decoration:none;font-weight:600;padding:.5rem .8rem;border-radius:999px}
+.tautan:hover{background:var(--bidang)}
+.tema{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.tema:hover{background:var(--bidang)}
+.masuk{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--tinta);color:var(--kertas);font-weight:600;font-size:.97rem;text-decoration:none}
+@media (max-width:520px){.tautan{display:none}.masuk{padding:.4rem .8rem}}
+/* tata halaman */
+.tata{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.5rem;margin-block:1.5rem 2rem;align-items:start}
+@media (max-width:999px){.tata{grid-template-columns:1fr;gap:.75rem}}
+.samping{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1);padding:.9rem 1rem}
+@media (max-width:999px){.samping{position:static;max-height:none}}
+.menu-materi summary{cursor:pointer;font:800 1rem var(--judul);list-style:none;display:flex;justify-content:space-between}
+.menu-materi summary::after{content:"▾"}
+.menu-materi[open] summary::after{content:"▴"}
+.grup{margin-top:.9rem}
+.grup-judul{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--redup)}
+.grup ul{list-style:none;margin:.3rem 0 0;padding:0}
+.grup a{display:block;padding:.3rem .6rem;border-radius:10px;text-decoration:none;font-size:.95rem;line-height:1.35}
+.grup a:hover{background:var(--bidang)}
+.grup a[aria-current]{background:var(--tinta);color:var(--kertas);font-weight:600}
+.lembar{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.25rem,4.5vw,3rem);min-width:0}
+.remah{font-size:.9rem;color:var(--redup)}
+.remah span{margin-inline:.25rem}
+.label{display:inline-block;margin:.9rem 0 0;padding:.15rem .7rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.04em;background:var(--bidang)}
+.label.twk{background:#f6dfdc;color:#8a2f27}
+.label.tiu{background:#dce8f6;color:#1f4f86}
+.label.tkp{background:#dff0e3;color:#255e3a}
+.label.dasar{background:var(--emas-muda);color:#7a5413}
+html[data-tema=gelap] .label.twk{background:#43221f;color:#f3b4ad}
+html[data-tema=gelap] .label.tiu{background:#1d3352;color:#a9c9f0}
+html[data-tema=gelap] .label.tkp{background:#1a3a26;color:#9edcb2}
+html[data-tema=gelap] .label.dasar{color:#f0cf93}
+.lembar h1{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.5rem);margin-top:.5rem}
+.ringkas-atas{font-size:1.15rem;color:var(--redup);margin:.6rem 0 0}
+.info{font-size:.9rem;color:var(--redup);margin:.4rem 0 0}
+.daftar-isi{margin-top:1.5rem;padding:1rem 1.25rem;border-radius:16px;border:1px dashed var(--garis)}
+.daftar-isi p{margin:0;font-weight:600;font-size:.9rem}
+.daftar-isi ol{margin:.4rem 0 0;padding-left:1.2rem;columns:2;column-gap:2rem;font-size:.95rem}
+@media (max-width:640px){.daftar-isi ol{columns:1}}
+/* isi */
+.isi{margin-top:1rem}
+.isi h2{font-weight:800;font-size:clamp(1.35rem,3vw,1.6rem);margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--garis)}
+.isi h3{font-weight:800;font-size:1.15rem;margin-top:1.6rem}
+.isi h4{font-weight:800;font-size:1rem;margin-top:1rem}
+.isi p,.isi ul,.isi ol,.isi table{margin:.75rem 0 0}
+.isi ul,.isi ol{padding-left:1.3rem}
+.isi li+li{margin-top:.3rem}
+.isi code,.isi .rumus-baris{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.93em;background:var(--bidang);padding:.05rem .35rem;border-radius:6px}
+.isi .lead{font-size:1.12rem}
+.isi mark{background:var(--emas-muda);color:inherit;padding:0 .2rem;border-radius:4px}
+.tabel-bungkus{overflow-x:auto}
+.isi table{width:100%;border-collapse:collapse;font-size:.96rem}
+.isi th,.isi td{text-align:left;vertical-align:top;padding:.6rem .6rem;border-bottom:1px solid var(--garis)}
+.isi th{font-weight:600;background:var(--bidang)}
+.isi thead th:first-child{border-top-left-radius:10px}
+.isi thead th:last-child{border-top-right-radius:10px}
+/* kotak */
+.kotak{margin-top:1.25rem;padding:1rem 1.25rem;border-radius:16px;background:var(--bidang);border-left:5px solid var(--tinta)}
+.kotak>h3,.kotak>h4{margin-top:0;font-size:1.02rem;display:flex;gap:.5rem;align-items:center}
+.kotak>:first-child{margin-top:0}
+.kotak.inti{background:var(--biru-muda);border-color:#3c6fa5}
+.kotak.inti>h3::before{content:"💡"}
+.kotak.rumus{background:var(--emas-muda);border-color:var(--emas)}
+.kotak.rumus>h3::before{content:"🧮"}
+.kotak.jebakan{background:var(--merah-muda);border-color:var(--merah)}
+.kotak.jebakan>h3::before{content:"⚠️"}
+.kotak.tips{background:var(--hijau-muda);border-color:var(--hijau)}
+.kotak.tips>h3::before{content:"⚡"}
+.kotak.ingat{background:var(--ungu-muda);border-color:var(--ungu)}
+.kotak.ingat>h3::before{content:"📌"}
+.kotak.ringkas{background:var(--putih);border:2px solid var(--tinta);border-left-width:5px}
+.kotak.ringkas>h3::before{content:"✅"}
+/* dua jalur */
+.duajalur{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+@media (max-width:700px){.duajalur{grid-template-columns:1fr}}
+.jalur{border-radius:16px;padding:1rem 1.15rem;border:1.5px solid var(--garis)}
+.jalur>h4{margin:0 0 .3rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
+.jalur.lengkap>h4::before{content:"🧭 "}
+.jalur.cepat{border-color:var(--emas);background:var(--emas-muda)}
+.jalur.cepat>h4::before{content:"⚡ "}
+.jalur>:nth-child(2){margin-top:0}
+/* contoh soal & latihan */
+.contoh,.latihan{margin-top:1.4rem;border-radius:18px;padding:1.1rem 1.25rem;border:1.5px solid var(--garis);background:var(--kertas)}
+.contoh::before,.latihan::before{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.contoh::before{content:"Contoh dibahas";background:var(--bidang)}
+.latihan::before{content:"Latihan · klik jawabanmu";background:var(--tinta);color:var(--kertas)}
+.contoh .soal,.latihan .soal{margin-top:.2rem;font-weight:600;white-space:pre-line}
+.contoh ol.opsi{list-style:upper-alpha}
+.latihan ol.opsi{list-style:none;padding:0;display:grid;gap:.5rem}
+.latihan ol.opsi li+li{margin-top:0}
+.pilih{width:100%;display:flex;gap:.75rem;align-items:flex-start;text-align:left;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--garis);background:var(--putih);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.pilih:hover:not(:disabled){border-color:var(--tinta)}
+.pilih:disabled{cursor:default}
+.pilih .huruf{flex:none;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:var(--bidang);font-weight:600;font-size:.9rem}
+.pilih .teks-opsi{flex:1}
+.pilih .skor{flex:none;font-weight:600;font-size:.85rem;padding:.1rem .55rem;border-radius:999px;background:var(--bidang)}
+.pilih.benar{border-color:var(--hijau);background:var(--hijau-muda)}
+.pilih.benar .huruf{background:var(--hijau);color:#fff}
+.pilih.salah{border-color:var(--merah);background:var(--merah-muda)}
+.pilih.salah .huruf{background:var(--merah);color:#fff}
+.pilih.dipilih{border-color:var(--emas);background:var(--emas-muda)}
+.hasil{font-weight:600;margin:.75rem 0 0}
+.hasil:empty{display:none}
+.hasil.ok{color:var(--hijau)}
+.hasil.kurang{color:var(--merah)}
+.penjelasan{display:none;margin-top:.6rem;padding:.9rem 1rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis)}
+.penjelasan.tampil{display:block}
+.penjelasan>:first-child{margin-top:0}
+.ulang{display:none;margin-top:.75rem;border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-size:.92rem;cursor:pointer;padding:.3rem 0}
+.latihan.terjawab .ulang{display:inline-block}
+details.bahas{margin-top:.8rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis);padding:.6rem 1rem}
+details.bahas summary{cursor:pointer;font-weight:600}
+details.bahas[open] summary{margin-bottom:.4rem}
+/* diagram */
+figure.diagram{margin:1.25rem 0 0;padding:1rem;border-radius:16px;background:var(--putih);border:1px solid var(--garis);text-align:center;overflow-x:auto}
+figure.diagram svg{max-width:100%;height:auto;color:var(--tinta)}
+figure.diagram figcaption{font-size:.9rem;color:var(--redup);margin-top:.5rem}
+.langkah{counter-reset:l;list-style:none;padding-left:0!important}
+.langkah>li{counter-increment:l;position:relative;padding-left:2.4rem}
+.langkah>li::before{content:counter(l);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--tinta);color:var(--kertas);display:grid;place-items:center;font-weight:600;font-size:.85rem}
+/* ajakan & navigasi */
+.ajak{margin-top:2.5rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.25rem 1.4rem;border-radius:20px;background:var(--tinta);color:var(--kertas)}
+.ajak p{margin:0}
+.ajak-judul{font:800 1.15rem var(--judul)}
+.tombol{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.3rem;border-radius:999px;background:var(--emas);color:#1d2a38;font-weight:600;text-decoration:none}
+.lanjut{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.lanjut a{display:block;padding:.9rem 1.1rem;border-radius:16px;border:1.5px solid var(--garis);text-decoration:none;font-weight:600;line-height:1.35}
+.lanjut a:hover{border-color:var(--tinta)}
+.lanjut a span{display:block;font-size:.8rem;font-weight:400;color:var(--redup)}
+.lanjut .sesudah{text-align:right}
+@media (max-width:560px){.lanjut{grid-template-columns:1fr}.lanjut .sesudah{text-align:left}}
+/* indeks */
+.indeks{margin-block:1.5rem 3rem}
+.pembuka{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.5rem,5vw,3.25rem)}
+.pembuka h1{font-weight:800;font-size:clamp(2rem,5.5vw,3.2rem);margin-top:.6rem;max-width:18ch}
+.pembuka>p{max-width:62ch;font-size:1.12rem}
+.angka{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.25rem}
+.angka b{display:block;font:800 2rem var(--judul)}
+.angka span{color:var(--redup);font-size:.92rem}
+.grup-indeks{margin-top:2.25rem}
+.grup-indeks h2{font-weight:800;font-size:1.45rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.grup-indeks h2 .label{margin:0}
+.kartu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.kartu{display:flex;flex-direction:column;gap:.4rem;padding:1.15rem 1.25rem;border-radius:20px;background:var(--putih);box-shadow:var(--cincin),var(--bayang-1);text-decoration:none;transition:transform .15s}
+.kartu:hover{transform:translateY(-2px)}
+.kartu-judul{font:800 1.1rem/1.3 var(--judul)}
+.kartu-isi{color:var(--redup);font-size:.95rem;line-height:1.5;flex:1}
+.kartu-info{font-size:.82rem;font-weight:600}
+.kaki{padding:1rem 0 2.5rem;color:var(--redup);font-size:.93rem}
+.kaki p{margin:.5rem 0 0;max-width:80ch}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}}
+</style>
+</head>
+<body>
+<header class="kepala"><div class="pil"><a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="36" height="36">Pasti ASN</a><nav class="kanan"><a class="tautan" href="/materi/">Materi</a><button class="tema" type="button" aria-label="Ganti tema terang atau gelap"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="masuk" href="/app/">Coba tryout</a></nav></div></header>
+<div class="tata lebar">
+<aside class="samping" aria-label="Semua materi"><details class="menu-materi"><summary>Semua materi</summary><div class="grup"><p class="grup-judul">Mulai di sini</p><ul><li><a href="/materi/strategi-skd/">Strategi SKD</a></li></ul></div><div class="grup"><p class="grup-judul">TWK: Tes Wawasan Kebangsaan</p><ul><li><a href="/materi/twk-nasionalisme/">Nasionalisme</a></li><li><a href="/materi/twk-integritas/">Integritas</a></li><li><a href="/materi/twk-bela-negara/">Bela Negara</a></li><li><a href="/materi/twk-empat-konsensus/">Empat Konsensus</a></li><li><a href="/materi/twk-bahasa-indonesia/">Bahasa Indonesia</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Verbal</p><ul><li><a href="/materi/tiu-silogisme/">Silogisme</a></li><li><a href="/materi/tiu-penalaran-analitis/">Penalaran analitis</a></li><li><a href="/materi/tiu-penalaran-induktif/" aria-current="page">Penalaran induktif</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Numerik</p><ul><li><a href="/materi/tiu-deret/">Deret</a></li><li><a href="/materi/tiu-berhitung-persentase/">Berhitung &amp; Persentase</a></li><li><a href="/materi/tiu-perbandingan-kuantitatif/">Perbandingan kuantitatif</a></li><li><a href="/materi/tiu-soal-cerita/">Soal Cerita</a></li><li><a href="/materi/tiu-himpunan-peluang/">Himpunan &amp; Peluang</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Figural</p><ul><li><a href="/materi/tiu-analogi-gambar/">Analogi gambar</a></li><li><a href="/materi/tiu-serial-gambar/">Serial gambar</a></li><li><a href="/materi/tiu-matriks-gambar/">Matriks gambar</a></li></ul></div><div class="grup"><p class="grup-judul">TKP: Tes Karakteristik Pribadi</p><ul><li><a href="/materi/tkp-pelayanan-publik/">Pelayanan Publik</a></li><li><a href="/materi/tkp-jejaring-kerja/">Jejaring Kerja</a></li><li><a href="/materi/tkp-sosial-budaya/">Sosial Budaya</a></li><li><a href="/materi/tkp-teknologi-informasi/">Teknologi informasi</a></li><li><a href="/materi/tkp-profesionalisme/">Profesionalisme</a></li><li><a href="/materi/tkp-antiradikalisme/">Antiradikalisme</a></li></ul></div></details></aside>
+<main class="lembar">
+<nav class="remah" aria-label="Lokasi"><a href="/materi/">Materi</a> <span>›</span> TIU Verbal</nav>
+<p class="label tiu">TIU · Verbal</p>
+<h1>Penalaran Induktif: Menilai Kesimpulan dari Data</h1>
+<p class="ringkas-atas">Menarik kesimpulan yang kuat dari data, memperkuat dan memperlemah argumen, generalisasi, analogi, serta membedakan korelasi dari sebab-akibat.</p>
+<p class="info">± 14 menit baca · Muncul ±3 soal per paket</p>
+<nav class="daftar-isi" aria-label="Daftar isi"><p>Di halaman ini</p><ol><li><a href="#b1">Deduktif vs induktif</a></li><li><a href="#b2">Lima bentuk penalaran induktif</a></li><li><a href="#b3">Lima pertanyaan penguji argumen</a></li><li><a href="#b4">Pola soal yang sering muncul</a></li><li><a href="#b5">Cara menjawab langkah demi langkah</a></li><li><a href="#b6">Contoh dibahas</a></li><li><a href="#b7">Jebakan yang sering muncul</a></li><li><a href="#b8">Latihan</a></li><li><a href="#b9">Ringkasan satu layar</a></li></ol></nav>
+<article class="isi">
+<p class="lead">Soal penalaran induktif memberimu data, hasil survei, atau sebuah argumen, lalu bertanya kesimpulan mana yang <b>paling kuat didukung data</b>, atau informasi mana yang <b>memperkuat</b> atau <b>memperlemah</b> argumen itu. Berbeda dengan silogisme, di sini hampir tidak ada yang "pasti". Jawaban benar biasanya justru kalimat yang paling berhati-hati dan paling setia pada data.</p>
+
+<h2 id="b1">Deduktif vs induktif</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th></th><th>Deduktif (silogisme)</th><th>Induktif (halaman ini)</th></tr></thead>
+<tbody>
+<tr><td>Bahan</td><td>Premis umum ("semua", "jika-maka")</td><td>Data, kasus, pengamatan, survei</td></tr>
+<tr><td>Kesimpulan</td><td>Pasti benar bila premis benar</td><td><b>Mungkin benar</b>, kuat atau lemah</td></tr>
+<tr><td>Kata kunci jawaban benar</td><td>"pasti", "tidak ada", "semua"</td><td>"kemungkinan", "cenderung", "belum dapat dipastikan", "berkontribusi"</td></tr>
+<tr><td>Pertanyaan khas</td><td>"Kesimpulan yang pasti benar"</td><td>"Kesimpulan paling kuat", "memperlemah", "memperkuat", "kelemahan utama"</td></tr>
+</tbody></table></div>
+<div class="kotak inti"><h3>Ukuran kekuatan kesimpulan</h3>
+<p>Kesimpulan induktif dinilai dari dua hal: <b>seberapa jauh ia melampaui data</b> dan <b>seberapa yakin bahasanya</b>. Kesimpulan terbaik berada tepat di batas data: tidak menambah hal yang tidak ada di data, dan tidak mengklaim kepastian dari data yang terbatas.</p></div>
+<figure class="diagram">
+<svg viewBox="0 0 640 150" width="640" role="img" aria-label="Skala kekuatan kesimpulan dari terlalu lemah, tepat, sampai terlalu kuat">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<rect x="20" y="40" width="190" height="36" rx="8" fill="#b2473e" fill-opacity=".18" stroke="currentColor" stroke-width="2"/>
+<rect x="225" y="40" width="190" height="36" rx="8" fill="#2f7d4f" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+<rect x="430" y="40" width="190" height="36" rx="8" fill="#b2473e" fill-opacity=".18" stroke="currentColor" stroke-width="2"/>
+<text x="115" y="63" text-anchor="middle" font-weight="bold">Melawan data</text>
+<text x="320" y="63" text-anchor="middle" font-weight="bold">Sesuai batas data</text>
+<text x="525" y="63" text-anchor="middle" font-weight="bold">Melampaui data</text>
+<text x="115" y="28" text-anchor="middle" font-size="12">salah tanda</text>
+<text x="320" y="28" text-anchor="middle" font-size="12">JAWABAN BENAR</text>
+<text x="525" y="28" text-anchor="middle" font-size="12">generalisasi / info luar</text>
+<text x="115" y="100" text-anchor="middle" font-size="12">"tidak berpengaruh"</text>
+<text x="115" y="118" text-anchor="middle" font-size="12">"tidak berhubungan"</text>
+<text x="320" y="100" text-anchor="middle" font-size="12">"kemungkinan berkontribusi"</text>
+<text x="320" y="118" text-anchor="middle" font-size="12">"belum tentu", "cenderung"</text>
+<text x="525" y="100" text-anchor="middle" font-size="12">"pasti", "semua", "satu-satunya"</text>
+<text x="525" y="118" text-anchor="middle" font-size="12">sebab yang tak disebut data</text>
+</g></svg>
+<figcaption>Coret opsi di kotak kiri dan kanan. Jawaban benar biasanya di tengah.</figcaption>
+</figure>
+
+<h2 id="b2">Lima bentuk penalaran induktif</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Bentuk</th><th>Polanya</th><th>Kapan kuat</th><th>Kapan lemah</th></tr></thead>
+<tbody>
+<tr><td><b>Generalisasi</b></td><td>Sebagian kasus → kesimpulan umum</td><td>Sampel besar, acak, mewakili populasi, waktu cukup</td><td>Sampel kecil, khusus (hanya relawan, hanya satu musim), ada contoh tandingan</td></tr>
+<tr><td><b>Analogi</b></td><td>A berhasil, B mirip A → B akan berhasil</td><td>A dan B mirip pada <b>faktor penentu</b> keberhasilan</td><td>Mirip hanya di permukaan; faktor penentu A tidak ada di B</td></tr>
+<tr><td><b>Sebab-akibat</b></td><td>X terjadi, lalu Y berubah → X menyebabkan Y</td><td>Ada kelompok pembanding, faktor lain dikendalikan, pola berulang</td><td>Ada faktor lain bersamaan, arah sebab bisa terbalik, hanya korelasi</td></tr>
+<tr><td><b>Perbandingan kasus</b></td><td>Beberapa kasus berbeda hasil → cari faktor pembeda</td><td>Pasangan kasus berbeda <b>satu faktor saja</b></td><td>Kasus berbeda banyak faktor sekaligus</td></tr>
+<tr><td><b>Membaca angka</b></td><td>Angka naik/turun → kesimpulan kondisi</td><td>Angka dibandingkan dengan basisnya (rasio, per orang)</td><td>Hanya melihat angka absolut, atau cara mengukurnya berubah</td></tr>
+</tbody></table></div>
+
+<h3>Korelasi bukan sebab-akibat</h3>
+<p>Dua hal yang naik bersamaan belum tentu saling menyebabkan. Selalu cek tiga kemungkinan lain sebelum menerima "X menyebabkan Y".</p>
+<figure class="diagram">
+<svg viewBox="0 0 640 190" width="640" role="img" aria-label="Tiga penjelasan alternatif untuk korelasi: faktor ketiga, arah terbalik, dan kebetulan atau sampel kecil">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<defs><marker id="pnd-panah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<text x="105" y="20" text-anchor="middle" font-weight="bold">1. Faktor ketiga</text>
+<rect x="70" y="32" width="70" height="30" rx="6" fill="#e2ae56" fill-opacity=".45" stroke="currentColor" stroke-width="2"/><text x="105" y="52" text-anchor="middle">Z</text>
+<rect x="20" y="120" width="70" height="30" rx="6" fill="#3c6fa5" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><text x="55" y="140" text-anchor="middle">X</text>
+<rect x="120" y="120" width="70" height="30" rx="6" fill="#3c6fa5" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><text x="155" y="140" text-anchor="middle">Y</text>
+<path d="M95 62 L62 118" stroke="currentColor" stroke-width="2" marker-end="url(#pnd-panah)" fill="none"/>
+<path d="M115 62 L148 118" stroke="currentColor" stroke-width="2" marker-end="url(#pnd-panah)" fill="none"/>
+<path d="M90 135 H120" stroke="#b2473e" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="105" y="178" text-anchor="middle" font-size="12">Z membuat X dan Y naik bersama</text>
+<text x="320" y="20" text-anchor="middle" font-weight="bold">2. Arah terbalik</text>
+<rect x="235" y="80" width="70" height="30" rx="6" fill="#3c6fa5" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><text x="270" y="100" text-anchor="middle">X</text>
+<rect x="335" y="80" width="70" height="30" rx="6" fill="#3c6fa5" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><text x="370" y="100" text-anchor="middle">Y</text>
+<path d="M335 95 H307" stroke="currentColor" stroke-width="2" marker-end="url(#pnd-panah)" fill="none"/>
+<text x="320" y="178" text-anchor="middle" font-size="12">Y yang menyebabkan X</text>
+<text x="535" y="20" text-anchor="middle" font-weight="bold">3. Data terlalu sedikit</text>
+<g fill="currentColor"><circle cx="490" cy="110" r="5"/><circle cx="530" cy="90" r="5"/><circle cx="575" cy="75" r="5"/></g>
+<path d="M470 140 H600 M470 140 V50" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="535" y="178" text-anchor="middle" font-size="12">tiga titik belum membentuk pola</text>
+</g></svg>
+<figcaption>Opsi yang menyebut salah satu dari tiga hal ini biasanya jawaban untuk soal "memperlemah".</figcaption>
+</figure>
+
+<h2 id="b3">Lima pertanyaan penguji argumen</h2>
+<p>Setiap kali membaca data atau argumen, ajukan lima pertanyaan ini. Jawabannya langsung menunjukkan titik lemah (untuk soal memperlemah) atau yang perlu ditambal (untuk soal memperkuat).</p>
+<ol class="langkah">
+<li><b>Sampel:</b> berapa banyak, dari mana, kapan? Mewakili semua yang disimpulkan?</li>
+<li><b>Pembanding:</b> adakah kelompok yang tidak mendapat perlakuan? Bagaimana hasilnya?</li>
+<li><b>Faktor bersamaan:</b> adakah perubahan lain pada waktu yang sama?</li>
+<li><b>Arah sebab:</b> mungkinkah akibatnya yang menimbulkan "sebab"?</li>
+<li><b>Ukuran:</b> apakah angka dibandingkan dengan basisnya, cara mengukurnya tetap, dan ukurannya sesuai tujuan (termasuk jangka panjang)?</li>
+</ol>
+
+<h3>Memperkuat vs memperlemah</h3>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Celah argumen</th><th>Informasi yang memperlemah</th><th>Informasi yang memperkuat</th></tr></thead>
+<tbody>
+<tr><td>Sebab-akibat</td><td>Ada faktor lain bersamaan; arah sebab terbalik; kelompok tanpa perlakuan juga membaik</td><td>Kelompok serupa tanpa perlakuan tidak berubah; faktor lain sudah dikendalikan; pola berulang di banyak tempat</td></tr>
+<tr><td>Generalisasi</td><td>Sampel kecil atau khusus; banyak contoh tandingan; data dikumpulkan dengan cara bias</td><td>Sampel besar dan beragam; hasil sama di berbagai kondisi</td></tr>
+<tr><td>Analogi</td><td>Faktor penentu keberhasilan kasus asal tidak ada di kasus baru</td><td>Kasus baru mirip pada faktor penentu, bukan hanya permukaan</td></tr>
+<tr><td>Membaca angka</td><td>Basis ikut berubah; cara mengukur berubah; ukuran tidak sesuai tujuan</td><td>Angka per basis (rasio) tetap menunjukkan arah yang sama</td></tr>
+</tbody></table></div>
+<div class="kotak tips"><h3>Uji cepat opsi memperlemah</h3>
+<p>Bayangkan opsi itu benar. Apakah kamu menjadi <b>kurang yakin</b> pada kesimpulan argumen? Jika ya, opsi itu memperlemah. Jika kamu justru lebih yakin, opsi itu memperkuat (pengecoh salah tanda). Jika keyakinanmu tidak berubah, opsi itu tidak relevan.</p></div>
+
+<h2 id="b4">Pola soal yang sering muncul</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Pola</th><th>Kalimat pertanyaan</th><th>Yang dicari</th></tr></thead>
+<tbody>
+<tr><td><b>1. Kesimpulan paling tepat</b></td><td>"Kesimpulan yang paling kuat didukung data adalah ...."</td><td>Kalimat berhati-hati yang memakai <b>semua</b> data, termasuk data pembanding</td></tr>
+<tr><td><b>2. Memperlemah</b></td><td>"Informasi mana yang paling memperlemah ...?"</td><td>Penjelasan alternatif, faktor bersamaan, sampel bias, perbedaan relevan</td></tr>
+<tr><td><b>3. Memperkuat</b></td><td>"Informasi mana yang paling memperkuat ...?"</td><td>Kelompok pembanding, faktor lain dikendalikan, kesamaan pada faktor penentu</td></tr>
+<tr><td><b>4. Kelemahan utama</b></td><td>"Kelemahan utama argumen tersebut adalah ...."</td><td>Celah logika (sampel, pembanding, arah sebab), bukan tuduhan atau opini</td></tr>
+<tr><td><b>5. Faktor penentu</b></td><td>Data beberapa desa/kantor dengan hasil berbeda</td><td>Faktor yang selalu ada saat berhasil dan selalu absen saat gagal</td></tr>
+<tr><td><b>6. Analogi kebijakan</b></td><td>"Daerah B ingin meniru program daerah A ...."</td><td>Apakah faktor keberhasilan A juga ada di B</td></tr>
+</tbody></table></div>
+
+<h2 id="b5">Cara menjawab langkah demi langkah</h2>
+<ol class="langkah">
+<li><b>Tentukan arah pertanyaan:</b> kesimpulan, memperkuat, memperlemah, atau kelemahan.</li>
+<li><b>Tulis klaim inti dalam satu baris:</b> "X menyebabkan Y", "semua Z puas", "B akan berhasil seperti A".</li>
+<li><b>Tandai angka dan pembanding:</b> hitung rasio bila ada basis yang berubah. Cari kelompok yang berbeda satu faktor saja.</li>
+<li><b>Coret opsi di luar batas data:</b> kata mutlak (pasti, semua, satu-satunya, tidak berpengaruh) dan hal yang tidak disebut data.</li>
+<li><b>Dari sisa opsi, pilih yang menyentuh inti klaim.</b> Opsi yang benar tetapi tidak menyentuh inti (misalnya hanya soal biaya atau popularitas) bukan jawaban.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Terapkan lima pertanyaan penguji (sampel, pembanding, faktor bersamaan, arah sebab, ukuran) pada argumen, lalu nilai setiap opsi: melawan data, sesuai batas data, atau melampaui data.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Coret semua opsi dengan kata mutlak dan semua opsi yang membahas hal di luar data. Biasanya tersisa dua opsi. Pilih yang memakai data pembanding atau yang menyerang inti klaim.</p></div>
+</div>
+
+<h2 id="b6">Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Setelah jam buka perpustakaan daerah diperpanjang hingga malam, jumlah pengunjung naik dari 2.000 menjadi 3.000 orang per bulan. Pada periode yang sama, jumlah buku yang hilang naik dari 20 menjadi 24 buku per bulan.
+Kesimpulan yang paling tepat berdasarkan data tersebut adalah ....</p>
+<ol class="opsi">
+<li>Pengawasan perpustakaan memburuk sejak jam buka diperpanjang.</li>
+<li>Pengunjung malam hari kurang jujur dibanding pengunjung siang hari.</li>
+<li>Kenaikan jumlah buku hilang belum menunjukkan pengawasan memburuk, karena dibanding jumlah pengunjung, angka kehilangan justru turun.</li>
+<li>Perpustakaan harus kembali menutup layanan malam agar buku tidak hilang.</li>
+<li>Perpanjangan jam buka tidak berpengaruh pada jumlah pengunjung.</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: C.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Hitung rasio. Sebelum: 20 : 2.000 = 1 buku per 100 pengunjung. Sesudah: 24 : 3.000 = 0,8 buku per 100 pengunjung. Angka absolut naik 20%, tetapi basisnya naik 50%. Per pengunjung, kehilangan turun. Kesimpulan yang setia pada data: kenaikan angka hilang belum tentu berarti pengawasan memburuk.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Begitu ada dua angka yang sama-sama naik, bandingkan persentase kenaikannya. Basis naik lebih cepat (50%) daripada masalah (20%), jadi rasio masalah turun.</p></div>
+</div>
+<p>A hanya melihat angka absolut (generalisasi). B menyalahkan pengunjung malam, padahal data tidak memisahkan siang dan malam (info luar). D adalah rekomendasi, bukan kesimpulan, dan tidak sesuai data (tampak normatif). E bertentangan dengan data (salah tanda).</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Kepala dinas menyatakan: "Pelatihan pelayanan prima meningkatkan kepuasan masyarakat. Buktinya, lima kantor kecamatan yang pegawainya mengikuti pelatihan tahun ini mencatat kenaikan skor kepuasan rata-rata 12 poin."
+Informasi manakah yang paling memperlemah pernyataan tersebut?</p>
+<ol class="opsi">
+<li>Biaya pelatihan pelayanan prima tahun ini lebih mahal daripada tahun lalu.</li>
+<li>Kantor kecamatan yang tidak mengikuti pelatihan tidak mengalami kenaikan skor kepuasan.</li>
+<li>Sebagian besar peserta pelatihan adalah pegawai yang bertugas di loket.</li>
+<li>Kelima kantor kecamatan itu, pada tahun yang sama, juga pindah ke gedung baru dengan ruang tunggu yang lebih nyaman dan antrean daring.</li>
+<li>Dinas berencana melanjutkan pelatihan ke kecamatan lain tahun depan.</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Klaim inti: pelatihan → kepuasan naik. Untuk memperlemah, cari penjelasan lain yang bisa membuat kepuasan naik tanpa pelatihan. Gedung baru dan antrean daring terjadi bersamaan, sehingga kenaikan 12 poin tidak bisa dipastikan berasal dari pelatihan.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Klaim sebab-akibat? Cari opsi "faktor lain yang terjadi pada waktu yang sama".</p></div>
+</div>
+<p>B justru <b>memperkuat</b> (kelompok pembanding tanpa pelatihan tidak naik), pengecoh salah tanda. A, C, dan E benar mungkin, tetapi tidak menyentuh hubungan pelatihan dan kepuasan.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Kota A berhasil menurunkan sampah kantong plastik sebesar 40% setelah melarang kantong plastik di toko swalayan. Keberhasilan itu terjadi karena hampir semua warga kota A berbelanja kebutuhan harian di toko swalayan, dan kasir mudah mengawasi larangan tersebut. Kabupaten B berencana menerapkan larangan yang sama di toko swalayan.
+Informasi manakah yang paling memperlemah dugaan bahwa kabupaten B akan mendapatkan hasil serupa?</p>
+<ol class="opsi">
+<li>Sebagian besar warga kabupaten B berbelanja kebutuhan harian di pasar tradisional dan warung.</li>
+<li>Jumlah penduduk kabupaten B lebih sedikit daripada kota A.</li>
+<li>Kabupaten B juga memiliki toko swalayan dengan kasir.</li>
+<li>Larangan di kota A diumumkan melalui media sosial.</li>
+<li>Kabupaten B memiliki bank sampah di setiap kecamatan.</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: A.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Daftar faktor keberhasilan kota A: (1) warga belanja di swalayan, (2) kasir mengawasi. Cek di kabupaten B: jika warga B jarang belanja di swalayan, larangan di swalayan hanya menyentuh sebagian kecil kantong plastik. Faktor penentu (1) tidak ada, analogi melemah.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Analogi kebijakan: cari perbedaan pada faktor yang disebut sebagai alasan keberhasilan.</p></div>
+</div>
+<p>B adalah perbedaan permukaan (jumlah penduduk tidak disebut sebagai faktor keberhasilan). C memperkuat analogi. D dan E tidak menyentuh faktor penentu.</p>
+</details></div>
+
+<h2 id="b7">Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Tujuh pengecoh di soal induktif</h3>
+<ul>
+<li><b>Info pengganggu (paling sering):</b> opsi membahas hal yang tidak ada di data: niat, kejujuran, biaya, rencana. Terdengar masuk akal, tetapi tidak dapat dibuktikan dari data.</li>
+<li><b>Generalisasi:</b> kata "pasti", "semua", "selalu", "satu-satunya". Data beberapa kasus tidak pernah cukup untuk kata itu.</li>
+<li><b>Salah tanda:</b> opsi yang memperkuat dipasang di soal memperlemah, atau sebaliknya. Juga opsi yang bertentangan dengan data ("tidak berpengaruh").</li>
+<li><b>Konsep keliru:</b> korelasi dianggap sebab-akibat, atau adanya faktor lain dianggap menghapus pengaruh faktor yang diteliti ("tidak berpengaruh karena ada faktor lain").</li>
+<li><b>Pola sebagian:</b> kesimpulan yang hanya memakai satu bagian data dan mengabaikan data pembanding.</li>
+<li><b>Tampak normatif:</b> rekomendasi kebijakan yang terdengar bijak ("pemerintah perlu ...") padahal yang ditanya kesimpulan dari data.</li>
+<li><b>Salah urutan:</b> membalik sebab dan akibat.</li>
+</ul></div>
+<div class="kotak ingat"><h3>Ada faktor lain ≠ tidak berpengaruh</h3>
+<p>Jika data menunjukkan dua faktor terjadi bersamaan, kesimpulan yang tepat adalah "kontribusi masing-masing belum dapat dipisahkan", bukan "faktor X tidak berpengaruh". Dua-duanya bisa berpengaruh.</p></div>
+
+<h2 id="b8">Latihan</h2>
+<div class="latihan" data-kunci="B">
+<p class="soal">Sebuah kabupaten menyebarkan survei kepuasan layanan administrasi kependudukan daring melalui notifikasi di aplikasi layanan itu sendiri. Dari 1.200 responden, 93% menyatakan puas. Kepala dinas menyimpulkan bahwa masyarakat kabupaten puas terhadap layanan daring.
+Kelemahan utama kesimpulan tersebut adalah ....</p>
+<ol class="opsi">
+<li>Jumlah responden 1.200 orang terlalu banyak untuk diolah dengan teliti.</li>
+<li>Responden hanya pengguna aplikasi, sehingga warga yang kesulitan atau berhenti memakai aplikasi tidak terwakili.</li>
+<li>Persentase 93% pasti hasil rekayasa petugas.</li>
+<li>Layanan tatap muka lebih baik daripada layanan daring.</li>
+<li>Survei seharusnya dilakukan oleh kementerian, bukan kabupaten.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: kesimpulan berlaku untuk "masyarakat kabupaten", tetapi sampel hanya orang yang membuka aplikasi. Warga yang gagal memakai aplikasi (yang paling mungkin tidak puas) tidak menerima survei. Ini bias seleksi. Jalur tercepat: periksa apakah sampel mewakili populasi yang disimpulkan. A keliru karena sampel besar bukan kelemahan. C adalah tuduhan tanpa data. D dan E membahas hal di luar data.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Data program bank sampah di empat desa:
+Desa P: ada pendamping lapangan, ada insentif tunai, program berjalan.
+Desa Q: ada pendamping lapangan, tanpa insentif tunai, program berjalan.
+Desa R: tanpa pendamping lapangan, ada insentif tunai, program berhenti.
+Desa S: tanpa pendamping lapangan, tanpa insentif tunai, program berhenti.
+Kesimpulan yang paling kuat didukung data adalah ....</p>
+<ol class="opsi">
+<li>Insentif tunai adalah penyebab utama keberhasilan bank sampah.</li>
+<li>Semua desa yang mendapat pendamping lapangan pasti berhasil menjalankan bank sampah.</li>
+<li>Warga desa R dan S kurang peduli terhadap lingkungan.</li>
+<li>Di keempat desa itu, keberadaan pendamping lapangan kemungkinan menjadi faktor penentu berjalannya program.</li>
+<li>Insentif tunai terbukti merugikan program bank sampah.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: bandingkan pasangan yang berbeda satu faktor. P vs R (insentif sama-sama ada): beda pendamping, hasil berbeda. Q vs S (insentif sama-sama tidak ada): beda pendamping, hasil berbeda. P vs Q: beda insentif, hasil sama. Jadi yang membedakan hasil adalah pendamping. Jalur tercepat: cari faktor yang selalu ada saat berhasil dan selalu tidak ada saat gagal. A salah tanda (insentif tidak membedakan hasil). B terlalu kuat ("semua", "pasti") dari empat desa. C info luar. E melampaui data: insentif tidak terlihat berpengaruh, bukan merugikan.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Jumlah kasus demam berdarah yang tercatat di sebuah kabupaten naik 70% tahun ini dibanding tahun lalu. Mulai tahun ini, tes cepat demam berdarah tersedia gratis di semua puskesmas, padahal sebelumnya pemeriksaan hanya bisa dilakukan di rumah sakit daerah.
+Kesimpulan yang paling tepat adalah ....</p>
+<ol class="opsi">
+<li>Kenaikan kasus yang tercatat kemungkinan sebagian disebabkan oleh lebih banyak kasus yang terdeteksi, sehingga belum tentu penularan naik sebesar 70%.</li>
+<li>Penularan demam berdarah di kabupaten itu naik 70% tahun ini.</li>
+<li>Tes cepat di puskesmas menyebabkan warga terkena demam berdarah.</li>
+<li>Rumah sakit daerah gagal menangani demam berdarah tahun lalu.</li>
+<li>Puskesmas perlu menghentikan tes cepat agar angka kasus turun.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: cara mengukur berubah (alat tes lebih mudah dijangkau), jadi kasus yang dulu tidak tercatat sekarang tercatat. Angka naik bisa karena deteksi, bukan hanya penularan. Jalur tercepat: bedakan perubahan fenomena dengan perubahan cara mengukur. B mengabaikan perubahan alat ukur. C konsep keliru (membalik logika). D info luar. E tampak normatif dan keliru: menekan deteksi tidak mengurangi penyakit.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Pengurus RW 05 menyatakan bahwa pemasangan lampu jalan di setiap gang mengurangi pencurian. Setelah lampu dipasang enam bulan lalu, laporan pencurian di RW 05 turun 30%.
+Informasi manakah yang paling memperkuat pernyataan tersebut?</p>
+<ol class="opsi">
+<li>Lampu yang dipasang memakai tenaga surya sehingga hemat listrik.</li>
+<li>Pada periode yang sama, warga RW 05 juga mengaktifkan kembali ronda malam.</li>
+<li>Warga RW 05 merasa senang dengan adanya lampu jalan.</li>
+<li>Laporan pencurian di seluruh kota juga turun sekitar 30% pada periode yang sama.</li>
+<li>Di RW sekitar yang kondisinya serupa tetapi tidak dipasangi lampu, laporan pencurian tidak berubah pada periode yang sama.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: kelompok pembanding yang mirip dan tidak mendapat lampu tidak berubah, jadi penurunan di RW 05 lebih mungkin terkait lampu. Jalur tercepat: memperkuat sebab-akibat = tambahkan pembanding atau singkirkan faktor lain. B dan D justru memperlemah (ada faktor lain, dan tren yang sama terjadi di mana-mana), pengecoh salah tanda. A dan C tidak menyentuh hubungan lampu dan pencurian.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Data kepegawaian menunjukkan bahwa pegawai yang paling sering mengikuti pelatihan memiliki nilai kinerja tahunan paling tinggi. Kepala bagian menyimpulkan bahwa pelatihan meningkatkan kinerja pegawai.
+Informasi manakah yang paling memperlemah kesimpulan tersebut?</p>
+<ol class="opsi">
+<li>Pelatihan diadakan di luar kota sehingga memakan biaya perjalanan.</li>
+<li>Materi pelatihan disusun oleh widyaiswara berpengalaman.</li>
+<li>Atasan cenderung memilih pegawai yang kinerjanya sudah tinggi untuk dikirim mengikuti pelatihan.</li>
+<li>Sebagian pegawai yang mengikuti pelatihan merasa materinya bermanfaat.</li>
+<li>Nilai kinerja dihitung setiap akhir tahun.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: jika pegawai berkinerja tinggi yang dipilih untuk pelatihan, maka kinerja tinggi adalah penyebab seringnya pelatihan, bukan akibatnya. Arah sebab bisa terbalik. Jalur tercepat: setiap korelasi "A banyak, B tinggi", tanyakan apakah B yang menyebabkan A. B dan D tidak menguji arah hubungan pelatihan dan kinerja (D malah sedikit mendukung klaim). A dan E tidak relevan.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Program padat karya di sebuah kecamatan bertujuan mengurangi pengangguran jangka panjang. Program dinyatakan berhasil karena selama tiga bulan pelaksanaan, 500 warga yang sebelumnya menganggur mendapat pekerjaan di proyek perbaikan saluran air.
+Informasi tambahan yang paling dibutuhkan untuk menilai keberhasilan program sesuai tujuannya adalah ....</p>
+<ol class="opsi">
+<li>Jumlah anggaran yang dihabiskan untuk perbaikan saluran air.</li>
+<li>Berapa banyak dari 500 warga itu yang tetap bekerja setelah program selesai.</li>
+<li>Berapa panjang saluran air yang berhasil diperbaiki.</li>
+<li>Apakah warga yang ikut program merasa senang selama bekerja.</li>
+<li>Jumlah kecamatan lain yang menjalankan program serupa.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: tujuan program adalah pengangguran <b>jangka panjang</b>, sedangkan bukti yang dipakai hanya angka selama tiga bulan program berjalan. Ukuran yang sesuai tujuan adalah berapa banyak warga yang tetap bekerja sesudahnya. Jalur tercepat: periksa apakah ukuran keberhasilan sesuai tujuan, termasuk keberlanjutannya. A dan C mengukur hal lain (biaya, hasil fisik). D tidak mengukur pengangguran. E tidak menyentuh kecamatan ini.</p></div></div>
+
+<h2 id="b9">Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Induktif = kemungkinan. Jawaban benar biasanya berhati-hati: "kemungkinan", "belum tentu", "berkontribusi".</li>
+<li>Coret kata mutlak (pasti, semua, satu-satunya, tidak berpengaruh) dan opsi di luar data.</li>
+<li>Angka naik? Bandingkan dengan basisnya (rasio per orang). Cek juga apakah cara mengukurnya berubah.</li>
+<li>Korelasi bukan sebab: cari faktor ketiga, arah terbalik, atau data terlalu sedikit.</li>
+<li>Memperlemah: penjelasan alternatif, faktor bersamaan, sampel bias/kecil, perbedaan pada faktor penentu.</li>
+<li>Memperkuat: kelompok pembanding tidak berubah, faktor lain dikendalikan, kesamaan pada faktor penentu.</li>
+<li>Faktor penentu: bandingkan kasus yang berbeda satu faktor saja.</li>
+<li>Ada faktor lain ≠ tidak berpengaruh. Rekomendasi ≠ kesimpulan. Ukuran harus sesuai tujuan.</li>
+</ul></div>
+</article>
+<div class="ajak"><div><p class="ajak-judul">Sudah paham? Uji dirimu dengan soal waktu nyata.</p><p>Kerjakan tryout SKD lengkap 110 soal, lalu lihat diagnosis subtes yang perlu dikejar.</p></div><a class="tombol" href="/app/">Mulai tryout</a></div>
+<nav class="lanjut" aria-label="Materi sebelum dan sesudah">
+<a class="sebelum" href="/materi/tiu-penalaran-analitis/"><span>Sebelumnya</span>Penalaran Analitis: Urutan, Jadwal, dan Posisi</a>
+<a class="sesudah" href="/materi/tiu-deret/"><span>Berikutnya</span>Deret Angka dan Huruf</a>
+</nav>
+</main>
+</div><footer class="kaki"><div class="lebar">
+<p>Materi ini disusun tim Pasti ASN sebagai bahan belajar mandiri SKD CPNS. Pasti ASN adalah layanan latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Rujukan pasal dan aturan selalu cek ulang di sumber resmi.</p>
+<p><a href="/">Beranda</a> · <a href="/materi/">Materi Belajar</a> · <a href="/app/">Tryout</a> · <a href="/faq">FAQ</a> · <a href="/privasi">Kebijakan Privasi</a> · <a href="/kontak">Kontak</a></p>
+</div></footer>
+<script>(function(){
+var akar=document.documentElement;
+var t=document.querySelector('.tema');
+if(t)t.addEventListener('click',function(){var g=akar.getAttribute('data-tema')==='gelap';if(g)akar.removeAttribute('data-tema');else akar.setAttribute('data-tema','gelap');try{localStorage.setItem('pasti-asn:tema',g?'terang':'gelap')}catch(e){}});
+var m=document.querySelector('.menu-materi');
+if(m&&window.matchMedia('(min-width:1000px)').matches)m.open=true;
+var huruf='ABCDE';
+document.querySelectorAll('.latihan').forEach(function(l){
+  var kunci=l.getAttribute('data-kunci');
+  var skor={};
+  (l.getAttribute('data-skor')||'').split(',').forEach(function(p){var a=p.split(':');if(a.length===2)skor[a[0].trim()]=+a[1]});
+  var adaSkor=Object.keys(skor).length>0;
+  var pj=l.querySelector('.penjelasan');
+  var hasil=document.createElement('p');hasil.className='hasil';hasil.setAttribute('role','status');
+  if(pj)pj.parentNode.insertBefore(hasil,pj);else l.appendChild(hasil);
+  var tombol=[];
+  l.querySelectorAll('ol.opsi > li').forEach(function(li,i){
+    var h=huruf[i];
+    var b=document.createElement('button');b.type='button';b.className='pilih';
+    b.innerHTML='<span class="huruf">'+h+'</span><span class="teks-opsi">'+li.innerHTML+'</span>';
+    li.innerHTML='';li.appendChild(b);tombol.push({b:b,h:h});
+    b.addEventListener('click',function(){
+      if(l.classList.contains('terjawab'))return;
+      l.classList.add('terjawab');
+      tombol.forEach(function(x){
+        x.b.disabled=true;
+        if(adaSkor){var s=document.createElement('span');s.className='skor';s.textContent=skor[x.h];x.b.appendChild(s);if(skor[x.h]===5)x.b.classList.add('benar');}
+        else if(x.h===kunci)x.b.classList.add('benar');
+      });
+      if(adaSkor){var s5=skor[h]===5;b.classList.add(s5?'benar':'dipilih');hasil.textContent=s5?'Tepat, skor 5. Itu pilihan terbaik.':'Pilihanmu bernilai '+skor[h]+'. Pilihan skor 5 ditandai hijau.';hasil.className='hasil '+(s5?'ok':'kurang');}
+      else{var ok=h===kunci;if(!ok)b.classList.add('salah');hasil.textContent=ok?'Benar! Jawabannya '+kunci+'.':'Belum tepat. Jawaban benar: '+kunci+'.';hasil.className='hasil '+(ok?'ok':'kurang');}
+      if(pj)pj.classList.add('tampil');
+    });
+  });
+  var ulang=document.createElement('button');ulang.type='button';ulang.className='ulang';ulang.textContent='Coba lagi';
+  ulang.addEventListener('click',function(){l.classList.remove('terjawab');hasil.textContent='';hasil.className='hasil';if(pj)pj.classList.remove('tampil');tombol.forEach(function(x){x.b.disabled=false;x.b.classList.remove('benar','salah','dipilih');var s=x.b.querySelector('.skor');if(s)s.remove();});});
+  l.appendChild(ulang);
+});
+})();
+</script>
+</body>
+</html>

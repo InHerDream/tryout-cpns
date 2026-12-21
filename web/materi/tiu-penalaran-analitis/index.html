@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penalaran Analitis: Urutan, Jadwal, dan Posisi | Materi SKD Pasti ASN</title>
+<meta name="description" content="Menyusun urutan antrean, jadwal piket, dan posisi duduk dari beberapa ketentuan. Teknik grid, simbol syarat, uji opsi, dan beda pasti benar vs mungkin benar.">
+<link rel="canonical" href="https://pastiasn.id/materi/tiu-penalaran-analitis/">
+<meta property="og:title" content="Penalaran Analitis: Urutan, Jadwal, dan Posisi | Materi SKD Pasti ASN">
+<meta property="og:description" content="Menyusun urutan antrean, jadwal piket, dan posisi duduk dari beberapa ketentuan. Teknik grid, simbol syarat, uji opsi, dan beda pasti benar vs mungkin benar.">
+<meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
+<meta name="theme-color" content="#f5f4ef">
+<script>try{if(localStorage.getItem("pasti-asn:tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap")}catch(e){}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--kertas:#f5f4ef;--putih:#fffdf8;--tinta:#2a4b6a;--redup:#5a6472;--garis:#c9d1da;--bidang:#e3e8ee;--emas:#e2ae56;--emas-muda:#fbefd9;--hijau:#2f7d4f;--hijau-muda:#e1f1e6;--merah:#b2473e;--merah-muda:#f8e3e0;--biru-muda:#e4edf6;--ungu:#6b4fa0;--ungu-muda:#ece6f6;--judul:"Nunito",system-ui,sans-serif;--teks:"Hanken Grotesk",system-ui,sans-serif;--bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);--bayang-2:0 2px 4px rgba(28,53,82,.05),0 18px 40px -16px rgba(28,53,82,.28);--cincin:0 0 0 1px rgba(42,75,106,.07)}
+html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--putih:#132238;--tinta:#e9eef4;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--emas-muda:#3a3020;--hijau:#7fd19c;--hijau-muda:#163626;--merah:#f0948b;--merah-muda:#3d1f1d;--biru-muda:#1b2d45;--ungu:#c3aef0;--ungu-muda:#2a2342;--bayang-1:0 1px 2px rgba(0,0,0,.3),0 8px 18px -8px rgba(0,0,0,.55);--bayang-2:0 2px 4px rgba(0,0,0,.3),0 20px 40px -14px rgba(0,0,0,.7);--cincin:0 0 0 1px rgba(233,238,244,.07)}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1.0625rem/1.7 var(--teks)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--judul);line-height:1.25;margin:0}
+.lebar{width:min(1180px,100% - 1.5rem);margin-inline:auto}
+/* kepala */
+.kepala{position:sticky;top:0;z-index:5;padding:.75rem 0 0;pointer-events:none}
+.pil{pointer-events:auto;width:min(1180px,100% - 1.5rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.4rem .45rem .4rem 1.05rem;border-radius:999px;background:color-mix(in srgb,var(--putih) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.merek{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.2rem var(--judul)}
+.merek img{width:36px;height:36px}
+.kanan{display:flex;align-items:center;gap:.4rem}
+.tautan{text-decoration:none;font-weight:600;padding:.5rem .8rem;border-radius:999px}
+.tautan:hover{background:var(--bidang)}
+.tema{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.tema:hover{background:var(--bidang)}
+.masuk{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--tinta);color:var(--kertas);font-weight:600;font-size:.97rem;text-decoration:none}
+@media (max-width:520px){.tautan{display:none}.masuk{padding:.4rem .8rem}}
+/* tata halaman */
+.tata{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.5rem;margin-block:1.5rem 2rem;align-items:start}
+@media (max-width:999px){.tata{grid-template-columns:1fr;gap:.75rem}}
+.samping{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1);padding:.9rem 1rem}
+@media (max-width:999px){.samping{position:static;max-height:none}}
+.menu-materi summary{cursor:pointer;font:800 1rem var(--judul);list-style:none;display:flex;justify-content:space-between}
+.menu-materi summary::after{content:"▾"}
+.menu-materi[open] summary::after{content:"▴"}
+.grup{margin-top:.9rem}
+.grup-judul{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--redup)}
+.grup ul{list-style:none;margin:.3rem 0 0;padding:0}
+.grup a{display:block;padding:.3rem .6rem;border-radius:10px;text-decoration:none;font-size:.95rem;line-height:1.35}
+.grup a:hover{background:var(--bidang)}
+.grup a[aria-current]{background:var(--tinta);color:var(--kertas);font-weight:600}
+.lembar{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.25rem,4.5vw,3rem);min-width:0}
+.remah{font-size:.9rem;color:var(--redup)}
+.remah span{margin-inline:.25rem}
+.label{display:inline-block;margin:.9rem 0 0;padding:.15rem .7rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.04em;background:var(--bidang)}
+.label.twk{background:#f6dfdc;color:#8a2f27}
+.label.tiu{background:#dce8f6;color:#1f4f86}
+.label.tkp{background:#dff0e3;color:#255e3a}
+.label.dasar{background:var(--emas-muda);color:#7a5413}
+html[data-tema=gelap] .label.twk{background:#43221f;color:#f3b4ad}
+html[data-tema=gelap] .label.tiu{background:#1d3352;color:#a9c9f0}
+html[data-tema=gelap] .label.tkp{background:#1a3a26;color:#9edcb2}
+html[data-tema=gelap] .label.dasar{color:#f0cf93}
+.lembar h1{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.5rem);margin-top:.5rem}
+.ringkas-atas{font-size:1.15rem;color:var(--redup);margin:.6rem 0 0}
+.info{font-size:.9rem;color:var(--redup);margin:.4rem 0 0}
+.daftar-isi{margin-top:1.5rem;padding:1rem 1.25rem;border-radius:16px;border:1px dashed var(--garis)}
+.daftar-isi p{margin:0;font-weight:600;font-size:.9rem}
+.daftar-isi ol{margin:.4rem 0 0;padding-left:1.2rem;columns:2;column-gap:2rem;font-size:.95rem}
+@media (max-width:640px){.daftar-isi ol{columns:1}}
+/* isi */
+.isi{margin-top:1rem}
+.isi h2{font-weight:800;font-size:clamp(1.35rem,3vw,1.6rem);margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--garis)}
+.isi h3{font-weight:800;font-size:1.15rem;margin-top:1.6rem}
+.isi h4{font-weight:800;font-size:1rem;margin-top:1rem}
+.isi p,.isi ul,.isi ol,.isi table{margin:.75rem 0 0}
+.isi ul,.isi ol{padding-left:1.3rem}
+.isi li+li{margin-top:.3rem}
+.isi code,.isi .rumus-baris{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.93em;background:var(--bidang);padding:.05rem .35rem;border-radius:6px}
+.isi .lead{font-size:1.12rem}
+.isi mark{background:var(--emas-muda);color:inherit;padding:0 .2rem;border-radius:4px}
+.tabel-bungkus{overflow-x:auto}
+.isi table{width:100%;border-collapse:collapse;font-size:.96rem}
+.isi th,.isi td{text-align:left;vertical-align:top;padding:.6rem .6rem;border-bottom:1px solid var(--garis)}
+.isi th{font-weight:600;background:var(--bidang)}
+.isi thead th:first-child{border-top-left-radius:10px}
+.isi thead th:last-child{border-top-right-radius:10px}
+/* kotak */
+.kotak{margin-top:1.25rem;padding:1rem 1.25rem;border-radius:16px;background:var(--bidang);border-left:5px solid var(--tinta)}
+.kotak>h3,.kotak>h4{margin-top:0;font-size:1.02rem;display:flex;gap:.5rem;align-items:center}
+.kotak>:first-child{margin-top:0}
+.kotak.inti{background:var(--biru-muda);border-color:#3c6fa5}
+.kotak.inti>h3::before{content:"💡"}
+.kotak.rumus{background:var(--emas-muda);border-color:var(--emas)}
+.kotak.rumus>h3::before{content:"🧮"}
+.kotak.jebakan{background:var(--merah-muda);border-color:var(--merah)}
+.kotak.jebakan>h3::before{content:"⚠️"}
+.kotak.tips{background:var(--hijau-muda);border-color:var(--hijau)}
+.kotak.tips>h3::before{content:"⚡"}
+.kotak.ingat{background:var(--ungu-muda);border-color:var(--ungu)}
+.kotak.ingat>h3::before{content:"📌"}
+.kotak.ringkas{background:var(--putih);border:2px solid var(--tinta);border-left-width:5px}
+.kotak.ringkas>h3::before{content:"✅"}
+/* dua jalur */
+.duajalur{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+@media (max-width:700px){.duajalur{grid-template-columns:1fr}}
+.jalur{border-radius:16px;padding:1rem 1.15rem;border:1.5px solid var(--garis)}
+.jalur>h4{margin:0 0 .3rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
+.jalur.lengkap>h4::before{content:"🧭 "}
+.jalur.cepat{border-color:var(--emas);background:var(--emas-muda)}
+.jalur.cepat>h4::before{content:"⚡ "}
+.jalur>:nth-child(2){margin-top:0}
+/* contoh soal & latihan */
+.contoh,.latihan{margin-top:1.4rem;border-radius:18px;padding:1.1rem 1.25rem;border:1.5px solid var(--garis);background:var(--kertas)}
+.contoh::before,.latihan::before{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.contoh::before{content:"Contoh dibahas";background:var(--bidang)}
+.latihan::before{content:"Latihan · klik jawabanmu";background:var(--tinta);color:var(--kertas)}
+.contoh .soal,.latihan .soal{margin-top:.2rem;font-weight:600;white-space:pre-line}
+.contoh ol.opsi{list-style:upper-alpha}
+.latihan ol.opsi{list-style:none;padding:0;display:grid;gap:.5rem}
+.latihan ol.opsi li+li{margin-top:0}
+.pilih{width:100%;display:flex;gap:.75rem;align-items:flex-start;text-align:left;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--garis);background:var(--putih);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.pilih:hover:not(:disabled){border-color:var(--tinta)}
+.pilih:disabled{cursor:default}
+.pilih .huruf{flex:none;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:var(--bidang);font-weight:600;font-size:.9rem}
+.pilih .teks-opsi{flex:1}
+.pilih .skor{flex:none;font-weight:600;font-size:.85rem;padding:.1rem .55rem;border-radius:999px;background:var(--bidang)}
+.pilih.benar{border-color:var(--hijau);background:var(--hijau-muda)}
+.pilih.benar .huruf{background:var(--hijau);color:#fff}
+.pilih.salah{border-color:var(--merah);background:var(--merah-muda)}
+.pilih.salah .huruf{background:var(--merah);color:#fff}
+.pilih.dipilih{border-color:var(--emas);background:var(--emas-muda)}
+.hasil{font-weight:600;margin:.75rem 0 0}
+.hasil:empty{display:none}
+.hasil.ok{color:var(--hijau)}
+.hasil.kurang{color:var(--merah)}
+.penjelasan{display:none;margin-top:.6rem;padding:.9rem 1rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis)}
+.penjelasan.tampil{display:block}
+.penjelasan>:first-child{margin-top:0}
+.ulang{display:none;margin-top:.75rem;border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-size:.92rem;cursor:pointer;padding:.3rem 0}
+.latihan.terjawab .ulang{display:inline-block}
+details.bahas{margin-top:.8rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis);padding:.6rem 1rem}
+details.bahas summary{cursor:pointer;font-weight:600}
+details.bahas[open] summary{margin-bottom:.4rem}
+/* diagram */
+figure.diagram{margin:1.25rem 0 0;padding:1rem;border-radius:16px;background:var(--putih);border:1px solid var(--garis);text-align:center;overflow-x:auto}
+figure.diagram svg{max-width:100%;height:auto;color:var(--tinta)}
+figure.diagram figcaption{font-size:.9rem;color:var(--redup);margin-top:.5rem}
+.langkah{counter-reset:l;list-style:none;padding-left:0!important}
+.langkah>li{counter-increment:l;position:relative;padding-left:2.4rem}
+.langkah>li::before{content:counter(l);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--tinta);color:var(--kertas);display:grid;place-items:center;font-weight:600;font-size:.85rem}
+/* ajakan & navigasi */
+.ajak{margin-top:2.5rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.25rem 1.4rem;border-radius:20px;background:var(--tinta);color:var(--kertas)}
+.ajak p{margin:0}
+.ajak-judul{font:800 1.15rem var(--judul)}
+.tombol{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.3rem;border-radius:999px;background:var(--emas);color:#1d2a38;font-weight:600;text-decoration:none}
+.lanjut{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.lanjut a{display:block;padding:.9rem 1.1rem;border-radius:16px;border:1.5px solid var(--garis);text-decoration:none;font-weight:600;line-height:1.35}
+.lanjut a:hover{border-color:var(--tinta)}
+.lanjut a span{display:block;font-size:.8rem;font-weight:400;color:var(--redup)}
+.lanjut .sesudah{text-align:right}
+@media (max-width:560px){.lanjut{grid-template-columns:1fr}.lanjut .sesudah{text-align:left}}
+/* indeks */
+.indeks{margin-block:1.5rem 3rem}
+.pembuka{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.5rem,5vw,3.25rem)}
+.pembuka h1{font-weight:800;font-size:clamp(2rem,5.5vw,3.2rem);margin-top:.6rem;max-width:18ch}
+.pembuka>p{max-width:62ch;font-size:1.12rem}
+.angka{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.25rem}
+.angka b{display:block;font:800 2rem var(--judul)}
+.angka span{color:var(--redup);font-size:.92rem}
+.grup-indeks{margin-top:2.25rem}
+.grup-indeks h2{font-weight:800;font-size:1.45rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.grup-indeks h2 .label{margin:0}
+.kartu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.kartu{display:flex;flex-direction:column;gap:.4rem;padding:1.15rem 1.25rem;border-radius:20px;background:var(--putih);box-shadow:var(--cincin),var(--bayang-1);text-decoration:none;transition:transform .15s}
+.kartu:hover{transform:translateY(-2px)}
+.kartu-judul{font:800 1.1rem/1.3 var(--judul)}
+.kartu-isi{color:var(--redup);font-size:.95rem;line-height:1.5;flex:1}
+.kartu-info{font-size:.82rem;font-weight:600}
+.kaki{padding:1rem 0 2.5rem;color:var(--redup);font-size:.93rem}
+.kaki p{margin:.5rem 0 0;max-width:80ch}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}}
+</style>
+</head>
+<body>
+<header class="kepala"><div class="pil"><a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="36" height="36">Pasti ASN</a><nav class="kanan"><a class="tautan" href="/materi/">Materi</a><button class="tema" type="button" aria-label="Ganti tema terang atau gelap"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="masuk" href="/app/">Coba tryout</a></nav></div></header>
+<div class="tata lebar">
+<aside class="samping" aria-label="Semua materi"><details class="menu-materi"><summary>Semua materi</summary><div class="grup"><p class="grup-judul">Mulai di sini</p><ul><li><a href="/materi/strategi-skd/">Strategi SKD</a></li></ul></div><div class="grup"><p class="grup-judul">TWK: Tes Wawasan Kebangsaan</p><ul><li><a href="/materi/twk-nasionalisme/">Nasionalisme</a></li><li><a href="/materi/twk-integritas/">Integritas</a></li><li><a href="/materi/twk-bela-negara/">Bela Negara</a></li><li><a href="/materi/twk-empat-konsensus/">Empat Konsensus</a></li><li><a href="/materi/twk-bahasa-indonesia/">Bahasa Indonesia</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Verbal</p><ul><li><a href="/materi/tiu-silogisme/">Silogisme</a></li><li><a href="/materi/tiu-penalaran-analitis/" aria-current="page">Penalaran analitis</a></li><li><a href="/materi/tiu-penalaran-induktif/">Penalaran induktif</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Numerik</p><ul><li><a href="/materi/tiu-deret/">Deret</a></li><li><a href="/materi/tiu-berhitung-persentase/">Berhitung &amp; Persentase</a></li><li><a href="/materi/tiu-perbandingan-kuantitatif/">Perbandingan kuantitatif</a></li><li><a href="/materi/tiu-soal-cerita/">Soal Cerita</a></li><li><a href="/materi/tiu-himpunan-peluang/">Himpunan &amp; Peluang</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Figural</p><ul><li><a href="/materi/tiu-analogi-gambar/">Analogi gambar</a></li><li><a href="/materi/tiu-serial-gambar/">Serial gambar</a></li><li><a href="/materi/tiu-matriks-gambar/">Matriks gambar</a></li></ul></div><div class="grup"><p class="grup-judul">TKP: Tes Karakteristik Pribadi</p><ul><li><a href="/materi/tkp-pelayanan-publik/">Pelayanan Publik</a></li><li><a href="/materi/tkp-jejaring-kerja/">Jejaring Kerja</a></li><li><a href="/materi/tkp-sosial-budaya/">Sosial Budaya</a></li><li><a href="/materi/tkp-teknologi-informasi/">Teknologi informasi</a></li><li><a href="/materi/tkp-profesionalisme/">Profesionalisme</a></li><li><a href="/materi/tkp-antiradikalisme/">Antiradikalisme</a></li></ul></div></details></aside>
+<main class="lembar">
+<nav class="remah" aria-label="Lokasi"><a href="/materi/">Materi</a> <span>›</span> TIU Verbal</nav>
+<p class="label tiu">TIU · Verbal</p>
+<h1>Penalaran Analitis: Urutan, Jadwal, dan Posisi</h1>
+<p class="ringkas-atas">Menyusun urutan antrean, jadwal piket, dan posisi duduk dari beberapa ketentuan. Teknik grid, simbol syarat, uji opsi, dan beda pasti benar vs mungkin benar.</p>
+<p class="info">± 18 menit baca · Muncul ±4 soal per paket</p>
+<nav class="daftar-isi" aria-label="Daftar isi"><p>Di halaman ini</p><ol><li><a href="#b1">Bentuk soal penalaran analitis</a></li><li><a href="#b2">Langkah 1: tulis ketentuan dalam simbol</a></li><li><a href="#b3">Langkah 2: urutkan ketentuan dari yang paling mengikat</a></li><li><a href="#b4">Langkah 3: gambar grid dan isi</a></li><li><a href="#b5">&quot;Pasti benar&quot;, &quot;mungkin benar&quot;, dan &quot;tidak mungkin&quot;</a></li><li><a href="#b6">Pola soal yang sering muncul</a></li><li><a href="#b7">Cara menjawab langkah demi langkah</a></li><li><a href="#b8">Bonus: duduk melingkar dan penugasan</a></li><li><a href="#b9">Contoh dibahas</a></li><li><a href="#b10">Jebakan yang sering muncul</a></li><li><a href="#b11">Latihan</a></li><li><a href="#b12">Ringkasan satu layar</a></li></ol></nav>
+<article class="isi">
+<p class="lead">Soal penalaran analitis memberimu beberapa orang, beberapa posisi (nomor antrean, giliran presentasi, hari piket), dan sederet ketentuan. Tugasmu menyusun puzzle itu. Soal ini tidak butuh rumus, tetapi butuh <b>urutan kerja yang rapi</b>: gambar grid, tulis syarat dalam simbol, mulai dari syarat yang paling mengunci. Dengan cara itu, satu soal selesai dalam 60 sampai 90 detik.</p>
+
+<h2 id="b1">Bentuk soal penalaran analitis</h2>
+<p>Di bank soal Pasti ASN, hampir semua soal analitis berbentuk <b>susunan berjajar</b>: enam orang mengisi enam posisi berurutan, satu orang satu posisi. Konteksnya berganti-ganti, tetapi strukturnya sama.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Konteks di soal</th><th>Posisinya</th><th>Arti "sebelum"</th></tr></thead>
+<tbody>
+<tr><td>Antrean loket</td><td>Nomor antrean 1 sampai 6</td><td>"Di depan" = nomor lebih kecil</td></tr>
+<tr><td>Giliran presentasi</td><td>Giliran ke-1 sampai ke-6</td><td>Tampil lebih dulu</td></tr>
+<tr><td>Jadwal piket</td><td>Senin sampai Sabtu</td><td>Hari lebih awal</td></tr>
+</tbody></table></div>
+<p>Dua bentuk lain kadang muncul di ujian SKD: <b>duduk melingkar</b> (meja bundar) dan <b>penugasan</b> (mencocokkan orang dengan tugas dan hari). Keduanya dibahas singkat di bawah, dengan alat yang sama: grid.</p>
+<div class="kotak ingat"><h3>Satu prinsip untuk semua soal</h3>
+<p>Setiap ketentuan adalah <b>pagar</b>. Jawaban benar adalah susunan yang lolos <mark>semua</mark> pagar. Lolos empat dari lima pagar tetap salah. Hampir setiap pengecoh di bank soal dibuat dengan cara ini: melanggar tepat satu ketentuan saja.</p></div>
+
+<h2 id="b2">Langkah 1: tulis ketentuan dalam simbol</h2>
+<p>Kalimat ketentuan panjang dan mudah terbaca keliru. Ubah setiap kalimat menjadi simbol pendek di kertas buram. Pakai huruf depan nama.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Kalimat di soal</th><th>Simbol</th><th>Artinya di grid</th></tr></thead>
+<tbody>
+<tr><td>Rudi mendapat giliran ke-3</td><td><code>R = 3</code></td><td>Posisi pasti. Langsung isi.</td></tr>
+<tr><td>Joko tepat di depan Hana / Andi tepat sehari sebelum Kartika</td><td><code>JH</code> (blok)</td><td>Dua kotak menempel, urutan tetap.</td></tr>
+<tr><td>Di antara Rina dan Citra ada tepat satu orang</td><td><code>R _ C</code> atau <code>C _ R</code></td><td>Jarak tepat 2 posisi, arah bebas.</td></tr>
+<tr><td>Putri di posisi pertama atau terakhir</td><td><code>P ∈ {1, 6}</code></td><td>Hanya dua kemungkinan.</td></tr>
+<tr><td>Wahyu tampil sebelum Rudi</td><td><code>W &lt; R</code></td><td>W di kiri R, jarak bebas.</td></tr>
+<tr><td>Eko dan Tono tidak berurutan langsung</td><td><code>E ≠≠ T</code> (tidak menempel)</td><td>Tidak boleh di kotak bersebelahan.</td></tr>
+<tr><td>Rina tidak mendapat nomor 5</td><td><code>R ≠ 5</code></td><td>Coret satu kotak untuk R.</td></tr>
+</tbody></table></div>
+<div class="kotak jebakan"><h3>Hati-hati dengan tiga pasang kata ini</h3>
+<ul>
+<li><b>"Sebelum" vs "tepat sebelum".</b> "Sebelum" boleh berjarak. "Tepat sebelum" harus menempel.</li>
+<li><b>"Tidak berurutan langsung" tidak mengatur siapa duluan.</b> E bisa di kiri atau kanan T, asal tidak menempel.</li>
+<li><b>"Di antara X dan Y ada tepat satu orang"</b> tidak menyebut arah. X bisa di kiri atau di kanan.</li>
+</ul></div>
+
+<h2 id="b3">Langkah 2: urutkan ketentuan dari yang paling mengikat</h2>
+<p>Jangan memakai ketentuan sesuai urutan nomor di soal. Pakai sesuai <b>kekuatannya</b>. Ketentuan kuat mengunci posisi, ketentuan lemah hanya menyaring.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Urutan pakai</th><th>Jenis ketentuan</th><th>Kenapa</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><b>Syarat tambahan di pertanyaan</b> ("Jika Tari di giliran ke-4, ...")</td><td>Berlaku hanya untuk soal itu, dan paling sering dilupakan.</td></tr>
+<tr><td>1</td><td>Posisi pasti (<code>R = 3</code>)</td><td>Satu kotak langsung terisi.</td></tr>
+<tr><td>2</td><td>Blok "tepat sebelum" (<code>JH</code>)</td><td>Dua orang bergerak sebagai satu kesatuan. Pilihan tempatnya sedikit.</td></tr>
+<tr><td>3</td><td>Jarak tetap (<code>R _ C</code>)</td><td>Pasangan posisinya terbatas.</td></tr>
+<tr><td>4</td><td>Pilihan terbatas (<code>P ∈ {1, 6}</code>)</td><td>Paling banyak dua cabang.</td></tr>
+<tr><td>5</td><td>Sebelum/sesudah (<code>W &lt; R</code>)</td><td>Menyaring, jarang mengunci sendirian.</td></tr>
+<tr><td>6</td><td>Tidak menempel, larangan posisi</td><td>Paling longgar. Dipakai terakhir untuk mencoret.</td></tr>
+</tbody></table></div>
+<div class="kotak tips"><h3>Gabungkan ketentuan yang berbagi nama</h3>
+<p>Jika dua ketentuan menyebut orang yang sama, satukan. Contoh: "A sebelum B" dan "B tepat sebelum C" menjadi <code>A … B C</code>. Satu rangkaian lebih mudah ditempatkan daripada dua ketentuan terpisah.</p></div>
+
+<h2 id="b4">Langkah 3: gambar grid dan isi</h2>
+<p>Gambar enam kotak berjajar. Isi yang pasti, lalu tulis kemungkinan di bawah kotak yang belum pasti. Bila sebuah ketentuan bercabang dua (misalnya <code>P ∈ {1, 6}</code>), coba satu cabang; bila menabrak ketentuan lain, cabang itu gugur dan cabang lain pasti benar.</p>
+<figure class="diagram">
+<svg viewBox="0 0 620 200" width="620" role="img" aria-label="Grid enam kotak hari Senin sampai Sabtu. Kamis berisi Irfan, Sabtu berisi Gilang, Senin sampai Rabu berisi blok Hana Kirana dan satu orang lain.">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<text x="10" y="22" font-weight="bold">Grid piket (contoh dibahas 2)</text>
+<g stroke="currentColor" stroke-width="2">
+<rect x="10" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="111" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="212" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="313" y="60" width="95" height="56" rx="8" fill="#e2ae56" fill-opacity=".45"/>
+<rect x="414" y="60" width="95" height="56" rx="8" fill="#3c6fa5" fill-opacity=".08"/>
+<rect x="515" y="60" width="95" height="56" rx="8" fill="#2f7d4f" fill-opacity=".3"/>
+</g>
+<text x="57" y="50" text-anchor="middle">Senin</text><text x="158" y="50" text-anchor="middle">Selasa</text><text x="259" y="50" text-anchor="middle">Rabu</text><text x="360" y="50" text-anchor="middle">Kamis</text><text x="461" y="50" text-anchor="middle">Jumat</text><text x="562" y="50" text-anchor="middle">Sabtu</text>
+<text x="360" y="94" text-anchor="middle" font-weight="bold" font-size="16">Irfan</text>
+<text x="562" y="94" text-anchor="middle" font-weight="bold" font-size="16">Gilang</text>
+<text x="461" y="94" text-anchor="middle" font-size="12">J / L</text>
+<text x="158" y="140" text-anchor="middle" font-size="12">blok H K di Senin–Rabu</text>
+<path d="M20 126 H298" stroke="#b2473e" stroke-width="2" fill="none"/>
+<text x="360" y="140" text-anchor="middle" font-size="12">syarat pasti</text>
+<text x="562" y="140" text-anchor="middle" font-size="12">hasil coba cabang</text>
+<text x="10" y="180" font-size="12">Gilang ∈ {Senin, Sabtu}. Cabang Senin gugur (Joko dan Lina terpaksa menempel), jadi Gilang pasti Sabtu.</text>
+</g></svg>
+<figcaption>Isi kotak pasti lebih dulu (Irfan), lalu uji cabang (Gilang). Kotak sisa tinggal sedikit kemungkinan.</figcaption>
+</figure>
+
+<h2 id="b5">"Pasti benar", "mungkin benar", dan "tidak mungkin"</h2>
+<p>Banyak soal tidak menanyakan satu susunan, tetapi menanyakan pernyataan. Kata kerja di pertanyaan menentukan cara kerjamu.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Pertanyaan</th><th>Arti</th><th>Cara cepat</th></tr></thead>
+<tbody>
+<tr><td><b>Pasti benar</b></td><td>Benar di <mark>semua</mark> susunan yang sah</td><td>Cari dua susunan sah yang berbeda. Coret opsi yang gagal di salah satunya.</td></tr>
+<tr><td><b>Mungkin benar / dapat benar</b></td><td>Benar di <mark>minimal satu</mark> susunan sah</td><td>Cukup temukan satu susunan sah yang membuat opsi itu benar.</td></tr>
+<tr><td><b>Tidak mungkin / pasti salah</b></td><td>Salah di semua susunan sah</td><td>Cari opsi yang menabrak ketentuan, apa pun susunannya.</td></tr>
+<tr><td><b>Dapat benar, KECUALI</b></td><td>Empat opsi mungkin benar, satu tidak mungkin</td><td>Sama dengan "tidak mungkin".</td></tr>
+</tbody></table></div>
+<div class="kotak inti"><h3>Jebakan utama soal analitis</h3>
+<p>Opsi "mungkin benar" diletakkan di soal "pasti benar". Kamu menyusun satu susunan sah, melihat opsi itu benar di susunanmu, lalu memilihnya. Padahal di susunan sah yang lain opsi itu salah. <b>Satu susunan contoh tidak cukup untuk "pasti".</b> Bukti terkuat untuk "pasti" adalah alasan: "posisi ini terkunci karena ketentuan X dan Y".</p></div>
+
+<h2 id="b6">Pola soal yang sering muncul</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Pola</th><th>Kalimat pertanyaan</th><th>Strategi</th></tr></thead>
+<tbody>
+<tr><td><b>1. Uji opsi susunan</b></td><td>"Manakah urutan berikut yang memenuhi semua ketentuan?"</td><td>Jangan menyusun sendiri. Ambil satu ketentuan, cek ke kelima opsi, coret yang melanggar. Ulangi.</td></tr>
+<tr><td><b>2. Syarat tambahan</b></td><td>"Jika X di posisi 4, siapakah yang di posisi 6?"</td><td>Masukkan syarat "jika" ke grid lebih dulu, lalu ketentuan kuat. Biasanya posisi yang ditanya langsung terkunci.</td></tr>
+<tr><td><b>3. Pernyataan pasti benar</b></td><td>"Pernyataan manakah yang pasti benar?"</td><td>Gabungkan ketentuan menjadi rangkaian, cari posisi yang terkunci, atau uji dua susunan sah.</td></tr>
+<tr><td><b>4. Slot sisa</b></td><td>Tiga posisi awal sudah terkunci, tiga orang sisa dengan syarat "tidak berurutan"</td><td>Tiga kotak berurutan + dua orang tidak boleh menempel = keduanya di ujung, orang ketiga di tengah.</td></tr>
+</tbody></table></div>
+
+<h2 id="b7">Cara menjawab langkah demi langkah</h2>
+<ol class="langkah">
+<li><b>Baca pertanyaannya dulu.</b> Cari kata "jika" (syarat tambahan) dan kata "pasti/mungkin/tidak mungkin".</li>
+<li><b>Ubah ketentuan ke simbol</b> dan gambar grid enam kotak.</li>
+<li><b>Isi dari yang paling mengikat:</b> syarat tambahan, posisi pasti, blok, jarak tetap, pilihan terbatas.</li>
+<li><b>Bercabang bila perlu.</b> Coba satu cabang. Kalau menabrak ketentuan, cabang lain yang benar.</li>
+<li><b>Untuk soal uji opsi,</b> centang ketentuan satu per satu ke semua opsi. Jangan berhenti setelah satu opsi tampak cocok; pastikan empat opsi lain gugur.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Susun semua susunan yang sah (biasanya 2 sampai 8), lalu cek setiap opsi terhadap semuanya. Paling aman, tetapi bisa memakan 3 menit.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Pakai ketentuan terkuat lebih dulu. Untuk uji opsi: dua ketentuan termudah biasanya sudah mencoret tiga opsi. Untuk "pasti benar": cari posisi yang terkunci oleh rangkaian ketentuan, lalu cocokkan dengan opsi.</p></div>
+</div>
+
+<h2 id="b8">Bonus: duduk melingkar dan penugasan</h2>
+<h3>Duduk melingkar</h3>
+<p>Di meja bundar tidak ada "posisi pertama". Supaya tidak bingung, <b>tetapkan satu orang di kursi 1</b> (biasanya orang yang paling banyak disebut), lalu beri nomor kursi searah jarum jam. Pada meja 6 kursi, "berhadapan" berarti selisih 3 kursi, dan "bersebelahan" berarti selisih 1 (kursi 6 bersebelahan dengan kursi 1).</p>
+<figure class="diagram">
+<svg viewBox="0 0 260 230" width="260" role="img" aria-label="Meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam. Kursi 1 dan 4 berhadapan.">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<circle cx="130" cy="110" r="58" fill="#e2ae56" fill-opacity=".25" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor" stroke-width="2" fill="#3c6fa5" fill-opacity=".15">
+<circle cx="130" cy="28" r="16"/><circle cx="201" cy="69" r="16"/><circle cx="201" cy="151" r="16"/>
+<circle cx="130" cy="192" r="16"/><circle cx="59" cy="151" r="16"/><circle cx="59" cy="69" r="16"/>
+</g>
+<text x="130" y="33" text-anchor="middle" font-weight="bold">1</text><text x="201" y="74" text-anchor="middle" font-weight="bold">2</text><text x="201" y="156" text-anchor="middle" font-weight="bold">3</text>
+<text x="130" y="197" text-anchor="middle" font-weight="bold">4</text><text x="59" y="156" text-anchor="middle" font-weight="bold">5</text><text x="59" y="74" text-anchor="middle" font-weight="bold">6</text>
+<path d="M130 46 V174" stroke="#b2473e" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="138" y="115" font-size="11">berhadapan</text>
+<text x="130" y="225" text-anchor="middle" font-size="11">nomor searah jarum jam</text>
+</g></svg>
+<figcaption>Kursi 1 berhadapan dengan 4, kursi 2 dengan 5, kursi 3 dengan 6.</figcaption>
+</figure>
+<div class="kotak tips"><h3>Kanan atau kiri?</h3>
+<p>Bila soal tidak menyebut kanan/kiri, susunan dan bayangan cerminnya sama-sama sah. Jawaban tentang "berhadapan" atau "bersebelahan" tetap sama di keduanya, jadi kamu tidak perlu memusingkan arah.</p></div>
+<h3>Penugasan (tabel silang)</h3>
+<p>Bila setiap orang dipasangkan dengan satu tugas dan satu hari, buat tabel: baris = orang, kolom = tugas atau hari. Beri ✗ untuk yang dilarang, ✓ untuk yang pasti. Satu baris yang tinggal satu kotak kosong otomatis ✓, dan kolom itu tertutup untuk orang lain.</p>
+
+<h2 id="b9">Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Enam pegawai, yaitu Ani, Bayu, Citra, Dedi, Eka, dan Fajar, mendapat giliran presentasi ke-1 sampai ke-6, satu orang setiap giliran. Ketentuannya:
+1. Dedi mendapat giliran ke-2.
+2. Bayu tampil tepat sebelum Eka.
+3. Ani dan Fajar tidak tampil berurutan langsung.
+4. Citra tidak mendapat giliran ke-6.
+Manakah urutan berikut yang memenuhi semua ketentuan?</p>
+<ol class="opsi">
+<li>Dedi – Citra – Ani – Bayu – Eka – Fajar</li>
+<li>Citra – Dedi – Ani – Eka – Bayu – Fajar</li>
+<li>Citra – Dedi – Bayu – Eka – Ani – Fajar</li>
+<li>Citra – Dedi – Ani – Bayu – Eka – Fajar</li>
+<li>Ani – Dedi – Bayu – Eka – Fajar – Citra</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Cek setiap opsi terhadap keempat ketentuan. A: Dedi di giliran ke-1 (melanggar 1). B: Eka sebelum Bayu (melanggar 2). C: Ani ke-5 dan Fajar ke-6 menempel (melanggar 3). E: Citra di giliran ke-6 (melanggar 4). D lolos semua: Dedi ke-2, Bayu–Eka menempel, Ani ke-3 dan Fajar ke-6 berjauhan, Citra ke-1.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Ketentuan 1 (posisi pasti) mencoret A. Ketentuan 4 mencoret E. Ketentuan 2 (blok BE) mencoret B. Sisa C dan D, cukup cek ketentuan 3: C gugur.</p></div>
+</div>
+<p>Perhatikan: setiap pengecoh hanya melanggar <b>satu</b> ketentuan. Kalau kamu berhenti mengecek setelah tiga ketentuan, C dan D tampak sama-sama benar.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Enam pegawai, yaitu Gilang, Hana, Irfan, Joko, Kirana, dan Lina, dijadwalkan piket Senin sampai Sabtu, satu orang setiap hari. Ketentuannya:
+1. Irfan piket hari Kamis.
+2. Hana piket lebih awal daripada Irfan.
+3. Joko dan Lina tidak piket pada hari berurutan.
+4. Gilang piket pada hari pertama atau terakhir.
+5. Kirana piket tepat sehari setelah Hana.
+Jika Joko piket hari Senin, siapakah yang piket hari Jumat?</p>
+<ol class="opsi">
+<li>Kirana</li>
+<li>Lina</li>
+<li>Gilang</li>
+<li>Hana</li>
+<li>Joko</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Simbol: I = Kamis, H &lt; I, J ≠≠ L, G ∈ {Senin, Sabtu}, blok HK. Blok HK harus sebelum Kamis, jadi di Senin–Selasa atau Selasa–Rabu. Syarat tambahan: Joko Senin. Maka Gilang tidak bisa Senin, jadi Gilang Sabtu. Blok HK tidak bisa di Senin, jadi HK = Selasa–Rabu. Sisa satu hari: Jumat, untuk Lina. Cek: Joko (Senin) dan Lina (Jumat) tidak berurutan. Sah. Susunan: Joko – Hana – Kirana – Irfan – Lina – Gilang.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Isi syarat "jika" dulu (Joko Senin), lalu posisi pasti (Irfan Kamis). Gilang terdorong ke Sabtu, blok HK terdorong ke Selasa–Rabu. Kotak Jumat tinggal untuk satu orang: Lina.</p></div>
+</div>
+<p>Kenapa Gilang menggoda: Gilang memang terkunci di hari terakhir, tetapi yang ditanya Jumat, bukan Sabtu. Teliti nama hari di pertanyaan. Kirana dan Hana tidak mungkin di Jumat karena blok HK harus sebelum Kamis. Joko sudah di Senin.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Enam pegawai, yaitu Tomi, Umi, Vina, Wawan, Yudi, dan Zaki, mendapat giliran presentasi ke-1 sampai ke-6. Ketentuannya:
+1. Vina tampil tepat sebelum Wawan.
+2. Umi mendapat giliran ke-3.
+3. Zaki tampil lebih awal daripada Umi.
+4. Tomi dan Yudi tidak tampil berurutan langsung.
+5. Wawan tidak mendapat giliran ke-6.
+Pernyataan manakah yang pasti benar?</p>
+<ol class="opsi">
+<li>Tomi mendapat giliran ke-6.</li>
+<li>Yudi mendapat giliran ke-1.</li>
+<li>Zaki mendapat giliran ke-2.</li>
+<li>Vina mendapat giliran ke-5.</li>
+<li>Wawan mendapat giliran ke-5.</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: E.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Blok VW butuh dua kotak menempel yang tidak memakai giliran ke-3: (1,2), (4,5), atau (5,6). Jika VW di (1,2), Zaki tidak punya tempat sebelum Umi, gugur. Jika VW di (5,6), Wawan di giliran ke-6, melanggar ketentuan 5. Jadi VW pasti di (4,5): <b>Wawan pasti ke-5</b>. Sisa kotak 1, 2, 6 untuk Zaki, Tomi, Yudi. Zaki di 1 atau 2. Tomi dan Yudi tidak boleh sama-sama di 1 dan 2 (menempel), jadi salah satu di 6. Ada empat susunan sah, misalnya Zaki – Tomi – Umi – Vina – Wawan – Yudi dan Yudi – Zaki – Umi – Vina – Wawan – Tomi.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Tempatkan blok lebih dulu karena pilihannya paling sedikit. Dua dari tiga tempat gugur oleh ketentuan lain, jadi blok VW terkunci di 4–5. Opsi E langsung terbukti tanpa menyusun seluruh urutan.</p></div>
+</div>
+<p>A, B, dan C hanya <b>mungkin</b> benar: masing-masing benar di sebagian susunan sah, salah di susunan lain. D tidak mungkin karena Vina pasti di giliran ke-4.</p>
+</details></div>
+
+<h2 id="b10">Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Lima pengecoh di soal analitis</h3>
+<ul>
+<li><b>Pola sebagian (paling sering):</b> opsi susunan yang lolos hampir semua ketentuan, tetapi melanggar satu. Obatnya: centang semua ketentuan untuk setiap opsi yang tersisa.</li>
+<li><b>Generalisasi:</b> opsi "mungkin benar" dipasang di soal "pasti benar". Benar di satu contoh susunan, tidak di semua.</li>
+<li><b>Salah urutan:</b> membalik arah "tepat sebelum" (menulis HJ padahal JH), atau membaca "sebelum" sebagai "tepat sebelum".</li>
+<li><b>Syarat "jika" dilupakan:</b> opsi berisi orang yang bisa menempati posisi itu kalau syarat tambahan diabaikan.</li>
+<li><b>Konsep keliru:</b> menganggap "tidak berurutan" juga berarti "X sebelum Y", atau lupa bahwa jarak "tepat satu orang di antara" bisa ke dua arah.</li>
+</ul></div>
+
+<h2 id="b11">Latihan</h2>
+<div class="latihan" data-kunci="C">
+<p class="soal">Enam warga, yaitu Arif, Bella, Cahya, Doni, Elsa, dan Farid, mengantre di loket dari nomor 1 sampai 6. Ketentuannya:
+1. Elsa mendapat nomor 4.
+2. Arif mengantre tepat di depan Bella.
+3. Di antara Cahya dan Doni terdapat tepat satu orang.
+4. Farid tidak mendapat nomor 1.
+Manakah urutan antrean yang memenuhi semua ketentuan (dari nomor 1 ke nomor 6)?</p>
+<ol class="opsi">
+<li>Cahya – Farid – Doni – Arif – Bella – Elsa</li>
+<li>Doni – Farid – Cahya – Elsa – Bella – Arif</li>
+<li>Arif – Bella – Doni – Elsa – Cahya – Farid</li>
+<li>Doni – Arif – Bella – Elsa – Cahya – Farid</li>
+<li>Farid – Arif – Bella – Elsa – Cahya – Doni</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: C lolos semua. Elsa nomor 4, Arif (1) tepat di depan Bella (2), Doni (3) dan Cahya (5) berjarak satu orang, Farid nomor 6. Jalur tercepat: ketentuan 1 mencoret A (Elsa nomor 6). Ketentuan 2 mencoret B (Bella di depan Arif). Ketentuan 3 mencoret D (Doni nomor 1 dan Cahya nomor 5 berjarak tiga orang, bukan satu) dan E (Cahya nomor 5 dan Doni nomor 6 menempel). E juga melanggar ketentuan 4 karena Farid nomor 1.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Enam pegawai, yaitu Galih, Heni, Indra, Jihan, Kevin, dan Lusi, dijadwalkan piket Senin sampai Sabtu, satu orang setiap hari. Ketentuannya:
+1. Heni piket hari Rabu.
+2. Kevin piket lebih awal daripada Heni.
+3. Indra dan Jihan tidak piket pada hari berurutan.
+4. Lusi piket pada hari pertama atau terakhir.
+5. Galih piket lebih awal daripada Jihan.
+Jika Galih piket hari Jumat, siapakah yang piket hari Senin?</p>
+<ol class="opsi">
+<li>Lusi</li>
+<li>Kevin</li>
+<li>Indra</li>
+<li>Jihan</li>
+<li>Galih</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: Galih Jumat dan Jihan harus setelah Galih, jadi Jihan Sabtu. Lusi harus di hari pertama atau terakhir; Sabtu sudah terisi, jadi Lusi Senin. Sisa Selasa dan Kamis untuk Kevin dan Indra; Kevin harus sebelum Rabu, jadi Kevin Selasa, Indra Kamis. Cek: Indra (Kamis) dan Jihan (Sabtu) tidak berurutan. Susunan: Lusi – Kevin – Heni – Indra – Galih – Jihan. Jalur tercepat: syarat "jika" mendorong Jihan ke Sabtu, lalu Lusi terdorong ke Senin. Kenapa B dan C menggoda: tanpa syarat "jika", Kevin atau Indra memang bisa piket Senin.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Enam pegawai, yaitu Mira, Nico, Oscar, Putu, Rosa, dan Sinta, mendapat giliran presentasi ke-1 sampai ke-6. Ketentuannya:
+1. Mira tampil lebih awal daripada Oscar.
+2. Putu tampil tepat sebelum Rosa.
+3. Sinta mendapat giliran ke-4.
+4. Nico dan Oscar tidak tampil berurutan langsung.
+5. Mira tidak mendapat giliran ke-1.
+Pernyataan manakah yang pasti benar?</p>
+<ol class="opsi">
+<li>Oscar mendapat giliran ke-6.</li>
+<li>Nico mendapat giliran ke-1.</li>
+<li>Mira tampil lebih awal daripada Putu.</li>
+<li>Oscar mendapat giliran ke-2.</li>
+<li>Nico tampil lebih awal daripada Oscar.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: Mira paling awal ke-2, jadi Oscar paling awal ke-3, dan Oscar bukan ke-4 (Sinta). Jika Oscar ke-3: Mira ke-2, Nico tidak boleh di 2 atau 4, jadi Nico ke-1 (blok PR di 5–6). Jika Oscar ke-5: kotak 6 tidak bisa diisi siapa pun (Nico menempel Oscar, Mira harus sebelum Oscar, blok PR terhalang), gugur. Jika Oscar ke-6: Nico tidak boleh ke-5, jadi Nico di 1–3. Ada tiga susunan sah: Nico – Mira – Oscar – Sinta – Putu – Rosa, Nico – Putu – Rosa – Sinta – Mira – Oscar, dan Putu – Rosa – Nico – Sinta – Mira – Oscar. Di ketiganya Nico selalu sebelum Oscar. Jalur tercepat: uji opsi pada dua susunan sah yang berbeda; A, B, C gugur di salah satunya. D tidak mungkin karena Oscar paling awal ke-3.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Enam pegawai, yaitu Bima, Cici, Dewi, Erik, Fani, dan Gani, dijadwalkan piket Senin sampai Sabtu, satu orang setiap hari. Ketentuannya:
+1. Dewi piket hari Rabu.
+2. Cici piket tepat sehari sebelum Dewi.
+3. Bima piket lebih awal daripada Cici.
+4. Erik piket lebih awal daripada Gani.
+5. Erik dan Gani tidak piket pada hari berurutan.
+Siapakah yang piket hari Jumat?</p>
+<ol class="opsi">
+<li>Erik</li>
+<li>Fani</li>
+<li>Gani</li>
+<li>Bima</li>
+<li>Cici</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: Dewi Rabu, Cici Selasa, Bima harus sebelum Cici, jadi Bima Senin. Tiga hari pertama terkunci. Sisa Kamis, Jumat, Sabtu untuk Erik, Fani, Gani. Erik dan Gani tidak boleh menempel, jadi mereka di Kamis dan Sabtu; Erik lebih awal, jadi Erik Kamis dan Gani Sabtu. Fani di Jumat. Jalur tercepat: tiga slot berurutan + dua orang yang tidak boleh menempel = keduanya di ujung, orang ketiga di tengah. Kenapa A menggoda: hanya memakai "Erik sebelum Gani" tanpa "tidak berurutan".</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Enam orang, yaitu Hasan, Ira, Joni, Kiki, Lala, dan Maman, duduk mengelilingi meja bundar dengan enam kursi yang berjarak sama. Ketentuannya:
+1. Hasan duduk berhadapan dengan Ira.
+2. Joni duduk di sebelah Hasan.
+3. Kiki tidak duduk di sebelah Ira.
+4. Lala duduk di sebelah Kiki.
+5. Maman tidak duduk di sebelah Hasan.
+Siapakah yang duduk berhadapan dengan Joni?</p>
+<ol class="opsi">
+<li>Hasan</li>
+<li>Ira</li>
+<li>Kiki</li>
+<li>Lala</li>
+<li>Maman</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: tetapkan Hasan di kursi 1, maka Ira di kursi 4. Tetangga Hasan adalah kursi 2 dan 6; tetangga Ira adalah kursi 3 dan 5. Joni di salah satu tetangga Hasan, misalnya kursi 2. Kursi 6 juga tetangga Hasan, jadi bukan untuk Maman; Kiki tidak boleh di 3 atau 5 (tetangga Ira). Maka Kiki di kursi 6. Lala harus di sebelah Kiki: kursi 5 (kursi 1 sudah Hasan). Maman di kursi 3. Joni (kursi 2) berhadapan dengan kursi 5, yaitu Lala. Jika Joni di kursi 6, hasilnya bayangan cermin dan Joni tetap berhadapan dengan Lala. Jalur tercepat: Kiki adalah satu-satunya yang bisa mengisi kursi tetangga Hasan yang tersisa.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Tiga petugas, yaitu Rani, Sigit, dan Tia, masing-masing menangani satu layanan berbeda (KTP, KK, atau akta kelahiran) pada satu hari berbeda (Senin, Selasa, atau Rabu). Ketentuannya:
+1. Rani tidak menangani KTP dan tidak bertugas hari Senin.
+2. Petugas layanan KK bertugas hari Selasa.
+3. Sigit bertugas hari Rabu.
+4. Tia tidak menangani akta kelahiran.
+Pernyataan yang benar adalah ....</p>
+<ol class="opsi">
+<li>Sigit menangani KK.</li>
+<li>Rani menangani akta kelahiran pada hari Selasa.</li>
+<li>Tia menangani KTP pada hari Senin.</li>
+<li>Tia menangani KK pada hari Selasa.</li>
+<li>Rani bertugas hari Rabu.</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: buat tabel silang. Sigit Rabu. Rani bukan Senin, jadi Rani Selasa, Tia Senin. Petugas KK bertugas Selasa, jadi Rani menangani KK. Tia bukan akta, jadi Tia KTP, Sigit akta. Hasil: Rani KK Selasa, Sigit akta Rabu, Tia KTP Senin. Jalur tercepat: kunci kolom hari lebih dulu (dua ketentuan langsung menyebut hari), lalu ketentuan 2 menghubungkan hari ke layanan. A salah karena Sigit bertugas Rabu, bukan Selasa. B salah karena layanan hari Selasa pasti KK. D salah karena Tia bertugas Senin.</p></div></div>
+
+<h2 id="b12">Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Baca pertanyaan dulu: ada "jika"? Ditanya "pasti", "mungkin", atau "tidak mungkin"?</li>
+<li>Ubah ketentuan ke simbol: <code>R = 3</code>, blok <code>JH</code>, <code>R _ C</code>, <code>P ∈ {1, 6}</code>, <code>W &lt; R</code>, <code>E ≠≠ T</code>.</li>
+<li>Urutan pakai: syarat "jika" → posisi pasti → blok → jarak tetap → pilihan terbatas → sebelum/sesudah → larangan.</li>
+<li>"Sebelum" boleh berjarak, "tepat sebelum" harus menempel. "Tidak berurutan" tidak mengatur siapa duluan.</li>
+<li>Uji opsi susunan: satu ketentuan dicek ke semua opsi, lalu ketentuan berikutnya. Setiap pengecoh melanggar satu ketentuan saja.</li>
+<li>Pasti benar = benar di semua susunan sah. Satu contoh susunan tidak cukup.</li>
+<li>Tiga slot berurutan + dua orang tidak boleh menempel = dua orang itu di ujung.</li>
+<li>Melingkar: tetapkan satu orang di kursi 1; meja 6 kursi, berhadapan = selisih 3. Penugasan: tabel silang ✓/✗.</li>
+</ul></div>
+</article>
+<div class="ajak"><div><p class="ajak-judul">Sudah paham? Uji dirimu dengan soal waktu nyata.</p><p>Kerjakan tryout SKD lengkap 110 soal, lalu lihat diagnosis subtes yang perlu dikejar.</p></div><a class="tombol" href="/app/">Mulai tryout</a></div>
+<nav class="lanjut" aria-label="Materi sebelum dan sesudah">
+<a class="sebelum" href="/materi/tiu-silogisme/"><span>Sebelumnya</span>Silogisme dan Logika Proposisi</a>
+<a class="sesudah" href="/materi/tiu-penalaran-induktif/"><span>Berikutnya</span>Penalaran Induktif: Menilai Kesimpulan dari Data</a>
+</nav>
+</main>
+</div><footer class="kaki"><div class="lebar">
+<p>Materi ini disusun tim Pasti ASN sebagai bahan belajar mandiri SKD CPNS. Pasti ASN adalah layanan latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Rujukan pasal dan aturan selalu cek ulang di sumber resmi.</p>
+<p><a href="/">Beranda</a> · <a href="/materi/">Materi Belajar</a> · <a href="/app/">Tryout</a> · <a href="/faq">FAQ</a> · <a href="/privasi">Kebijakan Privasi</a> · <a href="/kontak">Kontak</a></p>
+</div></footer>
+<script>(function(){
+var akar=document.documentElement;
+var t=document.querySelector('.tema');
+if(t)t.addEventListener('click',function(){var g=akar.getAttribute('data-tema')==='gelap';if(g)akar.removeAttribute('data-tema');else akar.setAttribute('data-tema','gelap');try{localStorage.setItem('pasti-asn:tema',g?'terang':'gelap')}catch(e){}});
+var m=document.querySelector('.menu-materi');
+if(m&&window.matchMedia('(min-width:1000px)').matches)m.open=true;
+var huruf='ABCDE';
+document.querySelectorAll('.latihan').forEach(function(l){
+  var kunci=l.getAttribute('data-kunci');
+  var skor={};
+  (l.getAttribute('data-skor')||'').split(',').forEach(function(p){var a=p.split(':');if(a.length===2)skor[a[0].trim()]=+a[1]});
+  var adaSkor=Object.keys(skor).length>0;
+  var pj=l.querySelector('.penjelasan');
+  var hasil=document.createElement('p');hasil.className='hasil';hasil.setAttribute('role','status');
+  if(pj)pj.parentNode.insertBefore(hasil,pj);else l.appendChild(hasil);
+  var tombol=[];
+  l.querySelectorAll('ol.opsi > li').forEach(function(li,i){
+    var h=huruf[i];
+    var b=document.createElement('button');b.type='button';b.className='pilih';
+    b.innerHTML='<span class="huruf">'+h+'</span><span class="teks-opsi">'+li.innerHTML+'</span>';
+    li.innerHTML='';li.appendChild(b);tombol.push({b:b,h:h});
+    b.addEventListener('click',function(){
+      if(l.classList.contains('terjawab'))return;
+      l.classList.add('terjawab');
+      tombol.forEach(function(x){
+        x.b.disabled=true;
+        if(adaSkor){var s=document.createElement('span');s.className='skor';s.textContent=skor[x.h];x.b.appendChild(s);if(skor[x.h]===5)x.b.classList.add('benar');}
+        else if(x.h===kunci)x.b.classList.add('benar');
+      });
+      if(adaSkor){var s5=skor[h]===5;b.classList.add(s5?'benar':'dipilih');hasil.textContent=s5?'Tepat, skor 5. Itu pilihan terbaik.':'Pilihanmu bernilai '+skor[h]+'. Pilihan skor 5 ditandai hijau.';hasil.className='hasil '+(s5?'ok':'kurang');}
+      else{var ok=h===kunci;if(!ok)b.classList.add('salah');hasil.textContent=ok?'Benar! Jawabannya '+kunci+'.':'Belum tepat. Jawaban benar: '+kunci+'.';hasil.className='hasil '+(ok?'ok':'kurang');}
+      if(pj)pj.classList.add('tampil');
+    });
+  });
+  var ulang=document.createElement('button');ulang.type='button';ulang.className='ulang';ulang.textContent='Coba lagi';
+  ulang.addEventListener('click',function(){l.classList.remove('terjawab');hasil.textContent='';hasil.className='hasil';if(pj)pj.classList.remove('tampil');tombol.forEach(function(x){x.b.disabled=false;x.b.classList.remove('benar','salah','dipilih');var s=x.b.querySelector('.skor');if(s)s.remove();});});
+  l.appendChild(ulang);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!--meta {"judul":"Soal Cerita Multi-Langkah","judulPendek":"Soal Cerita","ringkas":"Kecepatan, pekerjaan bersama, keran dan kolam, campuran, sistem persamaan, rata-rata gabungan, dan memilih paket paling ekonomis, langkah demi langkah.","kelompok":"Numerik","bobot":"Muncul ±3 soal per paket"} -->
+<p class="lead">Soal cerita menguji apakah kamu bisa mengubah kalimat menjadi hitungan, lalu menjawab <b>yang ditanya</b>, bukan angka antara yang kebetulan muncul di tengah jalan. Hampir semua soal cerita SKD memakai sembilan model yang sama. Kuasai rumusnya, lalu biasakan diri memecah soal menjadi tahap.</p>
+
+<h2>Kerangka umum: tiga pertanyaan sebelum menghitung</h2>
+<ol class="langkah">
+<li><b>Apa yang ditanya?</b> Garis bawahi kata kuncinya: "total waktu", "tiket anak", "air yang ditambahkan", "lebih cepat berapa hari", "paling murah".</li>
+<li><b>Apa yang tetap?</b> Zat terlarut, jarak, jumlah pekerjaan, jumlah nilai, selisih umur. Besaran tetap adalah jembatan antara keadaan sebelum dan sesudah.</li>
+<li><b>Berapa tahap?</b> Tulis tiap tahap dalam satu baris. Banyak soal punya dua tahap: bekerja bersama dulu, lalu satu pihak berhenti.</li>
+</ol>
+<div class="kotak jebakan"><h3>Angka antara selalu ada di opsi</h3>
+<p>Pembuat soal sengaja memasukkan hasil tahap pertama, volume akhir (bukan yang ditambahkan), atau jawaban untuk kategori lain. Sebelum memilih, baca ulang kalimat tanya.</p></div>
+
+<h2>Sembilan model soal cerita dan rumusnya</h2>
+
+<h3>1. Kecepatan, jarak, waktu</h3>
+<div class="kotak rumus"><h3>Rumus</h3>
+<ul>
+<li><code>jarak = kecepatan × waktu</code>. Samakan satuan: 30 menit = 0,5 jam; 1 jam 12 menit = 1,2 jam.</li>
+<li><b>Kecepatan rata-rata = total jarak ÷ total waktu.</b> Bukan rata-rata dua kecepatan.</li>
+<li>Pergi-pulang jarak sama: <code>v rata-rata = 2 × v₁ × v₂ ÷ (v₁ + v₂)</code>.</li>
+<li><b>Berpapasan</b> (arah berlawanan): <code>t = jarak ÷ (v₁ + v₂)</code>.</li>
+<li><b>Menyusul</b> (arah sama): <code>t = jarak awal ÷ (v₂ − v₁)</code>, dihitung sejak penyusul berangkat.</li>
+</ul></div>
+<figure class="diagram">
+<svg viewBox="0 0 560 150" width="560" role="img" aria-label="Diagram berpapasan dan menyusul">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<text x="10" y="20" font-weight="bold">Berpapasan: kecepatan dijumlah</text>
+<line x1="20" y1="50" x2="260" y2="50" stroke="currentColor" stroke-width="2"/>
+<circle cx="20" cy="50" r="6" fill="#3c6fa5"/><circle cx="260" cy="50" r="6" fill="#b2473e"/>
+<path d="M30 40 l40 0 m-8 -5 l8 5 l-8 5" stroke="#3c6fa5" stroke-width="2" fill="none"/>
+<path d="M250 40 l-40 0 m8 -5 l-8 5 l8 5" stroke="#b2473e" stroke-width="2" fill="none"/>
+<text x="140" y="75" text-anchor="middle">t = jarak ÷ (v₁ + v₂)</text>
+<text x="300" y="20" font-weight="bold">Menyusul: kecepatan dikurang</text>
+<line x1="310" y1="50" x2="550" y2="50" stroke="currentColor" stroke-width="2"/>
+<circle cx="320" cy="50" r="6" fill="#3c6fa5"/><circle cx="400" cy="50" r="6" fill="#b2473e"/>
+<path d="M330 40 l40 0 m-8 -5 l8 5 l-8 5" stroke="#3c6fa5" stroke-width="2" fill="none"/>
+<path d="M410 40 l30 0 m-8 -5 l8 5 l-8 5" stroke="#b2473e" stroke-width="2" fill="none"/>
+<text x="360" y="68" text-anchor="middle" font-size="11">jarak awal</text>
+<text x="430" y="95" text-anchor="middle">t = jarak awal ÷ (v₂ − v₁)</text>
+<text x="280" y="135" text-anchor="middle" font-size="12">Jarak awal penyusul = kecepatan yang disusul × selisih waktu berangkat</text>
+</g></svg>
+<figcaption>Berpapasan: keduanya "memakan" jarak bersama-sama. Menyusul: penyusul hanya menutup selisihnya.</figcaption>
+</figure>
+
+<h3>2. Pekerjaan bersama</h3>
+<div class="kotak rumus"><h3>Rumus</h3>
+<ul>
+<li>Orang yang menyelesaikan pekerjaan dalam <code>a</code> hari punya laju <code>1/a</code> pekerjaan per hari.</li>
+<li>Bekerja bersama: laju dijumlah. <code>1/t = 1/a + 1/b</code>, atau <code>t = a × b ÷ (a + b)</code>.</li>
+<li><b>Trik KPK:</b> anggap total pekerjaan = KPK semua waktu, sehingga laju menjadi bilangan bulat. Pekerjaan 12 hari dan 18 hari: total 36 satuan, laju 3 dan 2 satuan per hari.</li>
+</ul></div>
+
+<h3>3. Keran pengisi dan saluran pembuang</h3>
+<p>Sama dengan pekerjaan bersama, tetapi laju pembuang bertanda <b>negatif</b>. Keran A mengisi penuh 6 jam, B 3 jam, saluran C menguras 4 jam: <code>1/6 + 1/3 − 1/4 = 3/12</code>, jadi penuh dalam 4 jam.</p>
+
+<h3>4. Orang-hari (sisa pekerjaan)</h3>
+<div class="kotak rumus"><h3>Rumus</h3>
+<p>Jumlah pekerjaan = banyak pekerja × banyak hari. Jika di tengah jalan pekerja ditambah: hitung <b>sisa orang-hari</b> dengan jumlah pekerja lama, lalu bagi dengan jumlah pekerja baru. <code>sisa = p₁ × (rencana − hari berjalan)</code>, <code>hari tambahan = sisa ÷ p₂</code>.</p></div>
+
+<h3>5. Campuran dan pengenceran</h3>
+<div class="kotak rumus"><h3>Rumus</h3>
+<ul>
+<li><b>Pengenceran:</b> zat terlarut tetap. <code>V₁ × k₁ = V₂ × k₂</code>. Air ditambahkan = V₂ − V₁.</li>
+<li><b>Mencampur dua larutan:</b> <code>kadar akhir = (V₁k₁ + V₂k₂) ÷ (V₁ + V₂)</code>.</li>
+</ul></div>
+
+<h3>6. Sistem persamaan (tiket, harga barang)</h3>
+<div class="kotak tips"><h3>Trik "andaikan semua"</h3>
+<p>Diketahui banyak tiket seluruhnya dan total pendapatan, dengan harga tiket dewasa lebih mahal dari tiket anak. Andaikan semuanya tiket dewasa, hitung total andaian. Kelebihan andaian dari total sebenarnya berasal dari tiket anak, masing-masing menyumbang selisih harga. <code>banyak tiket murah = kelebihan ÷ selisih harga</code>.</p></div>
+
+<h3>7. Rata-rata gabungan</h3>
+<div class="kotak rumus"><h3>Rumus</h3>
+<ul>
+<li><code>jumlah nilai = rata-rata × banyak data</code>.</li>
+<li><code>rata-rata gabungan = (n₁x̄₁ + n₂x̄₂) ÷ (n₁ + n₂)</code>. Tertimbang oleh banyak data, bukan titik tengah.</li>
+<li>Trik geser: rata-rata lama turun d poin karena n₁ data lama "kehilangan" n₁ × d. Kelompok baru menanggungnya: <code>x̄₂ = x̄ baru − n₁ × d ÷ n₂</code>.</li>
+</ul></div>
+
+<h3>8. Usia</h3>
+<p>Selisih umur dua orang selalu tetap. "n tahun lalu" kurangi n pada kedua orang. Lihat juga halaman Berhitung dan Persentase untuk perbandingan umur.</p>
+
+<h3>9. Paling ekonomis (membandingkan paket)</h3>
+<div class="kotak inti"><h3>Cara membandingkan</h3>
+<ol>
+<li>Hitung <b>biaya total untuk kebutuhan yang sama persis</b> di setiap pilihan, termasuk ongkir, gratis barang, dan syarat minimum.</li>
+<li>Diskon bertingkat dikalikan (25% lalu 10% = × 0,75 × 0,9).</li>
+<li>Syarat seperti "gratis ongkir jika belanja minimal Rp250.000" dicek dengan <mark>harga setelah diskon</mark>, kecuali soal menyebut lain.</li>
+<li>Promo "beli 10 gratis 1": cari banyak beli terkecil yang menghasilkan barang cukup.</li>
+</ol></div>
+
+<h2>Cara menjawab</h2>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Beri nama setiap besaran (v, t, a, d), tulis rumus model yang cocok, kerjakan per tahap dengan satuan yang sama, lalu cocokkan hasil akhir dengan kalimat tanya.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kenali modelnya dari kata kunci ("berpapasan", "menyusul", "kadar", "bersama-sama", "rata-rata"), pakai rumus jadi (2v₁v₂/(v₁+v₂), KPK, andaikan semua, trik geser), lalu uji satu opsi bila perlu.</p></div>
+</div>
+
+<h2>Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Pak Arif dapat menyelesaikan penataan arsip sendirian dalam 12 hari, sedangkan Bu Sinta dalam 18 hari. Mereka bekerja bersama selama 4 hari, lalu Pak Arif dipindahtugaskan dan Bu Sinta melanjutkan sendirian. Seluruh penataan arsip selesai dalam ....</p>
+<ol class="opsi"><li>8 hari</li><li>7,2 hari</li><li>12 hari</li><li>10 hari</li><li>16 hari</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: C.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Total pekerjaan = KPK 12 dan 18 = 36 satuan. Laju Arif 3, Sinta 2 satuan per hari. Tahap 1: 4 × (3 + 2) = 20 satuan. Sisa 16 satuan, dikerjakan Sinta 16 ÷ 2 = 8 hari. Total 4 + 8 = 12 hari.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Pakai satuan KPK, kurangi hasil tahap 1, bagi sisa dengan laju yang tersisa, lalu <b>tambahkan hari tahap 1</b>.</p></div>
+</div>
+<p>Kenapa A salah: itu lama tahap kedua saja. B adalah waktu jika bekerja bersama dari awal sampai akhir.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Bus dinas berangkat dari kantor bupati pukul 07.00 dengan kecepatan rata-rata 60 km/jam. Pukul 08.00, mobil dinas berangkat dari tempat yang sama, melalui jalan yang sama, dengan kecepatan rata-rata 80 km/jam. Mobil menyusul bus pada pukul ....</p>
+<ol class="opsi"><li>11.00</li><li>10.00</li><li>10.30</li><li>12.00</li><li>09.00</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: A.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Pukul 08.00 bus sudah menempuh 60 × 1 = 60 km. Selisih kecepatan 80 − 60 = 20 km/jam. Waktu menyusul 60 ÷ 20 = 3 jam sejak 08.00, yaitu pukul 11.00. Cek: bus 4 jam × 60 = 240 km, mobil 3 jam × 80 = 240 km.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Jarak awal ÷ selisih kecepatan = 3 jam, dihitung dari keberangkatan penyusul.</p></div>
+</div>
+<p>Kenapa B salah: 3 jam dihitung dari 07.00, titik awal waktunya keliru.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Sebuah dinas membutuhkan tepat 40 kotak air mineral untuk acara. Toko X: Rp45.000 per kotak, setiap pembelian 10 kotak mendapat gratis 1 kotak. Toko Y: Rp48.000 per kotak, diskon 10% untuk pembelian minimal 30 kotak. Toko Z: Rp44.000 per kotak ditambah ongkir Rp80.000. Pilihan paling ekonomis adalah ....</p>
+<ol class="opsi"><li>Toko Y, Rp1.728.000</li><li>Toko X, Rp1.800.000</li><li>Toko Z, Rp1.840.000</li><li>Toko X, Rp1.665.000</li><li>Toko Z, Rp1.760.000</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Toko X: beli 37 kotak mendapat gratis 3 (dari 30 kotak pertama), total 40. Biaya 37 × 45.000 = 1.665.000. (Beli 36 hanya dapat 39 kotak.) Toko Y: 40 × 48.000 × 0,9 = 1.728.000. Toko Z: 40 × 44.000 + 80.000 = 1.840.000. Termurah Toko X.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Hitung biaya untuk kebutuhan yang sama (40 kotak) dengan semua promo dan ongkir. Jangan bandingkan harga satuan saja.</p></div>
+</div>
+<p>Kenapa B salah: promo gratis tidak dipakai. E lupa ongkir. Z termurah per kotak, tetapi termahal setelah ongkir.</p>
+</details></div>
+
+<h2>Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Enam pengecoh di soal cerita</h3>
+<ul>
+<li><b>Konsep keliru:</b> merata-ratakan dua kecepatan, menganggap rata-rata gabungan adalah titik tengah, membalik perbandingan kadar, atau menjumlahkan laju saluran pembuang.</li>
+<li><b>Salah hitung:</b> salah menyusun persamaan atau salah menghitung zat terlarut.</li>
+<li><b>Informasi pengganggu:</b> angka antara yang benar tetapi bukan yang ditanya: volume akhir (bukan air yang ditambahkan), tiket dewasa (bukan anak), lama tahap kedua (bukan total).</li>
+<li><b>Pola sebagian:</b> lupa tahap pertama, lupa bahwa banyak data bertambah, atau syarat gratis ongkir dicek dengan harga sebelum diskon.</li>
+<li><b>Generalisasi:</b> menganggap pilihan dengan harga satuan termurah pasti paling ekonomis.</li>
+<li><b>Salah tanda:</b> saluran pembuang ikut dijumlahkan, atau waktu menyusul dihitung dari keberangkatan yang disusul.</li>
+</ul></div>
+
+<h2>Latihan</h2>
+<div class="latihan" data-kunci="B">
+<p class="soal">Petugas puskesmas memiliki 15 liter cairan disinfektan berkadar 40%. Agar kadarnya menjadi 25%, air yang harus ditambahkan adalah ....</p>
+<ol class="opsi"><li>24 liter</li><li>9 liter</li><li>6 liter</li><li>2,25 liter</li><li>12 liter</li></ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: zat terlarut 40% × 15 = 6 liter. Volume akhir 6 ÷ 0,25 = 24 liter. Air ditambahkan 24 − 15 = 9 liter. Jalur tercepat: volume akhir = 15 × 40/25 = 24, kurangi 15. Kenapa A salah: itu volume akhir. C adalah banyak zat terlarut. D mengalikan volume dengan selisih persen.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Museum daerah menjual 180 tiket dengan pendapatan Rp5.160.000. Harga tiket dewasa Rp35.000 dan tiket pelajar Rp20.000. Banyak tiket pelajar yang terjual adalah ....</p>
+<ol class="opsi"><li>104 lembar</li><li>86 lembar</li><li>92 lembar</li><li>60 lembar</li><li>76 lembar</li></ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: d + p = 180, 35.000d + 20.000p = 5.160.000. Kalikan persamaan pertama dengan 35.000: 6.300.000. Selisih 1.140.000 = 15.000p, p = 76. Jalur tercepat: andaikan semua dewasa, 6.300.000. Kelebihan 1.140.000 ÷ 15.000 = 76. Cek: 104 × 35.000 + 76 × 20.000 = 5.160.000. Kenapa A salah: itu tiket dewasa.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Seorang petugas penyuluh berangkat ke desa binaan dengan kecepatan rata-rata 70 km/jam dan pulang melalui jalan yang sama dengan kecepatan rata-rata 30 km/jam. Kecepatan rata-rata untuk seluruh perjalanan adalah ....</p>
+<ol class="opsi"><li>42 km/jam</li><li>50 km/jam</li><li>40 km/jam</li><li>45 km/jam</li><li>48 km/jam</li></ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: misalkan jarak 210 km (KPK 70 dan 30). Waktu pergi 3 jam, pulang 7 jam. Total 420 km ÷ 10 jam = 42 km/jam. Jalur tercepat: 2 × 70 × 30 ÷ 100 = 42. Kenapa B salah: rata-rata biasa dua kecepatan, jebakan paling umum.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Pembangunan saluran irigasi direncanakan selesai dalam 30 hari oleh 20 pekerja. Setelah 10 hari bekerja, 5 pekerja ditambahkan dengan kemampuan sama. Pekerjaan selesai lebih cepat dari rencana selama ....</p>
+<ol class="opsi"><li>16 hari</li><li>26 hari</li><li>4 hari</li><li>6 hari</li><li>10 hari</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: sisa pekerjaan 20 pekerja × 20 hari = 400 orang-hari. Dengan 25 pekerja: 400 ÷ 25 = 16 hari. Total 10 + 16 = 26 hari, lebih cepat 30 − 26 = 4 hari. Jalur tercepat: sisa waktu 20 × 20/25 = 16, selisih dengan 20 hari rencana = 4. Kenapa A dan B salah: angka antara yang benar tetapi bukan yang ditanya.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Rata-rata nilai 30 peserta orientasi pegawai adalah 75. Setelah nilai 10 peserta gelombang kedua digabungkan, rata-rata seluruh peserta menjadi 72. Rata-rata nilai peserta gelombang kedua adalah ....</p>
+<ol class="opsi"><li>69</li><li>66</li><li>60</li><li>63</li><li>57</li></ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: jumlah awal 30 × 75 = 2.250. Jumlah gabungan 40 × 72 = 2.880. Nilai gelombang kedua 630 ÷ 10 = 63. Jalur tercepat: 30 peserta lama turun 3 poin, total −90, ditanggung 10 peserta: 72 − 9 = 63. Kenapa A salah: menganggap 72 titik tengah antara 75 dan rata-rata baru.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Sebuah bak penampungan dapat diisi penuh oleh keran A dalam 6 jam dan oleh keran B dalam 3 jam. Saluran C dapat mengosongkan bak penuh dalam 4 jam. Jika bak kosong lalu A, B, dan C dibuka bersamaan, bak penuh dalam ....</p>
+<ol class="opsi"><li>1⅓ jam</li><li>4 jam</li><li>2 jam</li><li>12 jam</li><li>3 jam</li></ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: laju bersih 1/6 + 1/3 − 1/4 = (2 + 4 − 3)/12 = 3/12 = 1/4 bak per jam, jadi 4 jam. Jalur tercepat: anggap bak 12 liter, laju 2 + 4 − 3 = 3 liter per jam, 12 ÷ 3 = 4. Kenapa A salah: laju saluran C ikut dijumlahkan. C mengabaikan saluran C.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Bagian umum memesan alat tulis kantor senilai Rp320.000. Toko daring memberi diskon 25%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Gratis ongkir berlaku jika total setelah diskon minimal Rp250.000. Jika tidak, ongkir Rp20.000. Total yang dibayar adalah ....</p>
+<ol class="opsi"><li>Rp216.000</li><li>Rp208.000</li><li>Rp228.000</li><li>Rp240.000</li><li>Rp236.000</li></ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: 320.000 × 0,75 = 240.000, lalu × 0,9 = 216.000. 216.000 kurang dari 250.000, jadi tambah ongkir: 236.000. Jalur tercepat: 320.000 × 0,675 = 216.000, cek syarat dengan harga ini. Kenapa A salah: syarat gratis ongkir dicek dengan harga awal (320.000). B menjumlah diskon menjadi 35%. D hanya diskon pertama.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Jarak kota P dan Q 250 km. Mobil dinas berangkat dari P menuju Q pukul 08.00 dengan kecepatan 60 km/jam. Pukul 08.30, sepeda motor berangkat dari Q menuju P dengan kecepatan 40 km/jam melalui jalan yang sama. Keduanya berpapasan pada pukul ....</p>
+<ol class="opsi"><li>10.42</li><li>10.30</li><li>11.00</li><li>10.12</li><li>10.48</li></ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: pukul 08.30 mobil sudah menempuh 60 × 0,5 = 30 km, sisa jarak 220 km. Waktu berpapasan 220 ÷ (60 + 40) = 2,2 jam = 2 jam 12 menit sejak 08.30, yaitu 10.42. Jalur tercepat: kurangi dulu jarak yang ditempuh sebelum motor berangkat, lalu bagi dengan jumlah kecepatan. Kenapa B salah: mengabaikan keterlambatan motor (250 ÷ 100 dari 08.00). D menambahkan 2 jam 12 menit ke 08.00, titik awal waktunya keliru.</p></div></div>
+
+<h2>Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Sebelum menghitung: apa yang ditanya, apa yang tetap, berapa tahap.</li>
+<li>Rata-rata kecepatan = total jarak ÷ total waktu. Jarak sama: 2v₁v₂/(v₁ + v₂).</li>
+<li>Berpapasan: jarak ÷ (v₁ + v₂). Menyusul: jarak awal ÷ (v₂ − v₁), dari keberangkatan penyusul.</li>
+<li>Pekerjaan dan keran: pakai total = KPK. Laju dijumlah, pembuang dikurangi. Jangan lupa hari tahap 1.</li>
+<li>Orang-hari: sisa = pekerja lama × sisa rencana, bagi pekerja baru.</li>
+<li>Pengenceran: V₁k₁ = V₂k₂. Air = V₂ − V₁.</li>
+<li>Tiket: andaikan semua mahal, kelebihan ÷ selisih harga = banyak tiket murah.</li>
+<li>Rata-rata gabungan tertimbang: jumlah = rata-rata × banyak data.</li>
+<li>Paling ekonomis: biaya total untuk kebutuhan yang sama, termasuk ongkir dan promo. Syarat dicek setelah diskon.</li>
+</ul></div>

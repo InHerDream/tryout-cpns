@@ -1,0 +1,250 @@
+<!--meta {"judul":"Perbandingan Kuantitatif: Membandingkan P, Q, dan R","judulPendek":"Perbandingan kuantitatif","ringkas":"Membandingkan dua atau tiga nilai tanpa hitungan panjang: akar kuadrat dua tanda, kali silang pecahan, simetri persen, dan kapan jawabannya tidak dapat ditentukan.","kelompok":"Numerik","bobot":"Muncul ±3 soal per paket"} -->
+<p class="lead">Soal perbandingan kuantitatif tidak meminta angka akhir. Ia hanya bertanya: mana yang lebih besar, P atau Q (kadang juga R)? Karena itu, kamu jarang perlu menghitung sampai tuntas. Yang kamu perlukan adalah beberapa trik membandingkan dan satu kebiasaan wajib: <b>memeriksa semua kemungkinan nilai</b> sebelum memutuskan.</p>
+
+<h2>Format soal dan arti setiap opsi</h2>
+<p>Di bank soal Pasti ASN ada dua format. Pelajari arti opsinya, karena yang menjebak sering justru cara membaca opsi.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Format</th><th>Contoh kalimat soal</th><th>Bentuk opsi</th></tr></thead>
+<tbody>
+<tr><td><b>Dua besaran</b> (P dan Q)</td><td>"Jika 3P + 4 = 19 dan Q² = 36, maka ...."</td><td>P &gt; Q, P &lt; Q, P = Q, P = 2Q, hubungan P dan Q tidak dapat ditentukan</td></tr>
+<tr><td><b>Tiga besaran, urutan</b></td><td>"Diketahui P = 7/9, Q = 11/14, R = 0,78. Urutan dari yang terkecil adalah ...."</td><td>P &lt; R &lt; Q, R &lt; P &lt; Q, dan seterusnya</td></tr>
+<tr><td><b>Tiga besaran, hubungan</b></td><td>"Diketahui P = 35% dari 80, Q = 80% dari 35, R = 29% dari 97. Hubungan yang tepat adalah ...."</td><td>P = Q &gt; R, P = Q &lt; R, P &gt; Q &gt; R, hubungan tidak dapat ditentukan, dan seterusnya</td></tr>
+</tbody></table></div>
+<div class="kotak inti"><h3>Arti "tidak dapat ditentukan"</h3>
+<p>Pilih opsi ini hanya jika <mark>ada minimal dua kemungkinan nilai yang memberi hubungan berbeda</mark>. Contoh: P = 5 dan Q bisa 6 atau −6. Saat Q = 6, P &lt; Q; saat Q = −6, P &gt; Q. Hubungannya berubah, jadi tidak dapat ditentukan. Bila semua kemungkinan memberi hubungan yang sama, jawabannya hubungan itu, bukan "tidak dapat ditentukan".</p></div>
+
+<h2>Pola 1: persamaan linear dan bentuk kuadrat</h2>
+<p>P diberikan lewat persamaan linear (satu nilai), Q diberikan lewat kuadrat (dua nilai). Inilah pola yang paling sering muncul.</p>
+<div class="kotak rumus"><h3>Rumus kunci</h3>
+<ul>
+<li><code>aP + b = c</code> → <code>P = (c − b) / a</code>. Satu nilai.</li>
+<li><code>Q² = k</code> (k &gt; 0) → <code>Q = √k</code> <b>atau</b> <code>Q = −√k</code>. Selalu dua nilai.</li>
+</ul></div>
+<p>Setelah P diketahui, letakkan P di garis bilangan bersama dua nilai Q.</p>
+<figure class="diagram">
+<svg viewBox="0 0 620 170" width="620" role="img" aria-label="Garis bilangan dengan titik minus akar k dan akar k. Daerah kiri P kurang dari Q, daerah tengah tidak dapat ditentukan, daerah kanan P lebih dari Q.">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<rect x="20" y="40" width="170" height="40" fill="#3c6fa5" fill-opacity=".15"/>
+<rect x="190" y="40" width="240" height="40" fill="#e2ae56" fill-opacity=".4"/>
+<rect x="430" y="40" width="170" height="40" fill="#2f7d4f" fill-opacity=".25"/>
+<path d="M20 100 H600" stroke="currentColor" stroke-width="2" fill="none"/>
+<path d="M190 92 V108 M430 92 V108 M310 95 V105" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="190" y="126" text-anchor="middle" font-weight="bold">−√k</text>
+<text x="430" y="126" text-anchor="middle" font-weight="bold">√k</text>
+<text x="310" y="126" text-anchor="middle">0</text>
+<text x="105" y="65" text-anchor="middle" font-weight="bold">P &lt; Q</text>
+<text x="310" y="58" text-anchor="middle" font-weight="bold">tidak dapat ditentukan</text>
+<text x="310" y="74" text-anchor="middle" font-size="11">termasuk tepat di −√k atau √k</text>
+<text x="515" y="65" text-anchor="middle" font-weight="bold">P &gt; Q</text>
+<text x="105" y="152" text-anchor="middle" font-size="12">P lebih kecil dari −√k</text>
+<text x="310" y="152" text-anchor="middle" font-size="12">−√k ≤ P ≤ √k</text>
+<text x="515" y="152" text-anchor="middle" font-size="12">P lebih besar dari √k</text>
+</g></svg>
+<figcaption>Hubungan pasti hanya bila P berada di luar kedua nilai Q.</figcaption>
+</figure>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Posisi P</th><th>Jawaban</th><th>Alasan</th></tr></thead>
+<tbody>
+<tr><td>P &gt; √k</td><td><b>P &gt; Q</b></td><td>P lebih besar dari kedua nilai Q</td></tr>
+<tr><td>P &lt; −√k</td><td><b>P &lt; Q</b></td><td>P lebih kecil dari kedua nilai Q</td></tr>
+<tr><td>−√k &lt; P &lt; √k</td><td><b>Tidak dapat ditentukan</b></td><td>P di antara dua nilai Q</td></tr>
+<tr><td>P = √k</td><td><b>Tidak dapat ditentukan</b></td><td>Bisa P = Q (Q = √k) atau P &gt; Q (Q = −√k)</td></tr>
+<tr><td>P = −√k</td><td><b>Tidak dapat ditentukan</b></td><td>Bisa P = Q atau P &lt; Q</td></tr>
+</tbody></table></div>
+<div class="kotak jebakan"><h3>Jebakan nomor satu</h3>
+<p>Lupa akar negatif. Peserta menulis Q² = 36 → Q = 6, lalu menjawab P &lt; Q. Padahal Q = −6 juga memenuhi. Opsi "P = 2Q" dan "P = Q" biasanya pengecoh salah hitung, misalnya karena salah memindahkan tanda saat menyelesaikan persamaan linear.</p></div>
+<div class="kotak ingat"><h3>Beda Q² = k dengan Q = √k</h3>
+<p>Jika soal menulis <code>Q = √36</code>, nilainya hanya 6 (tanda akar berarti akar positif). Dua tanda muncul hanya bila soal menulis <code>Q² = 36</code>.</p></div>
+
+<h2>Pola 2: mengurutkan pecahan dan desimal</h2>
+<p>P dan Q berupa pecahan, R berupa desimal. Nilainya sengaja dibuat sangat berdekatan, sehingga pembulatan satu desimal hampir selalu menyesatkan.</p>
+<div class="kotak rumus"><h3>Tiga alat membandingkan pecahan</h3>
+<ul>
+<li><b>Kali silang:</b> bandingkan <code>a/b</code> dan <code>c/d</code> (penyebut positif) dengan <code>a × d</code> vs <code>c × b</code>. Yang hasilnya lebih besar, pecahannya lebih besar. Contoh: 7/9 vs 11/14 → 7 × 14 = 98 vs 11 × 9 = 99, jadi 7/9 &lt; 11/14.</li>
+<li><b>Jarak ke 1:</b> untuk pecahan yang hampir 1, bandingkan sisanya. 7/9 = 1 − 2/9 (sisa 0,222) dan 11/14 = 1 − 3/14 (sisa 0,214). Sisa lebih kecil berarti pecahan lebih besar.</li>
+<li><b>Desimal tiga angka:</b> untuk membandingkan pecahan dengan desimal R, bagi sampai tiga angka di belakang koma. 7/9 = 0,777..., 11/14 = 0,785...</li>
+</ul></div>
+<div class="kotak tips"><h3>Cara cepat menempatkan R</h3>
+<p>Setelah tahu P &lt; Q dari kali silang, cukup tanya: R di bawah P, di antara, atau di atas Q? Bandingkan R hanya dengan desimal tiga angka P dan Q. Nilai rata-rata P dan Q pasti terletak di antara keduanya.</p></div>
+
+<h2>Pola 3: simetri persen</h2>
+<div class="kotak rumus"><h3>Sifat simetri</h3>
+<p><code>a% dari b = b% dari a</code>, karena keduanya sama dengan <code>a × b / 100</code>. Jadi "35% dari 80" dan "80% dari 35" sama-sama 28, tanpa perlu dihitung lebih dulu.</p></div>
+<p>Biasanya soal menambah R berbentuk <code>c% dari d</code> dengan d dekat 100. Pakai koreksi basis:</p>
+<div class="kotak rumus"><h3>Koreksi basis dekat 100</h3>
+<ul>
+<li><code>c% dari (100 − k) = c − c × k / 100</code>. Contoh: 29% dari 97 = 29 − 0,87 = 28,13.</li>
+<li><code>c% dari (100 + k) = c + c × k / 100</code>. Contoh: 8% dari 112 = 8 + 0,96 = 8,96.</li>
+</ul></div>
+<div class="kotak jebakan"><h3>Pembulatan basis ke 100</h3>
+<p>Pengecoh utama di pola ini: menganggap 29% dari 97 "kira-kira 29" lalu membandingkan dengan P = 28. Kesimpulan arahnya kebetulan bisa benar, bisa salah. Pada soal yang selisihnya tipis, koreksi kecil itu justru menentukan jawaban. Selalu hitung koreksinya.</p></div>
+
+<h2>Variasi: besaran bervariabel</h2>
+<p>Kadang P dan Q berupa ekspresi dengan syarat, misalnya "x &gt; 0, P = x², Q = x". Jangan menebak. <b>Uji angka khusus</b> dari setiap daerah yang diizinkan syarat.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Angka uji</th><th>Kenapa</th></tr></thead>
+<tbody>
+<tr><td>Pecahan antara 0 dan 1 (misalnya 1/2)</td><td>Kuadrat pecahan lebih kecil dari pecahannya: (1/2)² = 1/4</td></tr>
+<tr><td>Tepat 1 (dan 0 bila diizinkan)</td><td>x² = x, sering menghasilkan "sama dengan"</td></tr>
+<tr><td>Bilangan besar (misalnya 3)</td><td>Kuadrat lebih besar dari bilangannya</td></tr>
+<tr><td>Bilangan negatif (bila diizinkan)</td><td>Kuadrat positif, bilangannya negatif</td></tr>
+</tbody></table></div>
+<p>Jika dua angka uji memberi hubungan berbeda, jawabannya <b>tidak dapat ditentukan</b>. Jika semua angka uji memberi hubungan yang sama dan kamu bisa menjelaskan alasannya, pilih hubungan itu.</p>
+
+<h2>Cara menjawab langkah demi langkah</h2>
+<ol class="langkah">
+<li><b>Kenali polanya:</b> linear + kuadrat, pecahan + desimal, atau persen.</li>
+<li><b>Cari semua nilai yang mungkin</b> untuk setiap besaran. Kuadrat = dua tanda. Variabel = uji beberapa angka.</li>
+<li><b>Bandingkan dengan alat tercepat:</b> garis bilangan, kali silang, simetri persen, atau koreksi basis.</li>
+<li><b>Cek apakah hubungannya sama di semua kemungkinan.</b> Sama: pilih hubungan itu. Berbeda: tidak dapat ditentukan.</li>
+<li><b>Baca opsi dengan teliti:</b> urutan "dari yang terkecil" vs "dari yang terbesar", dan arah tanda &lt; atau &gt;.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Hitung setiap besaran sampai tuntas (desimal tiga angka), tulis semua kemungkinan nilainya, lalu urutkan.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kuadrat: tulis ±√k, letakkan P di garis bilangan. Pecahan: kali silang. Persen: a% dari b = b% dari a, lalu koreksi basis R. Kebanyakan soal selesai dalam 30 detik.</p></div>
+</div>
+
+<h2>Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Jika 3P + 4 = 19 dan Q² = 36, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+<li>P = 2Q</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>3P = 19 − 4 = 15, jadi P = 5. Q² = 36, jadi Q = 6 atau Q = −6. Jika Q = 6, P &lt; Q. Jika Q = −6, P &gt; Q. Hubungannya berubah, jadi tidak dapat ditentukan.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>P = 5 berada di antara −6 dan 6, daerah tengah garis bilangan. Langsung "tidak dapat ditentukan".</p></div>
+</div>
+<p>B adalah jebakan lupa akar negatif. C dan E hasil salah hitung.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Diketahui P = 7/9, Q = 11/14, dan R = 0,78. Urutan yang benar dari yang terkecil adalah ....</p>
+<ol class="opsi">
+<li>R &lt; P &lt; Q</li>
+<li>P &lt; R &lt; Q</li>
+<li>Q &lt; R &lt; P</li>
+<li>P &lt; Q &lt; R</li>
+<li>R &lt; Q &lt; P</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>P = 7/9 = 0,777..., Q = 11/14 = 0,785..., R = 0,780. Urutan: 0,777 &lt; 0,780 &lt; 0,785, jadi P &lt; R &lt; Q.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kali silang P dan Q: 7 × 14 = 98 vs 11 × 9 = 99, jadi P &lt; Q. Lalu R = 0,78 cukup dibandingkan dengan 0,777 (lebih besar) dan 0,785 (lebih kecil).</p></div>
+</div>
+<p>Jika membulatkan ke dua desimal, P ≈ 0,78 sama dengan R, sehingga posisi P dan R tidak bisa dibedakan dan kamu terpaksa menebak (misalnya memilih A). Selisihnya hanya 0,003, jadi perlu tiga angka desimal.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Diketahui P = 35% dari 80, Q = 80% dari 35, dan R = 29% dari 97. Hubungan yang tepat antara P, Q, dan R adalah ....</p>
+<ol class="opsi">
+<li>P = Q &gt; R</li>
+<li>P &gt; Q &gt; R</li>
+<li>Hubungan tidak dapat ditentukan</li>
+<li>P &lt; Q = R</li>
+<li>P = Q &lt; R</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: E.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>P = 0,35 × 80 = 28. Q = 0,80 × 35 = 28. R = 0,29 × 97 = 28,13. Jadi P = Q &lt; R.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Simetri: P = Q tanpa hitung, nilainya 35 × 80 / 100 = 28. R = 29 − 29 × 3 / 100 = 29 − 0,87 = 28,13. Bandingkan 28,13 dengan 28: R sedikit lebih besar.</p></div>
+</div>
+<p>A muncul bila koreksi basis dilakukan terlalu kasar (misalnya mengurangi 3, bukan 0,87). B dan D muncul bila sifat simetri tidak dikenali. C keliru karena semua besaran bernilai tunggal.</p>
+</details></div>
+
+<h2>Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Lima pengecoh di soal perbandingan kuantitatif</h3>
+<ul>
+<li><b>Salah hitung (paling sering):</b> salah pindah tanda saat menyelesaikan aP + b = c, salah kali silang, atau pembulatan terlalu kasar. Opsi "P = 2Q" atau "P = Q" sering berasal dari sini.</li>
+<li><b>Pola sebagian:</b> hanya memakai akar positif dari Q², lalu memilih P &lt; Q atau P &gt; Q.</li>
+<li><b>Generalisasi:</b> melihat ada dua nilai Q lalu otomatis memilih "tidak dapat ditentukan", padahal kedua nilai Q berada di sisi yang sama terhadap P.</li>
+<li><b>Konsep keliru:</b> mengira persen dengan basis berbeda tidak bisa dibandingkan, atau mengira √36 bernilai ±6.</li>
+<li><b>Salah urutan:</b> menjawab urutan dari yang terbesar padahal diminta dari yang terkecil, atau membalik arah tanda.</li>
+</ul></div>
+
+<h2>Latihan</h2>
+<div class="latihan" data-kunci="A">
+<p class="soal">Jika 4P − 9 = 23 dan Q² = 49, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>P = 2Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: 4P = 23 + 9 = 32, P = 8. Q = 7 atau Q = −7. P = 8 lebih besar dari keduanya, jadi P &gt; Q. Jalur tercepat: P = 8 berada di kanan √49 = 7 pada garis bilangan. Kenapa E salah: Q memang punya dua nilai, tetapi keduanya lebih kecil dari P.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Jika 2P + 11 = 3 dan Q² = 16, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+<li>P = 2Q</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: 2P = 3 − 11 = −8, P = −4. Q = 4 atau Q = −4. Jika Q = 4, P &lt; Q. Jika Q = −4, P = Q. Dua hubungan berbeda, jadi tidak dapat ditentukan. Jalur tercepat: P tepat di −√k, kasus batas, selalu "tidak dapat ditentukan". Kenapa B menggoda: P memang tidak pernah lebih besar dari Q, tetapi "P &lt; Q" tidak berlaku saat Q = −4.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Jika 5P + 2 = −38 dan Q² = 25, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>P = 2Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: 5P = −38 − 2 = −40, P = −8. Q = 5 atau Q = −5. P = −8 lebih kecil dari keduanya, jadi P &lt; Q. Jalur tercepat: P berada di kiri −√25 = −5. Kenapa A menggoda: salah pindah tanda (5P = −36) atau membandingkan nilai mutlak 8 &gt; 5. Kenapa E salah: kedua nilai Q berada di sisi yang sama terhadap P.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Diketahui P = 5/8, Q = 7/11, dan R = 0,62. Urutan yang benar dari yang terkecil adalah ....</p>
+<ol class="opsi">
+<li>P &lt; R &lt; Q</li>
+<li>P &lt; Q &lt; R</li>
+<li>R &lt; P &lt; Q</li>
+<li>Q &lt; P &lt; R</li>
+<li>R &lt; Q &lt; P</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: P = 5/8 = 0,625, Q = 7/11 = 0,636..., R = 0,620. Urutan: 0,620 &lt; 0,625 &lt; 0,636, jadi R &lt; P &lt; Q. Jalur tercepat: kali silang 5 × 11 = 55 vs 7 × 8 = 56, jadi P &lt; Q. R = 0,62 lebih kecil dari P = 0,625. Kenapa A menggoda: membulatkan P ke dua desimal (0,63) sehingga tampak lebih besar dari R.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Diketahui P = 15% dari 60, Q = 60% dari 15, dan R = 8% dari 112. Hubungan yang tepat antara P, Q, dan R adalah ....</p>
+<ol class="opsi">
+<li>P &gt; Q &gt; R</li>
+<li>P = Q &lt; R</li>
+<li>P &lt; Q = R</li>
+<li>Hubungan tidak dapat ditentukan</li>
+<li>P = Q &gt; R</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: P = 0,15 × 60 = 9. Q = 0,60 × 15 = 9. R = 0,08 × 112 = 8,96. Jadi P = Q &gt; R. Jalur tercepat: simetri persen memberi P = Q = 15 × 60 / 100 = 9. Koreksi basis: R = 8 + 8 × 12 / 100 = 8 + 0,96 = 8,96, masih di bawah 9. Kenapa B menggoda: membulatkan R menjadi "sekitar 9" lalu menganggap R sedikit lebih besar.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Jika x &gt; 0, P = x², dan Q = x, maka ....</p>
+<ol class="opsi">
+<li>P = Q</li>
+<li>P &gt; Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+<li>P &lt; Q</li>
+<li>P = 2Q</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: uji angka. x = 1/2: P = 1/4, Q = 1/2, jadi P &lt; Q. x = 1: P = Q = 1. x = 3: P = 9, Q = 3, jadi P &gt; Q. Hubungan berubah-ubah, jadi tidak dapat ditentukan. Jalur tercepat: untuk syarat x &gt; 0, selalu uji pecahan, 1, dan bilangan besar. Kenapa B menggoda: kebiasaan menganggap kuadrat selalu lebih besar, padahal tidak untuk 0 &lt; x &lt; 1.</p></div></div>
+
+<h2>Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Q² = k → Q = √k atau −√k. Q = √k → hanya positif.</li>
+<li>P &gt; √k → P &gt; Q. P &lt; −√k → P &lt; Q. Selain itu (termasuk P tepat ±√k) → tidak dapat ditentukan.</li>
+<li>"Tidak dapat ditentukan" hanya bila kemungkinan nilai memberi hubungan berbeda.</li>
+<li>Pecahan: kali silang a × d vs c × b. Pecahan hampir 1: bandingkan sisanya ke 1.</li>
+<li>Bandingkan dengan desimal: hitung sampai tiga angka. Dua desimal sering menyesatkan.</li>
+<li>a% dari b = b% dari a. Basis dekat 100: c% dari (100 ± k) = c ± c × k / 100.</li>
+<li>Besaran bervariabel: uji pecahan, 1, bilangan besar, dan negatif (bila diizinkan).</li>
+<li>Cek urutan yang diminta: dari terkecil atau terbesar.</li>
+</ul></div>
