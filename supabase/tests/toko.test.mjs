@@ -120,3 +120,21 @@ test('permintaan tanpa masuk atau untuk paket yang tidak dijual di aplikasi dito
   const r = await a.panggil({ platform: 'ios', paket_id: 'pengenalan', transaksi: 'x' });
   assert.equal(r.status, 400);
 });
+
+test('produk harga lanjutan hanya diterima dari pemilik paket syaratnya', opsi, async () => {
+  const SYARAT = `uji-syarat-${acak}`;
+  const LANJUTAN = `${PRODUK}.lanjutan`;
+  await svc.from('paket').upsert({ id: SYARAT, judul: 'Uji syarat', harga: 10000, terbit: true });
+  await svc.from('harga_khusus').upsert({ paket_id: PAKET, syarat_paket_id: SYARAT, harga: 29000, produk_toko: LANJUTAN });
+  const a = await peserta('lanjut-a');
+  google.set(`lanjut-${acak}`, { purchaseState: 0, acknowledgementState: 1, orderId: `GPA.L${acak}`, obfuscatedExternalAccountId: a.id });
+  const tolak = await a.panggil({ platform: 'android', produk: LANJUTAN, token: `lanjut-${acak}` });
+  assert.equal(tolak.body.alasan, 'produk-tidak-sah');
+  assert.equal(await punya(a), false);
+
+  await svc.from('akses_paket').insert({ user_id: a.id, paket_id: SYARAT, sumber: 'uji' });
+  // Server tiruan Google hanya menjawab untuk PRODUK, jadi produk lanjutan yang sah diteruskan ke toko
+  // dan berhenti di google-404: artinya pemeriksaan harga lanjutan sudah dilewati.
+  const lolos = await a.panggil({ platform: 'android', produk: LANJUTAN, token: `lanjut-${acak}` });
+  assert.equal(lolos.body.alasan, 'google-404');
+});

@@ -1,0 +1,210 @@
+<!--meta {"judul":"Himpunan, Kaidah Pencacahan, dan Peluang","judulPendek":"Himpunan & Peluang","ringkas":"Diagram Venn dua dan tiga himpunan, aturan perkalian, permutasi, kombinasi, dan peluang (dasar, komplemen, kejadian majemuk) untuk soal TIU.","kelompok":"Numerik","bobot":"Muncul ±1 soal per paket"} -->
+<p class="lead">Topik ini hanya muncul sekitar satu soal per paket, tetapi poinnya mudah diambil jika kamu tahu tiga hal: membaca kata "hanya" di soal himpunan, membedakan permutasi dan kombinasi, dan memakai komplemen untuk kata "sekurang-kurangnya". Soalnya terbagi tiga: himpunan, kaidah pencacahan, dan peluang.</p>
+
+<h2>Himpunan dan diagram Venn</h2>
+<p>Soal himpunan SKD hampir selalu berbentuk: dari sekian pegawai, sekian ikut kegiatan A, sekian ikut B, sekian tidak ikut keduanya. Lalu ditanya irisan, "hanya A", atau yang tidak ikut.</p>
+<figure class="diagram">
+<svg viewBox="0 0 420 220" width="420" role="img" aria-label="Diagram Venn dua himpunan dengan daerah hanya A, irisan, hanya B, dan di luar keduanya">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<rect x="10" y="10" width="400" height="200" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="24" y="32" font-weight="bold">S (semua)</text>
+<circle cx="160" cy="112" r="72" fill="#e2ae56" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+<circle cx="260" cy="112" r="72" fill="#3c6fa5" fill-opacity=".2" stroke="currentColor" stroke-width="2"/>
+<text x="120" y="70" font-weight="bold">A</text><text x="290" y="70" font-weight="bold">B</text>
+<text x="128" y="116" text-anchor="middle">hanya A</text><text x="210" y="116" text-anchor="middle" font-weight="bold">A ∩ B</text><text x="292" y="116" text-anchor="middle">hanya B</text>
+<text x="370" y="198" text-anchor="middle" font-size="12">bukan keduanya</text>
+</g></svg>
+<figcaption>Empat daerah: hanya A, irisan, hanya B, dan bukan keduanya. Jumlah keempatnya = n(S).</figcaption>
+</figure>
+<div class="kotak rumus"><h3>Rumus dua himpunan</h3>
+<ul>
+<li><code>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</code></li>
+<li><code>n(A ∪ B) = n(S) − n(bukan keduanya)</code></li>
+<li><code>hanya A = n(A) − n(A ∩ B)</code>, atau langsung <code>hanya A = n(A ∪ B) − n(B)</code></li>
+</ul></div>
+<div class="kotak inti"><h3>"Mengikuti A" tidak sama dengan "hanya mengikuti A"</h3>
+<p>"45 orang ikut senam" sudah termasuk yang ikut senam <b>dan</b> futsal. "Hanya ikut senam" berarti ikut senam tetapi tidak ikut futsal. Pembuat soal selalu menaruh angka irisan di opsi sebagai jebakan.</p></div>
+
+<h3>Tiga himpunan</h3>
+<figure class="diagram">
+<svg viewBox="0 0 360 250" width="360" role="img" aria-label="Diagram Venn tiga himpunan A, B, C dengan tujuh daerah">
+<g font-family="sans-serif" font-size="12" fill="currentColor">
+<rect x="5" y="5" width="350" height="240" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="140" cy="95" r="70" fill="#e2ae56" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+<circle cx="220" cy="95" r="70" fill="#3c6fa5" fill-opacity=".2" stroke="currentColor" stroke-width="2"/>
+<circle cx="180" cy="160" r="70" fill="#2f7d4f" fill-opacity=".2" stroke="currentColor" stroke-width="2"/>
+<text x="95" y="45" font-weight="bold" font-size="14">A</text><text x="255" y="45" font-weight="bold" font-size="14">B</text><text x="180" y="240" font-weight="bold" font-size="14" text-anchor="middle">C</text>
+<text x="115" y="90" text-anchor="middle">hanya A</text><text x="245" y="90" text-anchor="middle">hanya B</text><text x="180" y="195" text-anchor="middle">hanya C</text>
+<text x="180" y="70" text-anchor="middle">A∩B saja</text><text x="140" y="148" text-anchor="middle">A∩C</text><text x="220" y="148" text-anchor="middle">B∩C</text>
+<text x="180" y="120" text-anchor="middle" font-weight="bold">A∩B∩C</text>
+</g></svg>
+<figcaption>Isi selalu dari tengah (A∩B∩C) ke luar. "A∩B saja" = n(A∩B) − n(A∩B∩C).</figcaption>
+</figure>
+<div class="kotak rumus"><h3>Rumus tiga himpunan</h3>
+<p><code>n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C)</code></p>
+<p>Irisan tiga ditambahkan kembali karena ikut terkurangi tiga kali.</p></div>
+
+<h2>Kaidah pencacahan</h2>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Alat</th><th>Kapan dipakai</th><th>Rumus</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><b>Aturan perkalian</b></td><td>Beberapa tahap berurutan, tiap tahap punya beberapa pilihan</td><td>pilihan₁ × pilihan₂ × ...</td><td>3 kemeja, 4 celana: 12 pasangan</td></tr>
+<tr><td><b>Aturan penjumlahan</b></td><td>Pilih satu dari beberapa kelompok yang terpisah (kasus "atau")</td><td>kasus₁ + kasus₂</td><td>tepat 1 perempuan + tepat 2 perempuan</td></tr>
+<tr><td><b>Permutasi</b></td><td><mark>Urutan berpengaruh</mark>: jabatan berbeda, susunan, kode, antrean</td><td><code>P(n,r) = n!/(n−r)!</code></td><td>ketua, wakil dari 5 orang: 5 × 4 = 20</td></tr>
+<tr><td><b>Kombinasi</b></td><td><mark>Urutan tidak berpengaruh</mark>: tim, panitia, delegasi, ambil sekaligus</td><td><code>C(n,r) = n!/(r!(n−r)!)</code></td><td>2 wakil dari 5 orang: 10</td></tr>
+<tr><td>Permutasi unsur sama</td><td>Menyusun huruf/benda dengan beberapa yang kembar</td><td><code>n!/(k₁! k₂! ...)</code></td><td>susunan huruf ADA: 3!/2! = 3</td></tr>
+<tr><td>Permutasi siklis</td><td>Duduk melingkar</td><td><code>(n − 1)!</code></td><td>5 orang di meja bundar: 24</td></tr>
+</tbody></table></div>
+<div class="kotak tips"><h3>Tes satu detik: permutasi atau kombinasi?</h3>
+<p>Tukar posisi dua orang yang terpilih. Apakah hasilnya berbeda? Jika <b>berbeda</b> (Andi ketua dan Budi sekretaris tidak sama dengan sebaliknya), pakai permutasi. Jika <b>sama saja</b> (tim Andi-Budi = tim Budi-Andi), pakai kombinasi.</p></div>
+<div class="kotak rumus"><h3>Nilai yang sering dipakai</h3>
+<p>C(n,1) = n, C(n,2) = n(n−1)/2, C(n,r) = C(n, n−r). C(5,2) = 10, C(6,2) = 15, C(6,3) = 20, C(7,3) = 35, C(8,3) = 56, C(9,4) = 126, C(10,3) = 120. 4! = 24, 5! = 120, 6! = 720.</p></div>
+<div class="kotak inti"><h3>"Sekurang-kurangnya" pakai komplemen</h3>
+<p>Banyak susunan dengan sekurang-kurangnya satu X = <b>semua susunan − susunan tanpa X sama sekali</b>. Jauh lebih cepat daripada menjumlahkan kasus tepat 1, tepat 2, dan seterusnya. Jangan memilih satu X dulu lalu sisanya bebas: cara itu menghitung susunan yang sama lebih dari sekali.</p></div>
+
+<h2>Peluang</h2>
+<div class="kotak rumus"><h3>Rumus peluang</h3>
+<ul>
+<li><b>Dasar:</b> <code>P(A) = n(A) ÷ n(S)</code>, nilainya 0 sampai 1.</li>
+<li><b>Komplemen:</b> <code>P(bukan A) = 1 − P(A)</code>.</li>
+<li><b>Saling lepas</b> (tidak bisa terjadi bersamaan): <code>P(A atau B) = P(A) + P(B)</code>.</li>
+<li><b>Tidak saling lepas:</b> <code>P(A atau B) = P(A) + P(B) − P(A dan B)</code>.</li>
+<li><b>Saling bebas</b> (tidak saling memengaruhi): <code>P(A dan B) = P(A) × P(B)</code>.</li>
+<li><b>Frekuensi harapan:</b> <code>banyak percobaan × P(A)</code>.</li>
+</ul></div>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Cara mengambil</th><th>Ruang sampel</th><th>Contoh: 2 dari 5 merah dan 3 biru, keduanya merah</th></tr></thead>
+<tbody>
+<tr><td><b>Sekaligus</b> (atau satu per satu tanpa dikembalikan)</td><td>Kombinasi, <code>C(n,r)</code></td><td>C(5,2)/C(8,2) = 10/28 = 5/14</td></tr>
+<tr><td><b>Dengan pengembalian</b></td><td>Tiap pengambilan bebas, dikali</td><td>5/8 × 5/8 = 25/64</td></tr>
+</tbody></table></div>
+<div class="kotak ingat"><h3>Ruang sampel yang wajib hafal</h3>
+<ul>
+<li>Satu koin: 2. Tiga koin: 2³ = 8. n koin: 2ⁿ.</li>
+<li>Satu dadu: 6. Dua dadu: 36. Jumlah mata dua dadu paling sering 7 (6 cara). Jumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 cara.</li>
+</ul></div>
+
+<h2>Cara menjawab</h2>
+<ol class="langkah">
+<li><b>Tentukan jenisnya:</b> ada "ikut A, ikut B" → himpunan. Ada "banyak cara/susunan" → pencacahan. Ada "peluang" → peluang (sering memakai pencacahan untuk n(A) dan n(S)).</li>
+<li><b>Himpunan:</b> mulai dari "bukan keduanya" untuk mendapat n(A ∪ B), lalu irisan, lalu "hanya".</li>
+<li><b>Pencacahan:</b> tes urutan (permutasi atau kombinasi), lalu cek kata "sekurang-kurangnya" (komplemen) dan "dengan/tanpa pengulangan".</li>
+<li><b>Peluang:</b> tentukan cara pengambilan (sekaligus atau dikembalikan), hitung n(S) dan n(A) dengan alat yang sama.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Gambar Venn dan isi setiap daerah dari dalam ke luar. Untuk pencacahan, tulis semua kasus yang memenuhi lalu jumlahkan. Hasilnya bisa dicek dengan menjumlahkan semua daerah atau kasus.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Hanya A = n(A ∪ B) − n(B). Sekurang-kurangnya = total − tanpa sama sekali. Peluang "minimal satu" = 1 − P(tidak ada sama sekali).</p></div>
+</div>
+
+<h2>Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Dari 80 pegawai sebuah badan, 45 orang ikut senam pagi, 38 orang ikut futsal, dan 12 orang tidak ikut keduanya. Banyak pegawai yang hanya ikut senam pagi adalah ....</p>
+<ol class="opsi"><li>15 orang</li><li>30 orang</li><li>42 orang</li><li>23 orang</li><li>45 orang</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Ikut minimal satu = 80 − 12 = 68. Irisan = 45 + 38 − 68 = 15. Hanya senam = 45 − 15 = 30.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Hanya senam = (ikut sesuatu) − (ikut futsal) = 68 − 38 = 30.</p></div>
+</div>
+<p>Kenapa A salah: itu irisan. C lupa 12 pegawai yang tidak ikut keduanya. D adalah yang hanya ikut futsal.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Dari 100 pegawai, 50 orang mengikuti kursus bahasa Inggris, 40 orang bahasa Arab, dan 30 orang bahasa Mandarin. Sebanyak 15 orang ikut Inggris dan Arab, 10 orang Inggris dan Mandarin, 8 orang Arab dan Mandarin, serta 5 orang ikut ketiganya. Banyak pegawai yang tidak mengikuti kursus apa pun adalah ....</p>
+<ol class="opsi"><li>13 orang</li><li>92 orang</li><li>20 orang</li><li>3 orang</li><li>8 orang</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: E.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Isi dari tengah: ketiganya 5. Inggris-Arab saja 10, Inggris-Mandarin saja 5, Arab-Mandarin saja 3. Hanya Inggris 30, hanya Arab 22, hanya Mandarin 17. Jumlah 5 + 10 + 5 + 3 + 30 + 22 + 17 = 92. Tidak ikut 100 − 92 = 8.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>n(gabungan) = 50 + 40 + 30 − 15 − 10 − 8 + 5 = 92. Tidak ikut = 8.</p></div>
+</div>
+<p>Kenapa A salah: lupa menambahkan kembali irisan ketiganya. B adalah banyak yang ikut minimal satu kursus.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Sebuah inspektorat memiliki 5 analis dan 4 auditor. Akan dibentuk tim pemeriksa 4 orang dengan syarat sekurang-kurangnya satu auditor. Banyak susunan tim yang mungkin adalah ....</p>
+<ol class="opsi"><li>121</li><li>126</li><li>5</li><li>224</li><li>3.024</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: A.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Tim tidak punya jabatan, jadi kombinasi. Jumlahkan kasus: 1 auditor C(4,1)·C(5,3) = 40, 2 auditor C(4,2)·C(5,2) = 60, 3 auditor C(4,3)·C(5,1) = 20, 4 auditor C(4,4) = 1. Total 121.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Semua tim C(9,4) = 126, dikurangi tim tanpa auditor C(5,4) = 5. Hasil 121.</p></div>
+</div>
+<p>Kenapa B salah: syarat diabaikan. C adalah banyak tim tanpa auditor. D memilih satu auditor dulu lalu tiga sisanya bebas (4 × 56), sehingga banyak tim terhitung ganda. E memakai permutasi.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Sebuah laci berisi 5 map merah dan 3 map biru. Dua map diambil sekaligus secara acak. Peluang keduanya merah adalah ....</p>
+<ol class="opsi"><li>25/64</li><li>5/8</li><li>5/14</li><li>5/28</li><li>9/14</li></ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: C.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>n(S) = C(8,2) = 28. n(A) = C(5,2) = 10. Peluang 10/28 = 5/14.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Satu per satu tanpa pengembalian: 5/8 × 4/7 = 20/56 = 5/14.</p></div>
+</div>
+<p>Kenapa A salah: menganggap map dikembalikan. D membagi kombinasi dengan permutasi. E adalah komplemennya.</p>
+</details></div>
+
+<h2>Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Lima pengecoh di topik ini</h3>
+<ul>
+<li><b>Pola sebagian:</b> paling sering. Mengabaikan syarat "sekurang-kurangnya", hanya menghitung kasus "tepat satu", atau lupa kelompok yang tidak ikut keduanya.</li>
+<li><b>Konsep keliru:</b> memakai permutasi untuk tim (atau kombinasi untuk jabatan), menganggap pengambilan sekaligus sebagai dengan pengembalian, atau memilih satu dulu lalu sisanya bebas.</li>
+<li><b>Salah hitung:</b> salah menghitung C(n,r) atau ruang sampel.</li>
+<li><b>Informasi pengganggu:</b> opsi berisi irisan padahal ditanya "hanya", atau berisi "hanya B" padahal ditanya "hanya A".</li>
+<li><b>Salah tanda:</b> opsi berisi komplemen, kebalikan dari yang ditanya (tanpa X, padahal ditanya dengan X).</li>
+</ul></div>
+
+<h2>Latihan</h2>
+<div class="latihan" data-kunci="D">
+<p class="soal">Dari 90 pegawai sebuah kantor, 52 orang memiliki SIM A, 47 orang memiliki SIM C, dan 20 orang memiliki keduanya. Banyak pegawai yang tidak memiliki SIM A maupun SIM C adalah ....</p>
+<ol class="opsi"><li>20 orang</li><li>79 orang</li><li>0 orang</li><li>11 orang</li><li>32 orang</li></ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: n(A ∪ C) = 52 + 47 − 20 = 79. Tidak punya keduanya 90 − 79 = 11. Jalur tercepat: total − (A + C − irisan). Kenapa B salah: itu banyak yang punya minimal satu SIM. C lupa mengurangi irisan (52 + 47 = 99 melebihi 90). E adalah yang hanya punya SIM A.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Dari 7 anggota karang taruna akan dipilih ketua, sekretaris, dan bendahara. Setiap orang hanya boleh memegang satu jabatan. Banyak susunan pengurus yang mungkin adalah ....</p>
+<ol class="opsi"><li>35</li><li>343</li><li>210</li><li>21</li><li>5.040</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: jabatan berbeda, urutan berpengaruh. P(7,3) = 7 × 6 × 5 = 210. Jalur tercepat: tukar ketua dan sekretaris menghasilkan susunan baru, jadi permutasi. Kenapa A salah: memakai kombinasi C(7,3). B membolehkan satu orang memegang beberapa jabatan. E adalah 7!.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Dari 8 pegawai berprestasi akan dipilih 3 orang untuk mewakili dinas dalam lomba inovasi daerah, tanpa pembagian peran. Banyak cara memilih adalah ....</p>
+<ol class="opsi"><li>56</li><li>336</li><li>24</li><li>512</li><li>28</li></ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: tanpa peran, urutan tidak berpengaruh. C(8,3) = 8 × 7 × 6 ÷ (3 × 2 × 1) = 56. Jalur tercepat: P(8,3) = 336, lalu bagi 3! = 6. Kenapa B salah: memakai permutasi. E adalah C(8,2).</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Kode antrean terdiri atas 3 angka yang disusun dari angka 1, 2, 3, 4, dan 5 tanpa pengulangan. Jika kode harus berupa bilangan genap, banyak kode yang dapat dibuat adalah ....</p>
+<ol class="opsi"><li>60</li><li>50</li><li>125</li><li>12</li><li>24</li></ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: isi dulu posisi yang bersyarat. Angka satuan genap: 2 pilihan (2 atau 4). Angka ratusan: 4 pilihan tersisa. Angka puluhan: 3 pilihan. Total 2 × 4 × 3 = 24. Jalur tercepat: selalu mulai dari posisi yang dibatasi syarat. Kenapa A salah: syarat genap diabaikan. B membolehkan pengulangan angka.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Dua dadu dilempar bersamaan satu kali. Peluang muncul jumlah mata dadu 8 adalah ....</p>
+<ol class="opsi"><li>1/6</li><li>5/36</li><li>1/12</li><li>5/12</li><li>1/9</li></ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: ruang sampel 36. Pasangan berjumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2), ada 5. Peluang 5/36. Jalur tercepat: jumlah 7 punya 6 cara, setiap selisih 1 dari 7 berkurang satu cara, jadi jumlah 8 punya 5 cara. Kenapa C salah: menganggap (2,6) dan (6,2) sama. A adalah peluang jumlah 7.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Sebuah koin dilempar tiga kali. Peluang muncul sisi gambar sekurang-kurangnya satu kali adalah ....</p>
+<ol class="opsi"><li>1/8</li><li>3/8</li><li>1/2</li><li>7/8</li><li>3/4</li></ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: ruang sampel 2³ = 8. Hanya satu hasil tanpa gambar sama sekali (angka-angka-angka). Jadi 8 − 1 = 7 hasil memenuhi, peluang 7/8. Jalur tercepat: 1 − (1/2)³ = 7/8. Kenapa A salah: itu komplemennya. B hanya menghitung tepat satu gambar.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Sebuah kotak berisi 4 kartu kuning dan 3 kartu hijau. Dua kartu diambil sekaligus secara acak. Peluang terambil kartu berbeda warna adalah ....</p>
+<ol class="opsi"><li>24/49</li><li>3/7</li><li>4/7</li><li>2/7</li><li>6/7</li></ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: n(S) = C(7,2) = 21. Berbeda warna: 4 × 3 = 12 pasangan. Peluang 12/21 = 4/7. Jalur tercepat: 1 − P(sama warna) = 1 − (6 + 3)/21 = 12/21. Kenapa A salah: menganggap kartu dikembalikan. B adalah peluang sama warna (komplemen). D membagi dengan permutasi 42.</p></div></div>
+
+<div class="latihan" data-kunci="A">
+<p class="soal">Peluang Rani lulus seleksi kompetensi adalah 0,8 dan peluang Sari lulus 0,6. Kelulusan keduanya tidak saling memengaruhi. Peluang tepat satu dari mereka yang lulus adalah ....</p>
+<ol class="opsi"><li>0,44</li><li>0,48</li><li>0,92</li><li>0,32</li><li>0,08</li></ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: Rani lulus dan Sari tidak 0,8 × 0,4 = 0,32. Rani tidak dan Sari lulus 0,2 × 0,6 = 0,12. Dua kasus saling lepas, dijumlah: 0,44. Jalur tercepat: P(tepat satu) = P(minimal satu) − P(keduanya) = 0,92 − 0,48 = 0,44. Kenapa B salah: itu peluang keduanya lulus. C adalah peluang minimal satu lulus. D hanya satu dari dua kasus. E adalah peluang keduanya tidak lulus.</p></div></div>
+
+<h2>Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = total − bukan keduanya.</li>
+<li>Hanya A = n(A ∪ B) − n(B). "Ikut A" sudah termasuk irisan.</li>
+<li>Tiga himpunan: jumlah tunggal − irisan dua + irisan tiga. Isi Venn dari tengah.</li>
+<li>Tukar dua orang, hasil beda → permutasi. Hasil sama → kombinasi.</li>
+<li>Isi dulu posisi yang bersyarat. Perhatikan "tanpa pengulangan".</li>
+<li>Sekurang-kurangnya = total − tanpa sama sekali.</li>
+<li>Ambil sekaligus = kombinasi. Dikembalikan = kalikan peluang tiap ambilan.</li>
+<li>Saling lepas: jumlah. Saling bebas: kali. Komplemen: 1 − P.</li>
+</ul></div>

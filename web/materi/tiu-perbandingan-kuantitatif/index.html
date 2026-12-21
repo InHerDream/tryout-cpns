@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perbandingan Kuantitatif: Membandingkan P, Q, dan R | Materi SKD Pasti ASN</title>
+<meta name="description" content="Membandingkan dua atau tiga nilai tanpa hitungan panjang: akar kuadrat dua tanda, kali silang pecahan, simetri persen, dan kapan jawabannya tidak dapat ditentukan.">
+<link rel="canonical" href="https://pastiasn.id/materi/tiu-perbandingan-kuantitatif/">
+<meta property="og:title" content="Perbandingan Kuantitatif: Membandingkan P, Q, dan R | Materi SKD Pasti ASN">
+<meta property="og:description" content="Membandingkan dua atau tiga nilai tanpa hitungan panjang: akar kuadrat dua tanda, kali silang pecahan, simetri persen, dan kapan jawabannya tidak dapat ditentukan.">
+<meta property="og:image" content="https://pastiasn.id/aset/og.jpg">
+<meta name="theme-color" content="#f5f4ef">
+<script>try{if(localStorage.getItem("pasti-asn:tema")==="gelap")document.documentElement.setAttribute("data-tema","gelap")}catch(e){}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--kertas:#f5f4ef;--putih:#fffdf8;--tinta:#2a4b6a;--redup:#5a6472;--garis:#c9d1da;--bidang:#e3e8ee;--emas:#e2ae56;--emas-muda:#fbefd9;--hijau:#2f7d4f;--hijau-muda:#e1f1e6;--merah:#b2473e;--merah-muda:#f8e3e0;--biru-muda:#e4edf6;--ungu:#6b4fa0;--ungu-muda:#ece6f6;--judul:"Nunito",system-ui,sans-serif;--teks:"Hanken Grotesk",system-ui,sans-serif;--bayang-1:0 1px 2px rgba(28,53,82,.06),0 6px 16px -6px rgba(28,53,82,.16);--bayang-2:0 2px 4px rgba(28,53,82,.05),0 18px 40px -16px rgba(28,53,82,.28);--cincin:0 0 0 1px rgba(42,75,106,.07)}
+html[data-tema=gelap]{color-scheme:dark;--kertas:#0f1a29;--putih:#132238;--tinta:#e9eef4;--redup:#a9b4c2;--garis:#2c3d54;--bidang:#1a2a3e;--emas-muda:#3a3020;--hijau:#7fd19c;--hijau-muda:#163626;--merah:#f0948b;--merah-muda:#3d1f1d;--biru-muda:#1b2d45;--ungu:#c3aef0;--ungu-muda:#2a2342;--bayang-1:0 1px 2px rgba(0,0,0,.3),0 8px 18px -8px rgba(0,0,0,.55);--bayang-2:0 2px 4px rgba(0,0,0,.3),0 20px 40px -14px rgba(0,0,0,.7);--cincin:0 0 0 1px rgba(233,238,244,.07)}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 1.0625rem/1.7 var(--teks)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--judul);line-height:1.25;margin:0}
+.lebar{width:min(1180px,100% - 1.5rem);margin-inline:auto}
+/* kepala */
+.kepala{position:sticky;top:0;z-index:5;padding:.75rem 0 0;pointer-events:none}
+.pil{pointer-events:auto;width:min(1180px,100% - 1.5rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.4rem .45rem .4rem 1.05rem;border-radius:999px;background:color-mix(in srgb,var(--putih) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:var(--cincin),var(--bayang-2)}
+.merek{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.2rem var(--judul)}
+.merek img{width:36px;height:36px}
+.kanan{display:flex;align-items:center;gap:.4rem}
+.tautan{text-decoration:none;font-weight:600;padding:.5rem .8rem;border-radius:999px}
+.tautan:hover{background:var(--bidang)}
+.tema{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.tema:hover{background:var(--bidang)}
+.masuk{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--tinta);color:var(--kertas);font-weight:600;font-size:.97rem;text-decoration:none}
+@media (max-width:520px){.tautan{display:none}.masuk{padding:.4rem .8rem}}
+/* tata halaman */
+.tata{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.5rem;margin-block:1.5rem 2rem;align-items:start}
+@media (max-width:999px){.tata{grid-template-columns:1fr;gap:.75rem}}
+.samping{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:var(--putih);border-radius:20px;box-shadow:var(--cincin),var(--bayang-1);padding:.9rem 1rem}
+@media (max-width:999px){.samping{position:static;max-height:none}}
+.menu-materi summary{cursor:pointer;font:800 1rem var(--judul);list-style:none;display:flex;justify-content:space-between}
+.menu-materi summary::after{content:"▾"}
+.menu-materi[open] summary::after{content:"▴"}
+.grup{margin-top:.9rem}
+.grup-judul{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--redup)}
+.grup ul{list-style:none;margin:.3rem 0 0;padding:0}
+.grup a{display:block;padding:.3rem .6rem;border-radius:10px;text-decoration:none;font-size:.95rem;line-height:1.35}
+.grup a:hover{background:var(--bidang)}
+.grup a[aria-current]{background:var(--tinta);color:var(--kertas);font-weight:600}
+.lembar{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.25rem,4.5vw,3rem);min-width:0}
+.remah{font-size:.9rem;color:var(--redup)}
+.remah span{margin-inline:.25rem}
+.label{display:inline-block;margin:.9rem 0 0;padding:.15rem .7rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.04em;background:var(--bidang)}
+.label.twk{background:#f6dfdc;color:#8a2f27}
+.label.tiu{background:#dce8f6;color:#1f4f86}
+.label.tkp{background:#dff0e3;color:#255e3a}
+.label.dasar{background:var(--emas-muda);color:#7a5413}
+html[data-tema=gelap] .label.twk{background:#43221f;color:#f3b4ad}
+html[data-tema=gelap] .label.tiu{background:#1d3352;color:#a9c9f0}
+html[data-tema=gelap] .label.tkp{background:#1a3a26;color:#9edcb2}
+html[data-tema=gelap] .label.dasar{color:#f0cf93}
+.lembar h1{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.5rem);margin-top:.5rem}
+.ringkas-atas{font-size:1.15rem;color:var(--redup);margin:.6rem 0 0}
+.info{font-size:.9rem;color:var(--redup);margin:.4rem 0 0}
+.daftar-isi{margin-top:1.5rem;padding:1rem 1.25rem;border-radius:16px;border:1px dashed var(--garis)}
+.daftar-isi p{margin:0;font-weight:600;font-size:.9rem}
+.daftar-isi ol{margin:.4rem 0 0;padding-left:1.2rem;columns:2;column-gap:2rem;font-size:.95rem}
+@media (max-width:640px){.daftar-isi ol{columns:1}}
+/* isi */
+.isi{margin-top:1rem}
+.isi h2{font-weight:800;font-size:clamp(1.35rem,3vw,1.6rem);margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--garis)}
+.isi h3{font-weight:800;font-size:1.15rem;margin-top:1.6rem}
+.isi h4{font-weight:800;font-size:1rem;margin-top:1rem}
+.isi p,.isi ul,.isi ol,.isi table{margin:.75rem 0 0}
+.isi ul,.isi ol{padding-left:1.3rem}
+.isi li+li{margin-top:.3rem}
+.isi code,.isi .rumus-baris{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.93em;background:var(--bidang);padding:.05rem .35rem;border-radius:6px}
+.isi .lead{font-size:1.12rem}
+.isi mark{background:var(--emas-muda);color:inherit;padding:0 .2rem;border-radius:4px}
+.tabel-bungkus{overflow-x:auto}
+.isi table{width:100%;border-collapse:collapse;font-size:.96rem}
+.isi th,.isi td{text-align:left;vertical-align:top;padding:.6rem .6rem;border-bottom:1px solid var(--garis)}
+.isi th{font-weight:600;background:var(--bidang)}
+.isi thead th:first-child{border-top-left-radius:10px}
+.isi thead th:last-child{border-top-right-radius:10px}
+/* kotak */
+.kotak{margin-top:1.25rem;padding:1rem 1.25rem;border-radius:16px;background:var(--bidang);border-left:5px solid var(--tinta)}
+.kotak>h3,.kotak>h4{margin-top:0;font-size:1.02rem;display:flex;gap:.5rem;align-items:center}
+.kotak>:first-child{margin-top:0}
+.kotak.inti{background:var(--biru-muda);border-color:#3c6fa5}
+.kotak.inti>h3::before{content:"💡"}
+.kotak.rumus{background:var(--emas-muda);border-color:var(--emas)}
+.kotak.rumus>h3::before{content:"🧮"}
+.kotak.jebakan{background:var(--merah-muda);border-color:var(--merah)}
+.kotak.jebakan>h3::before{content:"⚠️"}
+.kotak.tips{background:var(--hijau-muda);border-color:var(--hijau)}
+.kotak.tips>h3::before{content:"⚡"}
+.kotak.ingat{background:var(--ungu-muda);border-color:var(--ungu)}
+.kotak.ingat>h3::before{content:"📌"}
+.kotak.ringkas{background:var(--putih);border:2px solid var(--tinta);border-left-width:5px}
+.kotak.ringkas>h3::before{content:"✅"}
+/* dua jalur */
+.duajalur{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+@media (max-width:700px){.duajalur{grid-template-columns:1fr}}
+.jalur{border-radius:16px;padding:1rem 1.15rem;border:1.5px solid var(--garis)}
+.jalur>h4{margin:0 0 .3rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
+.jalur.lengkap>h4::before{content:"🧭 "}
+.jalur.cepat{border-color:var(--emas);background:var(--emas-muda)}
+.jalur.cepat>h4::before{content:"⚡ "}
+.jalur>:nth-child(2){margin-top:0}
+/* contoh soal & latihan */
+.contoh,.latihan{margin-top:1.4rem;border-radius:18px;padding:1.1rem 1.25rem;border:1.5px solid var(--garis);background:var(--kertas)}
+.contoh::before,.latihan::before{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.contoh::before{content:"Contoh dibahas";background:var(--bidang)}
+.latihan::before{content:"Latihan · klik jawabanmu";background:var(--tinta);color:var(--kertas)}
+.contoh .soal,.latihan .soal{margin-top:.2rem;font-weight:600;white-space:pre-line}
+.contoh ol.opsi{list-style:upper-alpha}
+.latihan ol.opsi{list-style:none;padding:0;display:grid;gap:.5rem}
+.latihan ol.opsi li+li{margin-top:0}
+.pilih{width:100%;display:flex;gap:.75rem;align-items:flex-start;text-align:left;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--garis);background:var(--putih);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.pilih:hover:not(:disabled){border-color:var(--tinta)}
+.pilih:disabled{cursor:default}
+.pilih .huruf{flex:none;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:var(--bidang);font-weight:600;font-size:.9rem}
+.pilih .teks-opsi{flex:1}
+.pilih .skor{flex:none;font-weight:600;font-size:.85rem;padding:.1rem .55rem;border-radius:999px;background:var(--bidang)}
+.pilih.benar{border-color:var(--hijau);background:var(--hijau-muda)}
+.pilih.benar .huruf{background:var(--hijau);color:#fff}
+.pilih.salah{border-color:var(--merah);background:var(--merah-muda)}
+.pilih.salah .huruf{background:var(--merah);color:#fff}
+.pilih.dipilih{border-color:var(--emas);background:var(--emas-muda)}
+.hasil{font-weight:600;margin:.75rem 0 0}
+.hasil:empty{display:none}
+.hasil.ok{color:var(--hijau)}
+.hasil.kurang{color:var(--merah)}
+.penjelasan{display:none;margin-top:.6rem;padding:.9rem 1rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis)}
+.penjelasan.tampil{display:block}
+.penjelasan>:first-child{margin-top:0}
+.ulang{display:none;margin-top:.75rem;border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-size:.92rem;cursor:pointer;padding:.3rem 0}
+.latihan.terjawab .ulang{display:inline-block}
+details.bahas{margin-top:.8rem;border-radius:12px;background:var(--putih);border:1px dashed var(--garis);padding:.6rem 1rem}
+details.bahas summary{cursor:pointer;font-weight:600}
+details.bahas[open] summary{margin-bottom:.4rem}
+/* diagram */
+figure.diagram{margin:1.25rem 0 0;padding:1rem;border-radius:16px;background:var(--putih);border:1px solid var(--garis);text-align:center;overflow-x:auto}
+figure.diagram svg{max-width:100%;height:auto;color:var(--tinta)}
+figure.diagram figcaption{font-size:.9rem;color:var(--redup);margin-top:.5rem}
+.langkah{counter-reset:l;list-style:none;padding-left:0!important}
+.langkah>li{counter-increment:l;position:relative;padding-left:2.4rem}
+.langkah>li::before{content:counter(l);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--tinta);color:var(--kertas);display:grid;place-items:center;font-weight:600;font-size:.85rem}
+/* ajakan & navigasi */
+.ajak{margin-top:2.5rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.25rem 1.4rem;border-radius:20px;background:var(--tinta);color:var(--kertas)}
+.ajak p{margin:0}
+.ajak-judul{font:800 1.15rem var(--judul)}
+.tombol{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.3rem;border-radius:999px;background:var(--emas);color:#1d2a38;font-weight:600;text-decoration:none}
+.lanjut{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.lanjut a{display:block;padding:.9rem 1.1rem;border-radius:16px;border:1.5px solid var(--garis);text-decoration:none;font-weight:600;line-height:1.35}
+.lanjut a:hover{border-color:var(--tinta)}
+.lanjut a span{display:block;font-size:.8rem;font-weight:400;color:var(--redup)}
+.lanjut .sesudah{text-align:right}
+@media (max-width:560px){.lanjut{grid-template-columns:1fr}.lanjut .sesudah{text-align:left}}
+/* indeks */
+.indeks{margin-block:1.5rem 3rem}
+.pembuka{background:var(--putih);border-radius:28px;box-shadow:var(--cincin),var(--bayang-1);padding:clamp(1.5rem,5vw,3.25rem)}
+.pembuka h1{font-weight:800;font-size:clamp(2rem,5.5vw,3.2rem);margin-top:.6rem;max-width:18ch}
+.pembuka>p{max-width:62ch;font-size:1.12rem}
+.angka{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.25rem}
+.angka b{display:block;font:800 2rem var(--judul)}
+.angka span{color:var(--redup);font-size:.92rem}
+.grup-indeks{margin-top:2.25rem}
+.grup-indeks h2{font-weight:800;font-size:1.45rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.grup-indeks h2 .label{margin:0}
+.kartu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.kartu{display:flex;flex-direction:column;gap:.4rem;padding:1.15rem 1.25rem;border-radius:20px;background:var(--putih);box-shadow:var(--cincin),var(--bayang-1);text-decoration:none;transition:transform .15s}
+.kartu:hover{transform:translateY(-2px)}
+.kartu-judul{font:800 1.1rem/1.3 var(--judul)}
+.kartu-isi{color:var(--redup);font-size:.95rem;line-height:1.5;flex:1}
+.kartu-info{font-size:.82rem;font-weight:600}
+.kaki{padding:1rem 0 2.5rem;color:var(--redup);font-size:.93rem}
+.kaki p{margin:.5rem 0 0;max-width:80ch}
+@media (prefers-reduced-motion:reduce){.kartu{transition:none}}
+</style>
+</head>
+<body>
+<header class="kepala"><div class="pil"><a class="merek" href="/"><img src="/aset/lambang.png" alt="" width="36" height="36">Pasti ASN</a><nav class="kanan"><a class="tautan" href="/materi/">Materi</a><button class="tema" type="button" aria-label="Ganti tema terang atau gelap"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="masuk" href="/app/">Coba tryout</a></nav></div></header>
+<div class="tata lebar">
+<aside class="samping" aria-label="Semua materi"><details class="menu-materi"><summary>Semua materi</summary><div class="grup"><p class="grup-judul">Mulai di sini</p><ul><li><a href="/materi/strategi-skd/">Strategi SKD</a></li></ul></div><div class="grup"><p class="grup-judul">TWK: Tes Wawasan Kebangsaan</p><ul><li><a href="/materi/twk-nasionalisme/">Nasionalisme</a></li><li><a href="/materi/twk-integritas/">Integritas</a></li><li><a href="/materi/twk-bela-negara/">Bela Negara</a></li><li><a href="/materi/twk-empat-konsensus/">Empat Konsensus</a></li><li><a href="/materi/twk-bahasa-indonesia/">Bahasa Indonesia</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Verbal</p><ul><li><a href="/materi/tiu-silogisme/">Silogisme</a></li><li><a href="/materi/tiu-penalaran-analitis/">Penalaran analitis</a></li><li><a href="/materi/tiu-penalaran-induktif/">Penalaran induktif</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Numerik</p><ul><li><a href="/materi/tiu-deret/">Deret</a></li><li><a href="/materi/tiu-berhitung-persentase/">Berhitung &amp; Persentase</a></li><li><a href="/materi/tiu-perbandingan-kuantitatif/" aria-current="page">Perbandingan kuantitatif</a></li><li><a href="/materi/tiu-soal-cerita/">Soal Cerita</a></li><li><a href="/materi/tiu-himpunan-peluang/">Himpunan &amp; Peluang</a></li></ul></div><div class="grup"><p class="grup-judul">TIU Figural</p><ul><li><a href="/materi/tiu-analogi-gambar/">Analogi gambar</a></li><li><a href="/materi/tiu-serial-gambar/">Serial gambar</a></li><li><a href="/materi/tiu-matriks-gambar/">Matriks gambar</a></li></ul></div><div class="grup"><p class="grup-judul">TKP: Tes Karakteristik Pribadi</p><ul><li><a href="/materi/tkp-pelayanan-publik/">Pelayanan Publik</a></li><li><a href="/materi/tkp-jejaring-kerja/">Jejaring Kerja</a></li><li><a href="/materi/tkp-sosial-budaya/">Sosial Budaya</a></li><li><a href="/materi/tkp-teknologi-informasi/">Teknologi informasi</a></li><li><a href="/materi/tkp-profesionalisme/">Profesionalisme</a></li><li><a href="/materi/tkp-antiradikalisme/">Antiradikalisme</a></li></ul></div></details></aside>
+<main class="lembar">
+<nav class="remah" aria-label="Lokasi"><a href="/materi/">Materi</a> <span>›</span> TIU Numerik</nav>
+<p class="label tiu">TIU · Numerik</p>
+<h1>Perbandingan Kuantitatif: Membandingkan P, Q, dan R</h1>
+<p class="ringkas-atas">Membandingkan dua atau tiga nilai tanpa hitungan panjang: akar kuadrat dua tanda, kali silang pecahan, simetri persen, dan kapan jawabannya tidak dapat ditentukan.</p>
+<p class="info">± 13 menit baca · Muncul ±3 soal per paket</p>
+<nav class="daftar-isi" aria-label="Daftar isi"><p>Di halaman ini</p><ol><li><a href="#b1">Format soal dan arti setiap opsi</a></li><li><a href="#b2">Pola 1: persamaan linear dan bentuk kuadrat</a></li><li><a href="#b3">Pola 2: mengurutkan pecahan dan desimal</a></li><li><a href="#b4">Pola 3: simetri persen</a></li><li><a href="#b5">Variasi: besaran bervariabel</a></li><li><a href="#b6">Cara menjawab langkah demi langkah</a></li><li><a href="#b7">Contoh dibahas</a></li><li><a href="#b8">Jebakan yang sering muncul</a></li><li><a href="#b9">Latihan</a></li><li><a href="#b10">Ringkasan satu layar</a></li></ol></nav>
+<article class="isi">
+<p class="lead">Soal perbandingan kuantitatif tidak meminta angka akhir. Ia hanya bertanya: mana yang lebih besar, P atau Q (kadang juga R)? Karena itu, kamu jarang perlu menghitung sampai tuntas. Yang kamu perlukan adalah beberapa trik membandingkan dan satu kebiasaan wajib: <b>memeriksa semua kemungkinan nilai</b> sebelum memutuskan.</p>
+
+<h2 id="b1">Format soal dan arti setiap opsi</h2>
+<p>Di bank soal Pasti ASN ada dua format. Pelajari arti opsinya, karena yang menjebak sering justru cara membaca opsi.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Format</th><th>Contoh kalimat soal</th><th>Bentuk opsi</th></tr></thead>
+<tbody>
+<tr><td><b>Dua besaran</b> (P dan Q)</td><td>"Jika 3P + 4 = 19 dan Q² = 36, maka ...."</td><td>P &gt; Q, P &lt; Q, P = Q, P = 2Q, hubungan P dan Q tidak dapat ditentukan</td></tr>
+<tr><td><b>Tiga besaran, urutan</b></td><td>"Diketahui P = 7/9, Q = 11/14, R = 0,78. Urutan dari yang terkecil adalah ...."</td><td>P &lt; R &lt; Q, R &lt; P &lt; Q, dan seterusnya</td></tr>
+<tr><td><b>Tiga besaran, hubungan</b></td><td>"Diketahui P = 35% dari 80, Q = 80% dari 35, R = 29% dari 97. Hubungan yang tepat adalah ...."</td><td>P = Q &gt; R, P = Q &lt; R, P &gt; Q &gt; R, hubungan tidak dapat ditentukan, dan seterusnya</td></tr>
+</tbody></table></div>
+<div class="kotak inti"><h3>Arti "tidak dapat ditentukan"</h3>
+<p>Pilih opsi ini hanya jika <mark>ada minimal dua kemungkinan nilai yang memberi hubungan berbeda</mark>. Contoh: P = 5 dan Q bisa 6 atau −6. Saat Q = 6, P &lt; Q; saat Q = −6, P &gt; Q. Hubungannya berubah, jadi tidak dapat ditentukan. Bila semua kemungkinan memberi hubungan yang sama, jawabannya hubungan itu, bukan "tidak dapat ditentukan".</p></div>
+
+<h2 id="b2">Pola 1: persamaan linear dan bentuk kuadrat</h2>
+<p>P diberikan lewat persamaan linear (satu nilai), Q diberikan lewat kuadrat (dua nilai). Inilah pola yang paling sering muncul.</p>
+<div class="kotak rumus"><h3>Rumus kunci</h3>
+<ul>
+<li><code>aP + b = c</code> → <code>P = (c − b) / a</code>. Satu nilai.</li>
+<li><code>Q² = k</code> (k &gt; 0) → <code>Q = √k</code> <b>atau</b> <code>Q = −√k</code>. Selalu dua nilai.</li>
+</ul></div>
+<p>Setelah P diketahui, letakkan P di garis bilangan bersama dua nilai Q.</p>
+<figure class="diagram">
+<svg viewBox="0 0 620 170" width="620" role="img" aria-label="Garis bilangan dengan titik minus akar k dan akar k. Daerah kiri P kurang dari Q, daerah tengah tidak dapat ditentukan, daerah kanan P lebih dari Q.">
+<g font-family="sans-serif" font-size="13" fill="currentColor">
+<rect x="20" y="40" width="170" height="40" fill="#3c6fa5" fill-opacity=".15"/>
+<rect x="190" y="40" width="240" height="40" fill="#e2ae56" fill-opacity=".4"/>
+<rect x="430" y="40" width="170" height="40" fill="#2f7d4f" fill-opacity=".25"/>
+<path d="M20 100 H600" stroke="currentColor" stroke-width="2" fill="none"/>
+<path d="M190 92 V108 M430 92 V108 M310 95 V105" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="190" y="126" text-anchor="middle" font-weight="bold">−√k</text>
+<text x="430" y="126" text-anchor="middle" font-weight="bold">√k</text>
+<text x="310" y="126" text-anchor="middle">0</text>
+<text x="105" y="65" text-anchor="middle" font-weight="bold">P &lt; Q</text>
+<text x="310" y="58" text-anchor="middle" font-weight="bold">tidak dapat ditentukan</text>
+<text x="310" y="74" text-anchor="middle" font-size="11">termasuk tepat di −√k atau √k</text>
+<text x="515" y="65" text-anchor="middle" font-weight="bold">P &gt; Q</text>
+<text x="105" y="152" text-anchor="middle" font-size="12">P lebih kecil dari −√k</text>
+<text x="310" y="152" text-anchor="middle" font-size="12">−√k ≤ P ≤ √k</text>
+<text x="515" y="152" text-anchor="middle" font-size="12">P lebih besar dari √k</text>
+</g></svg>
+<figcaption>Hubungan pasti hanya bila P berada di luar kedua nilai Q.</figcaption>
+</figure>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Posisi P</th><th>Jawaban</th><th>Alasan</th></tr></thead>
+<tbody>
+<tr><td>P &gt; √k</td><td><b>P &gt; Q</b></td><td>P lebih besar dari kedua nilai Q</td></tr>
+<tr><td>P &lt; −√k</td><td><b>P &lt; Q</b></td><td>P lebih kecil dari kedua nilai Q</td></tr>
+<tr><td>−√k &lt; P &lt; √k</td><td><b>Tidak dapat ditentukan</b></td><td>P di antara dua nilai Q</td></tr>
+<tr><td>P = √k</td><td><b>Tidak dapat ditentukan</b></td><td>Bisa P = Q (Q = √k) atau P &gt; Q (Q = −√k)</td></tr>
+<tr><td>P = −√k</td><td><b>Tidak dapat ditentukan</b></td><td>Bisa P = Q atau P &lt; Q</td></tr>
+</tbody></table></div>
+<div class="kotak jebakan"><h3>Jebakan nomor satu</h3>
+<p>Lupa akar negatif. Peserta menulis Q² = 36 → Q = 6, lalu menjawab P &lt; Q. Padahal Q = −6 juga memenuhi. Opsi "P = 2Q" dan "P = Q" biasanya pengecoh salah hitung, misalnya karena salah memindahkan tanda saat menyelesaikan persamaan linear.</p></div>
+<div class="kotak ingat"><h3>Beda Q² = k dengan Q = √k</h3>
+<p>Jika soal menulis <code>Q = √36</code>, nilainya hanya 6 (tanda akar berarti akar positif). Dua tanda muncul hanya bila soal menulis <code>Q² = 36</code>.</p></div>
+
+<h2 id="b3">Pola 2: mengurutkan pecahan dan desimal</h2>
+<p>P dan Q berupa pecahan, R berupa desimal. Nilainya sengaja dibuat sangat berdekatan, sehingga pembulatan satu desimal hampir selalu menyesatkan.</p>
+<div class="kotak rumus"><h3>Tiga alat membandingkan pecahan</h3>
+<ul>
+<li><b>Kali silang:</b> bandingkan <code>a/b</code> dan <code>c/d</code> (penyebut positif) dengan <code>a × d</code> vs <code>c × b</code>. Yang hasilnya lebih besar, pecahannya lebih besar. Contoh: 7/9 vs 11/14 → 7 × 14 = 98 vs 11 × 9 = 99, jadi 7/9 &lt; 11/14.</li>
+<li><b>Jarak ke 1:</b> untuk pecahan yang hampir 1, bandingkan sisanya. 7/9 = 1 − 2/9 (sisa 0,222) dan 11/14 = 1 − 3/14 (sisa 0,214). Sisa lebih kecil berarti pecahan lebih besar.</li>
+<li><b>Desimal tiga angka:</b> untuk membandingkan pecahan dengan desimal R, bagi sampai tiga angka di belakang koma. 7/9 = 0,777..., 11/14 = 0,785...</li>
+</ul></div>
+<div class="kotak tips"><h3>Cara cepat menempatkan R</h3>
+<p>Setelah tahu P &lt; Q dari kali silang, cukup tanya: R di bawah P, di antara, atau di atas Q? Bandingkan R hanya dengan desimal tiga angka P dan Q. Nilai rata-rata P dan Q pasti terletak di antara keduanya.</p></div>
+
+<h2 id="b4">Pola 3: simetri persen</h2>
+<div class="kotak rumus"><h3>Sifat simetri</h3>
+<p><code>a% dari b = b% dari a</code>, karena keduanya sama dengan <code>a × b / 100</code>. Jadi "35% dari 80" dan "80% dari 35" sama-sama 28, tanpa perlu dihitung lebih dulu.</p></div>
+<p>Biasanya soal menambah R berbentuk <code>c% dari d</code> dengan d dekat 100. Pakai koreksi basis:</p>
+<div class="kotak rumus"><h3>Koreksi basis dekat 100</h3>
+<ul>
+<li><code>c% dari (100 − k) = c − c × k / 100</code>. Contoh: 29% dari 97 = 29 − 0,87 = 28,13.</li>
+<li><code>c% dari (100 + k) = c + c × k / 100</code>. Contoh: 8% dari 112 = 8 + 0,96 = 8,96.</li>
+</ul></div>
+<div class="kotak jebakan"><h3>Pembulatan basis ke 100</h3>
+<p>Pengecoh utama di pola ini: menganggap 29% dari 97 "kira-kira 29" lalu membandingkan dengan P = 28. Kesimpulan arahnya kebetulan bisa benar, bisa salah. Pada soal yang selisihnya tipis, koreksi kecil itu justru menentukan jawaban. Selalu hitung koreksinya.</p></div>
+
+<h2 id="b5">Variasi: besaran bervariabel</h2>
+<p>Kadang P dan Q berupa ekspresi dengan syarat, misalnya "x &gt; 0, P = x², Q = x". Jangan menebak. <b>Uji angka khusus</b> dari setiap daerah yang diizinkan syarat.</p>
+<div class="tabel-bungkus"><table>
+<thead><tr><th>Angka uji</th><th>Kenapa</th></tr></thead>
+<tbody>
+<tr><td>Pecahan antara 0 dan 1 (misalnya 1/2)</td><td>Kuadrat pecahan lebih kecil dari pecahannya: (1/2)² = 1/4</td></tr>
+<tr><td>Tepat 1 (dan 0 bila diizinkan)</td><td>x² = x, sering menghasilkan "sama dengan"</td></tr>
+<tr><td>Bilangan besar (misalnya 3)</td><td>Kuadrat lebih besar dari bilangannya</td></tr>
+<tr><td>Bilangan negatif (bila diizinkan)</td><td>Kuadrat positif, bilangannya negatif</td></tr>
+</tbody></table></div>
+<p>Jika dua angka uji memberi hubungan berbeda, jawabannya <b>tidak dapat ditentukan</b>. Jika semua angka uji memberi hubungan yang sama dan kamu bisa menjelaskan alasannya, pilih hubungan itu.</p>
+
+<h2 id="b6">Cara menjawab langkah demi langkah</h2>
+<ol class="langkah">
+<li><b>Kenali polanya:</b> linear + kuadrat, pecahan + desimal, atau persen.</li>
+<li><b>Cari semua nilai yang mungkin</b> untuk setiap besaran. Kuadrat = dua tanda. Variabel = uji beberapa angka.</li>
+<li><b>Bandingkan dengan alat tercepat:</b> garis bilangan, kali silang, simetri persen, atau koreksi basis.</li>
+<li><b>Cek apakah hubungannya sama di semua kemungkinan.</b> Sama: pilih hubungan itu. Berbeda: tidak dapat ditentukan.</li>
+<li><b>Baca opsi dengan teliti:</b> urutan "dari yang terkecil" vs "dari yang terbesar", dan arah tanda &lt; atau &gt;.</li>
+</ol>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>Hitung setiap besaran sampai tuntas (desimal tiga angka), tulis semua kemungkinan nilainya, lalu urutkan.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kuadrat: tulis ±√k, letakkan P di garis bilangan. Pecahan: kali silang. Persen: a% dari b = b% dari a, lalu koreksi basis R. Kebanyakan soal selesai dalam 30 detik.</p></div>
+</div>
+
+<h2 id="b7">Contoh dibahas</h2>
+<div class="contoh">
+<p class="soal">Jika 3P + 4 = 19 dan Q² = 36, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+<li>P = 2Q</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: D.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>3P = 19 − 4 = 15, jadi P = 5. Q² = 36, jadi Q = 6 atau Q = −6. Jika Q = 6, P &lt; Q. Jika Q = −6, P &gt; Q. Hubungannya berubah, jadi tidak dapat ditentukan.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>P = 5 berada di antara −6 dan 6, daerah tengah garis bilangan. Langsung "tidak dapat ditentukan".</p></div>
+</div>
+<p>B adalah jebakan lupa akar negatif. C dan E hasil salah hitung.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Diketahui P = 7/9, Q = 11/14, dan R = 0,78. Urutan yang benar dari yang terkecil adalah ....</p>
+<ol class="opsi">
+<li>R &lt; P &lt; Q</li>
+<li>P &lt; R &lt; Q</li>
+<li>Q &lt; R &lt; P</li>
+<li>P &lt; Q &lt; R</li>
+<li>R &lt; Q &lt; P</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: B.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>P = 7/9 = 0,777..., Q = 11/14 = 0,785..., R = 0,780. Urutan: 0,777 &lt; 0,780 &lt; 0,785, jadi P &lt; R &lt; Q.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Kali silang P dan Q: 7 × 14 = 98 vs 11 × 9 = 99, jadi P &lt; Q. Lalu R = 0,78 cukup dibandingkan dengan 0,777 (lebih besar) dan 0,785 (lebih kecil).</p></div>
+</div>
+<p>Jika membulatkan ke dua desimal, P ≈ 0,78 sama dengan R, sehingga posisi P dan R tidak bisa dibedakan dan kamu terpaksa menebak (misalnya memilih A). Selisihnya hanya 0,003, jadi perlu tiga angka desimal.</p>
+</details></div>
+
+<div class="contoh">
+<p class="soal">Diketahui P = 35% dari 80, Q = 80% dari 35, dan R = 29% dari 97. Hubungan yang tepat antara P, Q, dan R adalah ....</p>
+<ol class="opsi">
+<li>P = Q &gt; R</li>
+<li>P &gt; Q &gt; R</li>
+<li>Hubungan tidak dapat ditentukan</li>
+<li>P &lt; Q = R</li>
+<li>P = Q &lt; R</li>
+</ol>
+<details class="bahas"><summary>Lihat pembahasan</summary>
+<p><b>Jawaban: E.</b></p>
+<div class="duajalur">
+<div class="jalur lengkap"><h4>Jalur lengkap</h4><p>P = 0,35 × 80 = 28. Q = 0,80 × 35 = 28. R = 0,29 × 97 = 28,13. Jadi P = Q &lt; R.</p></div>
+<div class="jalur cepat"><h4>Jalur tercepat</h4><p>Simetri: P = Q tanpa hitung, nilainya 35 × 80 / 100 = 28. R = 29 − 29 × 3 / 100 = 29 − 0,87 = 28,13. Bandingkan 28,13 dengan 28: R sedikit lebih besar.</p></div>
+</div>
+<p>A muncul bila koreksi basis dilakukan terlalu kasar (misalnya mengurangi 3, bukan 0,87). B dan D muncul bila sifat simetri tidak dikenali. C keliru karena semua besaran bernilai tunggal.</p>
+</details></div>
+
+<h2 id="b8">Jebakan yang sering muncul</h2>
+<div class="kotak jebakan"><h3>Lima pengecoh di soal perbandingan kuantitatif</h3>
+<ul>
+<li><b>Salah hitung (paling sering):</b> salah pindah tanda saat menyelesaikan aP + b = c, salah kali silang, atau pembulatan terlalu kasar. Opsi "P = 2Q" atau "P = Q" sering berasal dari sini.</li>
+<li><b>Pola sebagian:</b> hanya memakai akar positif dari Q², lalu memilih P &lt; Q atau P &gt; Q.</li>
+<li><b>Generalisasi:</b> melihat ada dua nilai Q lalu otomatis memilih "tidak dapat ditentukan", padahal kedua nilai Q berada di sisi yang sama terhadap P.</li>
+<li><b>Konsep keliru:</b> mengira persen dengan basis berbeda tidak bisa dibandingkan, atau mengira √36 bernilai ±6.</li>
+<li><b>Salah urutan:</b> menjawab urutan dari yang terbesar padahal diminta dari yang terkecil, atau membalik arah tanda.</li>
+</ul></div>
+
+<h2 id="b9">Latihan</h2>
+<div class="latihan" data-kunci="A">
+<p class="soal">Jika 4P − 9 = 23 dan Q² = 49, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>P = 2Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban A.</b> Jalur lengkap: 4P = 23 + 9 = 32, P = 8. Q = 7 atau Q = −7. P = 8 lebih besar dari keduanya, jadi P &gt; Q. Jalur tercepat: P = 8 berada di kanan √49 = 7 pada garis bilangan. Kenapa E salah: Q memang punya dua nilai, tetapi keduanya lebih kecil dari P.</p></div></div>
+
+<div class="latihan" data-kunci="D">
+<p class="soal">Jika 2P + 11 = 3 dan Q² = 16, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+<li>P = 2Q</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban D.</b> Jalur lengkap: 2P = 3 − 11 = −8, P = −4. Q = 4 atau Q = −4. Jika Q = 4, P &lt; Q. Jika Q = −4, P = Q. Dua hubungan berbeda, jadi tidak dapat ditentukan. Jalur tercepat: P tepat di −√k, kasus batas, selalu "tidak dapat ditentukan". Kenapa B menggoda: P memang tidak pernah lebih besar dari Q, tetapi "P &lt; Q" tidak berlaku saat Q = −4.</p></div></div>
+
+<div class="latihan" data-kunci="B">
+<p class="soal">Jika 5P + 2 = −38 dan Q² = 25, maka ....</p>
+<ol class="opsi">
+<li>P &gt; Q</li>
+<li>P &lt; Q</li>
+<li>P = Q</li>
+<li>P = 2Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban B.</b> Jalur lengkap: 5P = −38 − 2 = −40, P = −8. Q = 5 atau Q = −5. P = −8 lebih kecil dari keduanya, jadi P &lt; Q. Jalur tercepat: P berada di kiri −√25 = −5. Kenapa A menggoda: salah pindah tanda (5P = −36) atau membandingkan nilai mutlak 8 &gt; 5. Kenapa E salah: kedua nilai Q berada di sisi yang sama terhadap P.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Diketahui P = 5/8, Q = 7/11, dan R = 0,62. Urutan yang benar dari yang terkecil adalah ....</p>
+<ol class="opsi">
+<li>P &lt; R &lt; Q</li>
+<li>P &lt; Q &lt; R</li>
+<li>R &lt; P &lt; Q</li>
+<li>Q &lt; P &lt; R</li>
+<li>R &lt; Q &lt; P</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: P = 5/8 = 0,625, Q = 7/11 = 0,636..., R = 0,620. Urutan: 0,620 &lt; 0,625 &lt; 0,636, jadi R &lt; P &lt; Q. Jalur tercepat: kali silang 5 × 11 = 55 vs 7 × 8 = 56, jadi P &lt; Q. R = 0,62 lebih kecil dari P = 0,625. Kenapa A menggoda: membulatkan P ke dua desimal (0,63) sehingga tampak lebih besar dari R.</p></div></div>
+
+<div class="latihan" data-kunci="E">
+<p class="soal">Diketahui P = 15% dari 60, Q = 60% dari 15, dan R = 8% dari 112. Hubungan yang tepat antara P, Q, dan R adalah ....</p>
+<ol class="opsi">
+<li>P &gt; Q &gt; R</li>
+<li>P = Q &lt; R</li>
+<li>P &lt; Q = R</li>
+<li>Hubungan tidak dapat ditentukan</li>
+<li>P = Q &gt; R</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban E.</b> Jalur lengkap: P = 0,15 × 60 = 9. Q = 0,60 × 15 = 9. R = 0,08 × 112 = 8,96. Jadi P = Q &gt; R. Jalur tercepat: simetri persen memberi P = Q = 15 × 60 / 100 = 9. Koreksi basis: R = 8 + 8 × 12 / 100 = 8 + 0,96 = 8,96, masih di bawah 9. Kenapa B menggoda: membulatkan R menjadi "sekitar 9" lalu menganggap R sedikit lebih besar.</p></div></div>
+
+<div class="latihan" data-kunci="C">
+<p class="soal">Jika x &gt; 0, P = x², dan Q = x, maka ....</p>
+<ol class="opsi">
+<li>P = Q</li>
+<li>P &gt; Q</li>
+<li>Hubungan P dan Q tidak dapat ditentukan</li>
+<li>P &lt; Q</li>
+<li>P = 2Q</li>
+</ol>
+<div class="penjelasan"><p><b>Jawaban C.</b> Jalur lengkap: uji angka. x = 1/2: P = 1/4, Q = 1/2, jadi P &lt; Q. x = 1: P = Q = 1. x = 3: P = 9, Q = 3, jadi P &gt; Q. Hubungan berubah-ubah, jadi tidak dapat ditentukan. Jalur tercepat: untuk syarat x &gt; 0, selalu uji pecahan, 1, dan bilangan besar. Kenapa B menggoda: kebiasaan menganggap kuadrat selalu lebih besar, padahal tidak untuk 0 &lt; x &lt; 1.</p></div></div>
+
+<h2 id="b10">Ringkasan satu layar</h2>
+<div class="kotak ringkas"><h3>Bawa ini ke ruang ujian</h3>
+<ul>
+<li>Q² = k → Q = √k atau −√k. Q = √k → hanya positif.</li>
+<li>P &gt; √k → P &gt; Q. P &lt; −√k → P &lt; Q. Selain itu (termasuk P tepat ±√k) → tidak dapat ditentukan.</li>
+<li>"Tidak dapat ditentukan" hanya bila kemungkinan nilai memberi hubungan berbeda.</li>
+<li>Pecahan: kali silang a × d vs c × b. Pecahan hampir 1: bandingkan sisanya ke 1.</li>
+<li>Bandingkan dengan desimal: hitung sampai tiga angka. Dua desimal sering menyesatkan.</li>
+<li>a% dari b = b% dari a. Basis dekat 100: c% dari (100 ± k) = c ± c × k / 100.</li>
+<li>Besaran bervariabel: uji pecahan, 1, bilangan besar, dan negatif (bila diizinkan).</li>
+<li>Cek urutan yang diminta: dari terkecil atau terbesar.</li>
+</ul></div>
+</article>
+<div class="ajak"><div><p class="ajak-judul">Sudah paham? Uji dirimu dengan soal waktu nyata.</p><p>Kerjakan tryout SKD lengkap 110 soal, lalu lihat diagnosis subtes yang perlu dikejar.</p></div><a class="tombol" href="/app/">Mulai tryout</a></div>
+<nav class="lanjut" aria-label="Materi sebelum dan sesudah">
+<a class="sebelum" href="/materi/tiu-berhitung-persentase/"><span>Sebelumnya</span>Berhitung Cepat, Perbandingan, dan Persentase</a>
+<a class="sesudah" href="/materi/tiu-soal-cerita/"><span>Berikutnya</span>Soal Cerita Multi-Langkah</a>
+</nav>
+</main>
+</div><footer class="kaki"><div class="lebar">
+<p>Materi ini disusun tim Pasti ASN sebagai bahan belajar mandiri SKD CPNS. Pasti ASN adalah layanan latihan independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Rujukan pasal dan aturan selalu cek ulang di sumber resmi.</p>
+<p><a href="/">Beranda</a> · <a href="/materi/">Materi Belajar</a> · <a href="/app/">Tryout</a> · <a href="/faq">FAQ</a> · <a href="/privasi">Kebijakan Privasi</a> · <a href="/kontak">Kontak</a></p>
+</div></footer>
+<script>(function(){
+var akar=document.documentElement;
+var t=document.querySelector('.tema');
+if(t)t.addEventListener('click',function(){var g=akar.getAttribute('data-tema')==='gelap';if(g)akar.removeAttribute('data-tema');else akar.setAttribute('data-tema','gelap');try{localStorage.setItem('pasti-asn:tema',g?'terang':'gelap')}catch(e){}});
+var m=document.querySelector('.menu-materi');
+if(m&&window.matchMedia('(min-width:1000px)').matches)m.open=true;
+var huruf='ABCDE';
+document.querySelectorAll('.latihan').forEach(function(l){
+  var kunci=l.getAttribute('data-kunci');
+  var skor={};
+  (l.getAttribute('data-skor')||'').split(',').forEach(function(p){var a=p.split(':');if(a.length===2)skor[a[0].trim()]=+a[1]});
+  var adaSkor=Object.keys(skor).length>0;
+  var pj=l.querySelector('.penjelasan');
+  var hasil=document.createElement('p');hasil.className='hasil';hasil.setAttribute('role','status');
+  if(pj)pj.parentNode.insertBefore(hasil,pj);else l.appendChild(hasil);
+  var tombol=[];
+  l.querySelectorAll('ol.opsi > li').forEach(function(li,i){
+    var h=huruf[i];
+    var b=document.createElement('button');b.type='button';b.className='pilih';
+    b.innerHTML='<span class="huruf">'+h+'</span><span class="teks-opsi">'+li.innerHTML+'</span>';
+    li.innerHTML='';li.appendChild(b);tombol.push({b:b,h:h});
+    b.addEventListener('click',function(){
+      if(l.classList.contains('terjawab'))return;
+      l.classList.add('terjawab');
+      tombol.forEach(function(x){
+        x.b.disabled=true;
+        if(adaSkor){var s=document.createElement('span');s.className='skor';s.textContent=skor[x.h];x.b.appendChild(s);if(skor[x.h]===5)x.b.classList.add('benar');}
+        else if(x.h===kunci)x.b.classList.add('benar');
+      });
+      if(adaSkor){var s5=skor[h]===5;b.classList.add(s5?'benar':'dipilih');hasil.textContent=s5?'Tepat, skor 5. Itu pilihan terbaik.':'Pilihanmu bernilai '+skor[h]+'. Pilihan skor 5 ditandai hijau.';hasil.className='hasil '+(s5?'ok':'kurang');}
+      else{var ok=h===kunci;if(!ok)b.classList.add('salah');hasil.textContent=ok?'Benar! Jawabannya '+kunci+'.':'Belum tepat. Jawaban benar: '+kunci+'.';hasil.className='hasil '+(ok?'ok':'kurang');}
+      if(pj)pj.classList.add('tampil');
+    });
+  });
+  var ulang=document.createElement('button');ulang.type='button';ulang.className='ulang';ulang.textContent='Coba lagi';
+  ulang.addEventListener('click',function(){l.classList.remove('terjawab');hasil.textContent='';hasil.className='hasil';if(pj)pj.classList.remove('tampil');tombol.forEach(function(x){x.b.disabled=false;x.b.classList.remove('benar','salah','dipilih');var s=x.b.querySelector('.skor');if(s)s.remove();});});
+  l.appendChild(ulang);
+});
+})();
+</script>
+</body>
+</html>

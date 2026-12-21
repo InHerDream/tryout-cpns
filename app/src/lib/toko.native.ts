@@ -19,22 +19,27 @@ const siapkan = () => (koneksi ??= initConnection().catch((e) => { koneksi = nul
 const menunggu = new Map<string, { selesai: (h: HasilBeli) => void; gagal: (e: Error) => void }>();
 const diproses = new Set<string>();
 
-async function paketDariProduk(produk: string) {
-  const { data, error } = await supabase.from('paket').select('id').eq('produk_toko', produk).maybeSingle();
+// Produk toko -> paket. Produk harga lanjutan (tabel harga_khusus) juga dikenali.
+async function paketDariProduk(produk: string): Promise<{ paket: string; berulang: boolean }> {
+  const { data, error } = await supabase.from('paket').select('id,jenis').eq('produk_toko', produk).maybeSingle();
   if (error) throw error;
-  if (!data) throw new Error('Produk ini tidak terhubung ke paket mana pun.');
-  return data.id as string;
+  if (data) return { paket: data.id as string, berulang: data.jenis === 'intensif' };
+  const k = await supabase.from('harga_khusus').select('paket_id').eq('produk_toko', produk).maybeSingle();
+  if (k.error) throw k.error;
+  if (!k.data) throw new Error('Produk ini tidak terhubung ke paket mana pun.');
+  return { paket: k.data.paket_id as string, berulang: false };
 }
 
 async function proses(p: Purchase): Promise<HasilBeli> {
   if (p.purchaseState === 'pending') return 'tertunda';
-  const paket = await paketDariProduk(p.productId);
+  const { paket, berulang } = await paketDariProduk(p.productId);
   const r = await api.verifikasiToko(Platform.OS === 'ios'
-    ? { platform: 'ios', paket_id: paket, transaksi: p.id }
-    : { platform: 'android', paket_id: paket, token: p.purchaseToken ?? '' });
+    ? { platform: 'ios', paket_id: paket, produk: p.productId, transaksi: p.id }
+    : { platform: 'android', paket_id: paket, produk: p.productId, token: p.purchaseToken ?? '' });
   if (r.alasan === 'tertunda') return 'tertunda';
   if (!r.hasil) throw new Error(r.pesan ?? 'Pembelian belum bisa diverifikasi.');
-  await finishTransaction({ purchase: p, isConsumable: false });
+  // Intensif bisa dibeli lagi untuk memperpanjang masa member, jadi transaksinya dihabiskan (consumable).
+  await finishTransaction({ purchase: p, isConsumable: berulang });
   return 'lunas';
 }
 

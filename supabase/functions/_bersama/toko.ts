@@ -61,7 +61,9 @@ export async function cekApple(transaksiId: string, produk: string, userId: stri
   if (t.productId !== produk) return { ok: false, alasan: 'produk-beda' };
   if (t.revocationDate) return { ok: false, alasan: 'dibatalkan' };
   if (t.appAccountToken && t.appAccountToken.toLowerCase() !== userId.toLowerCase()) return { ok: false, alasan: 'akun-beda' };
-  return { ok: true, orderId: `ios-${t.originalTransactionId ?? t.transactionId}`, data: t };
+  // Produk yang bisa dibeli berulang (Intensif: non-renewing subscription) punya transaksi baru setiap pembelian.
+  const berulang = t.type === 'Consumable' || t.type === 'Non-Renewing Subscription';
+  return { ok: true, orderId: `ios-${berulang ? t.transactionId : (t.originalTransactionId ?? t.transactionId)}`, data: t };
 }
 
 async function tokenGoogle() {
