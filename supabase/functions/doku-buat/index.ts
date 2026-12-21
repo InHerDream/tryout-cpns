@@ -18,10 +18,13 @@ Deno.serve(async req => {
   if (existing) return json({order_id,redirect_url:existing});
   if (!Number.isSafeInteger(jumlah) || jumlah<=0 || !/^DK[A-F0-9]{26}$/.test(order_id)) return json({},500);
   const path='/checkout/v1/payment';
-  const id=order_id;
+  // Request-Id unik per permintaan: percobaan ulang untuk invoice yang sama tidak ditolak sebagai duplikat.
+  const id=crypto.randomUUID();
   const time=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
+  // Setelah bayar, DOKU mengarahkan pembeli kembali ke halaman beli paket untuk melihat status.
+  const kembali='https://pastiasn.id/app/beli/'+encodeURIComponent(paket)+'?doku=kembali';
   const body=JSON.stringify({order:{amount:jumlah,invoice_number:order_id,currency:'IDR',
-    callback_url:'https://pastiasn.id/app/beli/'+encodeURIComponent(paket)},
+    callback_url:kembali,callback_url_result:kembali,auto_redirect:true},
     payment:{payment_due_date:60}});
   try {
     const response=await fetch('https://api.doku.com'+path,{method:'POST',body,

@@ -17,3 +17,11 @@ https://developers.doku.com/get-started-with-doku-api/notification/best-practice
 
 Tes HTTP mock dapat dijalankan dari root dengan Node.js 24:
 `node --test supabase/tests/doku-checkout.test.mjs`.
+
+## Kembali dari DOKU
+- `doku-buat` mengirim `callback_url` dan `callback_url_result` ke `https://pastiasn.id/app/beli/<paket>?doku=kembali` dengan `auto_redirect: true`.
+- Halaman beli menampilkan "berhasil" bila paket sudah terbuka, atau "menunggu konfirmasi" bila tagihan DOKU masih `menunggu`. Status tetap hanya berubah lewat notifikasi bertanda tangan.
+- `Request-Id` dibuat acak untuk setiap permintaan ke DOKU; `invoice_number` tetap nomor pesanan.
+
+## Fungsi uji yang tertinggal
+- `doku-sandbox-buat` dan `doku-sandbox-notifikasi` pernah dipasang di Supabase untuk uji QA. Keduanya tidak ada di repo dan tidak diperlukan; hapus dari dasbor Supabase.

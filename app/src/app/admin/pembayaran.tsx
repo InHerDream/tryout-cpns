@@ -64,7 +64,7 @@ export default function Pembayaran() {
           )}
         </Kartu>
       ))}
-      {Platform.OS === 'web' && <Teks kecil redup>Pembayaran online (Midtrans) dikonfirmasi otomatis dan tidak perlu diperiksa di sini.</Teks>}
+      {Platform.OS === 'web' && <Teks kecil redup>Pembayaran online (DOKU) dikonfirmasi otomatis dan tidak perlu diperiksa di sini.</Teks>}
     </Layar>
   );
 }
