@@ -27,8 +27,8 @@ module.exports = () => ({
     },
     android: {
       package: merek.bundleId,
-      // Naikkan setiap kali mengunggah build baru ke Google Play (versi 1 sudah terunggah).
-      versionCode: 2,
+      // Naikkan setiap kali mengunggah build baru ke Google Play (kode 1 sudah terunggah; kode 2 dan 3 sudah dibangun).
+      versionCode: 4,
       // Izin yang tidak dipakai aplikasi. Dibuang agar review Google Play tidak menanyakannya.
       blockedPermissions: [
         'android.permission.RECORD_AUDIO',
